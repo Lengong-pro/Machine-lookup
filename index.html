@@ -919,13 +919,18 @@ function buildStatusIndex(src){
 function statusHTML(recs){
   if(!ST.sheets.length)return '<div class="empty">ยังไม่มีข้อมูลสถานะในระบบ ผู้ดูแลนำเข้าได้ที่แท็บ Admin</div>';
   if(!recs.length)return '<div class="empty">✓ ไม่มีประวัติแจ้งซ่อม (DM) ของเครื่องนี้</div>';
+  if(!canPlan()){ // ผู้ใช้งานทั่วไป: แสดงเฉพาะ DM ที่ยังมีระดับการชำรุด (ไม่แสดง ปิด DM / ไม่มีระดับ)
+    recs=recs.filter(x=>{const c=x.sh._c,k=c.si>=0?stClass(x.r[c.si]):'';return k&&k!=='ok'});
+    if(!recs.length)return '<div class="empty">✓ ไม่มี DM ค้าง เครื่องนี้ใช้งานได้ปกติ</div>';
+  }
   const groups=new Map();for(const x of recs){if(!groups.has(x.sh))groups.set(x.sh,[]);groups.get(x.sh).push(x.r)}
   let html='';
   for(const [sh,rows] of groups){
     const c=sh._c;if(c.di>=0)rows.sort((a,b)=>thDate(b[c.di])-thDate(a[c.di]));
     const cnt={};if(c.si>=0)for(const r of rows){const v=String(r[c.si]||'').trim();if(v)cnt[v]=(cnt[v]||0)+1}
     const lvls=Object.keys(cnt).sort((a,b)=>LV_ORDER[stClass(b)]-LV_ORDER[stClass(a)]);
-    const show=sh.headers.map((h,i)=>i).filter(i=>i!==c.mi&&!HIDE_COLS.test(String(sh.headers[i]).trim()));
+    let show=sh.headers.map((h,i)=>i).filter(i=>i!==c.mi&&!HIDE_COLS.test(String(sh.headers[i]).trim()));
+    if(!canPlan())show=show.filter(i=>rows.some(r=>String(r[i]??'').trim())); // ผู้ใช้ทั่วไป: ซ่อนคอลัมน์ที่ว่างทั้งหมด (เช่น วันแล้วเสร็จ)
     const stk=c.pi>=0&&show.includes(c.pi)&&canPlan()&&STKI.length>0; // Supervisor ขึ้นไป: คอลัมน์อะไหล่ในคลัง ถัดจากอะไหล่
     html+=`<div class="sum"><span>ทั้งหมด <b>${rows.length}</b> รายการ</span>${lvls.map(v=>`<span class="lv"><span class="st ${stClass(v)}">${esc(v)}</span><b>${cnt[v]}</b></span>`).join('')}</div>
      <div class="tbl"><table><thead><tr>${show.map(i=>`<th>${esc(sh.headers[i])}</th>`+(stk&&i===c.pi?'<th class="skc stick">อะไหล่ในคลัง</th>':'')).join('')}</tr></thead><tbody>
@@ -1776,7 +1781,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=43; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=44; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
