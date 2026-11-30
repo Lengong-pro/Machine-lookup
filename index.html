@@ -122,7 +122,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
 .tabs a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:rgba(255,255,255,.82);font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:.04em;padding:6px 16px;border-radius:999px}
 .tabs a[aria-current="page"]{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
-.tabs a{white-space:nowrap}@media (max-width:1180px) and (min-width:761px){.tabs a{font-size:15px;padding:6px 11px}}
+.tabs a{white-space:nowrap}@media (max-width:1180px) and (min-width:761px){.tabs a{font-size:15px;padding:6px 11px}}@media (max-width:1320px) and (min-width:761px){.tabs a{font-size:14px;padding:6px 9px}}
 .ubox{position:relative;flex:none}
 .ubtn{background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:4px 12px 4px 4px;gap:8px}
 .ubtn .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));font-family:var(--f-display);font-size:18px;text-transform:uppercase}
@@ -146,8 +146,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
   .ubtn .nm{display:none}.ubtn{padding:4px}
   .bt{font-size:20px}
   body.nav-on .tabs{position:fixed;left:0;right:0;bottom:0;z-index:35;border-radius:0;background:var(--surface);border-top:1px solid var(--line);
-    padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -8px 20px -16px rgba(0,0,0,.4)}
-  body.nav-on .tabs a{flex-direction:column;gap:2px;color:var(--muted);font-size:13px;letter-spacing:.01em;padding:6px 2px;border-radius:12px;justify-content:center;white-space:nowrap}
+    padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 -8px 20px -16px rgba(0,0,0,.4)}
+  body.nav-on .tabs a{flex-direction:column;gap:2px;color:var(--muted);font-size:12px;letter-spacing:.01em;padding:6px 2px;border-radius:12px;justify-content:center;white-space:nowrap}
   body.nav-on .tabs a[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
   body.nav-on .wrap{padding-bottom:150px}
   body.nav-on .pubbar{bottom:calc(66px + env(safe-area-inset-bottom,0px));padding-bottom:12px}
@@ -280,6 +280,9 @@ dl>:nth-last-child(-n+2){border-bottom:0}
 .dml .dt{color:var(--muted);font-size:13px;white-space:nowrap}
 @media (max-width:600px){.mt td.dml{min-width:0;width:auto;flex-direction:column}.mt td.dml>*{width:100%}.mt td.dml::before{width:auto}.dml li{grid-template-columns:auto minmax(0,1fr)}.dml .dt{grid-column:2}}
 .mt .mono{font-family:var(--f-mono,ui-monospace,monospace);white-space:nowrap}
+.sk{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
+.sk.ok{background:color-mix(in srgb,#16a34a 14%,transparent);color:#15803d}.sk.out{background:var(--off-bg);color:var(--off-fg)}.sk.na{background:var(--surface-2);color:var(--muted);font-weight:500}.sk.bk{background:var(--l2-bg);color:var(--l2-fg)}.bkq{color:var(--l2-fg)}
+td.skc{cursor:pointer}td.skc .sk{margin-left:0}.kt td.num,.kt th.num{text-align:right;white-space:nowrap}@media (max-width:600px){.kt td.num{text-align:left;justify-content:flex-start}.kpis.q4:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
 .tbl tr.pick{cursor:pointer}.tbl tr.pick:hover td{background:var(--surface-2)}.tbl tr.sel td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--fg)}
@@ -426,6 +429,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h11"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
 </svg>
 
@@ -463,6 +467,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
       <a href="#search" id="t-search"><svg class="ic"><use href="#i-search"/></svg>Search Me!</a>
       <a href="#plan" id="t-plan"><svg class="ic"><use href="#i-cal"/></svg>พยากรณ์</a>
       <a href="#parts" id="t-parts"><svg class="ic"><use href="#i-box"/></svg>อะไหล่ชำรุด</a>
+      <a href="#stock" id="t-stock"><svg class="ic"><use href="#i-store"/></svg>คลังอะไหล่</a>
       <a href="#admin" id="t-admin"><svg class="ic"><use href="#i-shield"/></svg>Admin</a>
     </nav>
     <div class="ubox" id="ubox" hidden>
@@ -504,6 +509,22 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
       <div id="out"></div>
       <div class="hint"><img src="data:image/jpeg;base64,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" alt=""><b>พร้อมค้นหาแล้ว</b><span>พิมพ์รหัสตำแหน่ง หรือถ่ายรูปป้ายบนเครื่อง<br>รายละเอียดและสถานะจะแสดงตรงนี้</span></div>
     </div>
+  </section>
+
+  <!-- ===== คลังอะไหล่ (Supervisor / Admin) ===== -->
+  <section class="view" id="v-stock" hidden>
+    <div class="card"><div class="panel">
+      <span class="kind">Supervisor / Admin</span>
+      <h2>อะไหล่ในคลัง</h2>
+      <div class="small" id="kInfo"></div>
+      <div class="prange">
+        <label class="field" style="grid-column:span 3"><span>ค้นหา</span><input id="kQ" placeholder="PART NAME / SAP ID / PART NO" autocomplete="off"></label>
+        <label class="field"><span>เรียงตาม</span><select id="kSort"><option value="">ตามไฟล์</option><option value="name">ชื่อ A–Z</option><option value="qd">คลังหลัก มาก → น้อย</option><option value="qa">คลังหลัก น้อย → มาก</option></select></label>
+      </div>
+      <div class="kpis q4" id="kKpi"></div>
+      <div class="status" id="kStatus" role="status"></div>
+    </div>
+    <div id="kList"></div></div>
   </section>
 
   <!-- ===== อะไหล่ชำรุด (Supervisor / Admin) ===== -->
@@ -660,6 +681,19 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
         <div class="status" id="a-sstatus" role="status"></div>
       </div></div>
 
+      <div class="card"><div class="panel">
+        <span class="kind">ไฟล์ที่ 4 · stock.json</span>
+        <h2>นำเข้า: อะไหล่ในคลัง</h2>
+        <div class="small">ไฟล์ยอดอะไหล่ ใช้คอลัมน์ SAP ID · PART NAME · PART NO · STORE SORTING (คลังหลัก) · STORE AMF (คลังสำรอง) คอลัมน์อื่นไม่ใช้ · แทนที่ข้อมูลคลังเดิมทั้งหมด · เห็นเฉพาะ Supervisor ขึ้นไป</div>
+        <div class="small" id="a-kinfo"></div>
+        <div class="btns">
+          <label class="btn go" for="xl3">เลือกไฟล์อะไหล่ในคลัง</label>
+          <input id="xl3" type="file" accept=".xlsx,.xls,.csv,.html,.htm" hidden>
+          <button class="ghost" type="button" id="dl3">ดาวน์โหลดเป็น Excel</button>
+        </div>
+        <div class="status" id="a-kstatus" role="status"></div>
+      </div></div>
+
       <div class="card span2">
         <div class="panel">
           <h2>แก้ไขรายการ <button class="cta" type="button" id="add">+ เพิ่มรายการ</button></h2>
@@ -725,7 +759,7 @@ const SAMPLE={sample:true,source:'ข้อมูลตัวอย่างจ�
   ['LP201-BHT06-HS055','ICS Tray Straight','3250','PUL','Drive shaft complete low-speed (2.2 KW)','LP201','MTB-West']]},
  {name:'2 Belt',headers:['รหัสตำแหน่ง','ประเภทท่อน','ความยาวสายพาน 1','ความยาวสายพาน 2','ประเภทสายพาน','ประเภทมอเตอร์'],rows:[
   ['LP253-BET81-HS001','ICS Tray Merge/Divert','5350','2740','PUL','Drive Shaft Merge (1.1 KW)']]}]};
-const CKEY='machine-cache-v2',SKEY='machine-status-cache-v1',MKEY='machine-master-cache-v1',RKEY='machine-recent-v1',GKEY='machine-gh-v1',REPOKEY='machine-repo-v1';
+const KKEY='machine-stock-cache-v1',CKEY='machine-cache-v2',SKEY='machine-status-cache-v1',MKEY='machine-master-cache-v1',RKEY='machine-recent-v1',GKEY='machine-gh-v1',REPOKEY='machine-repo-v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>String(s??'').toUpperCase().trim().replace(/[\s._\-\/,]+/g,'-').replace(/^-|-$/g,'');
@@ -738,7 +772,7 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 function say(id,t,kind){const el=$(id);el.textContent=t||'';el.className='status'+(kind?' '+kind:'')}
 
-let DB=SAMPLE,INDEX=[],draft=null,dirty=0,GH=null,sel=null,ST={sheets:[]},SIDX=new Map(),draftS=null,dirtyS=0,segTab='info',MC={sheets:[]},MIDX=new Map(),DIDX=new Map(),UNIV=[],draftM=null,dirtyM=0;
+let DB=SAMPLE,INDEX=[],draft=null,dirty=0,GH=null,sel=null,ST={sheets:[]},SIDX=new Map(),draftS=null,dirtyS=0,segTab='info',MC={sheets:[]},MIDX=new Map(),DIDX=new Map(),UNIV=[],draftM=null,dirtyM=0,STK={sheets:[]},STKI=[],stkLoaded=false,draftK={sheets:[]},dirtyK=0;
 
 /* ---------- data ---------- */
 function codeIdx(sh){
@@ -777,7 +811,49 @@ async function loadData(){
   if(st&&!st.missing)ST=st;
   if((d&&d.offline)||(st&&st.offline))say('status','ออฟไลน์อยู่ ใช้ข้อมูลชุดล่าสุดที่เคยโหลดไว้','err');
   buildIndex();
+  stkLoaded=false;loadStock();
 }
+// คลังอะไหล่: โหลดเฉพาะ Supervisor ขึ้นไป ผู้ใช้ทั่วไปไม่ดึงไฟล์นี้เลย
+async function loadStock(){
+  if(stkLoaded||!canPlan())return;stkLoaded=true;
+  const o=await getJSON(USERS?'stock.enc.json':'stock.json',KKEY+(USERS?'-enc':''));
+  let k=o;if(o&&!o.missing&&o.ct){try{k=await decObj(o)}catch(e){console.error(e);k=null}}
+  STK=k&&!k.missing&&k.sheets?k:{sheets:[]};if(USERS)ls.del(KKEY);buildStock();
+  if(!$('v-stock').hidden)renderStock();if(!$('v-parts').hidden&&typeof renderParts==='function')renderParts();
+}
+const stkNorm=t=>String(t||'').toLowerCase().replace(/[\s\-_.,:;/\\()\[\]"'+=]+/g,'');
+function stockCols(sh){ // หัวตารางไฟล์คลัง: SAP ID · PART NAME · PART NO · STORE SORTING (คลังหลัก) · STORE AMF (คลังสำรอง) — คอลัมน์อื่นไม่ใช้
+  const H=sh.headers.map(h=>String(h).replace(/\s+/g,' ').trim()),f=(...res)=>{for(const re of res){const i=H.findIndex(h=>re.test(h));if(i>=0)return i}return -1};
+  const ci=f(/^sap\s*id$/i,/sap/i,/รหัส|material(?!\s*desc)|code/i);
+  const ni=f(/^part\s*name$/i,/ชื่ออะไหล่|part\s*name|description|desc|ชื่อ|รายการ/i);
+  const pi=f(/^part\s*no\.?$/i,/part\s*no|p\/n|part\s*number/i);
+  let qi=f(/^store\s*sorting$/i,/sorting|คลังหลัก/i,/คงเหลือ|balance|on\s*hand|unrestricted|ยอดคง/i,/^(qty|quantity|stock|จำนวน)/i);
+  const bi=f(/^store\s*amf$/i,/amf|คลังสำรอง|สำรอง|backup/i);
+  const ui=f(/หน่วย|(^|\s)unit\b|uom/i);
+  return {ci,ni:ni===ci?-1:ni,pi:pi===ni?-1:pi,qi:qi===bi?-1:qi,bi,ui};
+}
+const numQ=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isNaN(n)?null:n};
+const fmtQ=n=>n===null||n===undefined?'—':(+n).toLocaleString('th-TH',{maximumFractionDigits:2});
+function buildStock(){
+  STKI=[];stkCache.clear();
+  for(const sh of STK.sheets){const c=stockCols(sh);sh._k=c;
+    for(const r of sh.rows){const g=i=>i>=0?String(r[i]??'').trim():'';const name=g(c.ni),code=g(c.ci),pno=g(c.pi).replace(/^-$/,'');if(!name&&!code)continue;
+      STKI.push({name,code,pno,qty:c.qi>=0?numQ(r[c.qi]):null,amf:c.bi>=0?numQ(r[c.bi]):null,unit:g(c.ui),nn:stkNorm(name),nc:stkNorm(code)})}}
+}
+const stkCache=new Map();
+function stockFor(part){ // ชื่ออะไหล่ใน DM → รายการในคลัง: ตรงชื่อหรือ SAP ID ก่อน ถ้าไม่มีจึงใช้ชื่อที่ครอบกัน (ไม่เกิน 3 รายการ)
+  const k=stkNorm(part);if(!k||k.length<3||!STKI.length)return null;if(stkCache.has(k))return stkCache.get(k);
+  let m=STKI.filter(x=>x.nn===k||(x.nc&&x.nc===k)),loose=false;
+  if(!m.length&&k.length>=6){m=STKI.filter(x=>x.nn.length>=6&&(x.nn.includes(k)||k.includes(x.nn)));loose=true}
+  const out=!m.length?null:loose&&m.length>3?{many:m.length,items:m}:{items:m,qty:m.reduce((s,x)=>s+(x.qty>0?x.qty:0),0),amf:m.reduce((s,x)=>s+(x.amf>0?x.amf:0),0),unit:m[0].unit};
+  stkCache.set(k,out);return out;
+}
+const stockBadge=(part,short)=>{if(!canPlan()||!STKI.length||!part)return '';const s=stockFor(part);
+  if(!s)return `<span class="sk na" title="ไม่พบชื่อนี้ในไฟล์คลัง">${short?'คลัง ?':'ไม่พบในคลัง'}</span>`;
+  if(s.many)return `<span class="sk na" title="ชื่อนี้ตรงกับหลายรายการในคลัง">คลัง ${s.many} รายการ</span>`;
+  const tip=esc(s.items.map(x=>`${x.code?x.code+' · ':''}${x.name}: หลัก ${fmtQ(x.qty)} / AMF ${fmtQ(x.amf)}`).join('\n'));
+  return s.qty>0?`<span class="sk ok" title="${tip}">คลัง ${fmtQ(s.qty)}${s.unit?' '+esc(s.unit):''}</span>`
+    :s.amf>0?`<span class="sk bk" title="${tip}">หลักหมด · AMF ${fmtQ(s.amf)}</span>`:`<span class="sk out" title="${tip}">คลังหมด</span>`};
 /* ---------- สถานะเครื่องจักร (DM) ---------- */
 function statusCols(sh,fks){ // หาคอลัมน์รหัสเครื่องจักร / วันที่ / สถานะ ในไฟล์สถานะ
   let mi=-1,mc=0;
@@ -972,7 +1048,7 @@ function showMulti(parts){
     <div class="tbl scroll"><table class="stack mt"><thead><tr><th>#</th><th>ตำแหน่ง</th><th>ประเภท · พื้นที่</th><th>สถานะเครื่องจักร</th><th>รายการ DM ค้าง</th></tr></thead><tbody>
     ${rows.map((r,i)=>r.u?`<tr class="pick" data-fk="${esc(r.fk)}"><td class="n">${i+1}</td><td class="c"><b class="mono">${esc(r.code)}</b>${r.guessed?`<div class="small">เดาจาก “${esc(r.q)}”</div>`:''}</td><td data-l="ประเภท · พื้นที่" class="tp">${esc(r.type||'—')}<div class="small">${esc(r.area||'ไม่มีข้อมูลพื้นที่')}</div></td>
       <td data-l="สถานะ">${r.st&&r.st.txt?(r.st.cls?`<span class="st ${r.st.cls}">${esc(r.st.txt)}</span>`:esc(r.st.txt)):'—'}</td>
-      <td data-l="รายการ DM ค้าง" class="dml">${r.openList.length?`<div class="small">ค้าง ${r.openList.length} รายการ</div><ul>${r.openList.map(e=>`<li><span class="st ${e.lv}">${esc(dmLvShort(e))}</span><span class="pt">${esc(e.sym||'—')}${e.part?` <span class="pc">${esc(e.part)}</span>`:''}</span><span class="dt">${fmtD(e.d)}</span></li>`).join('')}</ul>`:`<span class="small">${r.n?'ไม่มี DM ค้าง':'ไม่มี DM'}</span>`}</td></tr>`
+      <td data-l="รายการ DM ค้าง" class="dml">${r.openList.length?`<div class="small">ค้าง ${r.openList.length} รายการ</div><ul>${r.openList.map(e=>`<li><span class="st ${e.lv}">${esc(dmLvShort(e))}</span><span class="pt">${esc(e.sym||'—')}${e.part?` <span class="pc">${esc(e.part)}</span>${stockBadge(e.part,true)}`:''}</span><span class="dt">${fmtD(e.d)}</span></li>`).join('')}</ul>`:`<span class="small">${r.n?'ไม่มี DM ค้าง':'ไม่มี DM'}</span>`}</td></tr>`
       :`<tr><td class="n">${i+1}</td><td class="c"><b class="mono">${esc(r.q)}</b></td><td colspan="3" data-l="ผล">${r.none?'<span class="st off">ไม่พบเครื่องจักร</span>':`ไม่แน่ใจ หมายถึง ${r.alts.map(u=>`<button class="lnk" type="button" data-alt="${i}" data-fk="${esc(u.fk)}">${esc(u.code)}</button>`).join(' ')}`}</td></tr>`).join('')}
     </tbody></table></div></article>`;
   const M=$('multi');
@@ -1443,17 +1519,45 @@ $('scrBtn').onclick=startSnap;
 document.addEventListener('paste',e=>{if(!canSnap()||$('v-search').hidden)return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.type.startsWith('image/'));
   if(!it)return;e.preventDefault();const f=it.getAsFile();if(f)useImage(f)});
 
+/* ---------- หน้าคลังอะไหล่ ---------- */
+let KF='',kInit=false;
+function initStock(){
+  if(!kInit){kInit=true;let t;$('kQ').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(renderStock,180)});$('kSort').onchange=renderStock}
+  loadStock();renderStock();
+}
+function renderStock(){
+  if(!STKI.length){$('kInfo').textContent=stkLoaded?'ยังไม่มีข้อมูลอะไหล่ในคลัง — นำเข้าไฟล์ที่ 4 ในหน้า Admin ก่อน':'กำลังโหลดข้อมูลคลัง…';$('kKpi').innerHTML='';$('kList').innerHTML='';return}
+  const c0=STK.sheets[0]&&STK.sheets[0]._k||{},hasB=c0.bi>=0,hasP=c0.pi>=0,hasC=c0.ci>=0;
+  $('kInfo').textContent=`${STKI.length.toLocaleString()} รายการ${STK.updatedAt?' · อัปเดต '+new Date(STK.updatedAt).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):''}${STK.source?' · '+STK.source:''} · ยอดคงเหลือใช้คลังหลัก (STORE SORTING)`;
+  const qs=$('kQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let L=STKI.filter(x=>qs.every(q=>(x.name+' '+x.code+' '+x.pno).toLowerCase().includes(q)));
+  const has=x=>x.qty>0,bk=x=>!(x.qty>0)&&x.amf>0,none=x=>!(x.qty>0)&&!(x.amf>0);
+  const cnt={'':L.length,has:L.filter(has).length,bk:L.filter(bk).length,out:L.filter(none).length};
+  if(KF==='has')L=L.filter(has);else if(KF==='bk')L=L.filter(bk);else if(KF==='out')L=L.filter(none);
+  const so=$('kSort').value;if(so==='name')L=[...L].sort((a,b)=>a.name.localeCompare(b.name));else if(so==='qd')L=[...L].sort((a,b)=>(b.qty??-1)-(a.qty??-1));else if(so==='qa')L=[...L].sort((a,b)=>(a.qty??1e9)-(b.qty??1e9));
+  $('kKpi').innerHTML=[['','ทั้งหมด',''],['has','มีของในคลังหลัก',''],...(hasB?[['bk','หลักหมด · มีใน AMF','org']]:[]),['out',hasB?'หมดทั้งสองคลัง':'หมด','red']].map(([k,t,c])=>`<button type="button" class="kpi ${c}" data-k="${k}" aria-pressed="${KF===k}"><b>${cnt[k].toLocaleString()}</b><span>${t}</span></button>`).join('');
+  $('kKpi').querySelectorAll('.kpi').forEach(b=>b.onclick=()=>{KF=b.dataset.k;renderStock()});
+  const q=v=>v===null?'—':v>0?`<b>${fmtQ(v)}</b>`:`<span class="st off">${v===0?'หมด':fmtQ(v)}</span>`;
+  const show=L.slice(0,400);
+  $('kList').innerHTML=L.length?`<div class="tbl scroll" style="max-height:640px"><table class="mt kt"><thead><tr>${hasC?'<th>SAP ID</th>':''}<th>ชื่ออะไหล่ (PART NAME)</th>${hasP?'<th>PART NO</th>':''}<th class="num">คลังหลัก<div class="small">STORE SORTING</div></th>${hasB?'<th class="num">คลังสำรอง<div class="small">STORE AMF</div></th>':''}</tr></thead><tbody>
+    ${show.map(x=>`<tr${bk(x)?' class="bkr"':''}>${hasC?`<td class="mono" data-l="SAP ID">${esc(x.code||'—')}</td>`:''}<td class="c wr"><b>${esc(x.name||'—')}</b></td>${hasP?`<td data-l="PART NO" class="wr">${esc(x.pno||'—')}</td>`:''}
+      <td class="num" data-l="คลังหลัก">${q(x.qty)}</td>${hasB?`<td class="num" data-l="คลังสำรอง AMF">${x.amf>0?`<b class="bkq">${fmtQ(x.amf)}</b>`:x.amf===null?'—':'0'}</td>`:''}</tr>`).join('')}</tbody></table></div>${L.length>show.length?`<div class="pnote">แสดง ${show.length} จาก ${L.length.toLocaleString()} รายการ พิมพ์ค้นหาเพื่อกรองให้แคบลง</div>`:''}`:'<div class="empty">ไม่พบอะไหล่ตามเงื่อนไขนี้</div>';
+}
+function gotoStock(q){location.hash='#stock';setTimeout(()=>{$('kQ').value=q;KF='';renderStock()},0)}
+
 /* ---------- tabs ---------- */
 function route(){
-  let v=location.hash==='#admin'?'admin':location.hash==='#plan'?'plan':location.hash==='#parts'?'parts':'search';
+  let v=location.hash==='#admin'?'admin':location.hash==='#plan'?'plan':location.hash==='#parts'?'parts':location.hash==='#stock'?'stock':'search';
   if(v!=='search'&&!canAdmin()){v='search';history.replaceState(null,'','#search')}
   $('scrBtn').hidden=!canSnap();
+  if(v!=='admin')loadStock(); // Supervisor ขึ้นไป: โหลดข้อมูลคลังครั้งแรกที่ต้องใช้
   const admin=v==='admin';
-  for(const k of ['search','plan','parts','admin']){$('v-'+k).hidden=v!==k;const t=$('t-'+k);if(v===k)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
+  for(const k of ['search','plan','parts','stock','admin']){$('v-'+k).hidden=v!==k;const t=$('t-'+k);if(v===k)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
   if(v==='plan')initPlanView();
   if(v==='parts')initParts();
-  $('sub').textContent=v==='parts'?'อะไหล่ที่มีการแจ้งชำรุดใน DM ที่ยังเปิดอยู่ สำหรับทำเรื่องขอเบิก':v==='plan'?'คาดการณ์วันซ่อมบำรุงและอะไหล่จากประวัติ DM':admin?'สำหรับผู้ดูแล: นำเข้า แก้ไข และเผยแพร่ข้อมูลให้ทุกคน':'พิมพ์รหัส หรือถ่ายรูปป้ายบนเครื่อง ระบบจะแสดงข้อมูลออกมา';
-  $('pubbar').hidden=!(admin&&(dirty+dirtyS+dirtyM)>0);
+  if(v==='stock')initStock();
+  $('sub').textContent=v==='stock'?'ยอดอะไหล่คงเหลือในคลัง ดูได้ว่าอะไหล่ที่พังมีของหรือไม่':v==='parts'?'อะไหล่ที่มีการแจ้งชำรุดใน DM ที่ยังเปิดอยู่ สำหรับทำเรื่องขอเบิก':v==='plan'?'คาดการณ์วันซ่อมบำรุงและอะไหล่จากประวัติ DM':admin?'สำหรับผู้ดูแล: นำเข้า แก้ไข และเผยแพร่ข้อมูลให้ทุกคน':'พิมพ์รหัส หรือถ่ายรูปป้ายบนเครื่อง ระบบจะแสดงข้อมูลออกมา';
+  $('pubbar').hidden=!(admin&&(dirty+dirtyS+dirtyM+dirtyK)>0);
 }
 window.addEventListener('hashchange',route);
 
@@ -1511,14 +1615,14 @@ $('login').onclick=async()=>{
 };
 $('logout').onclick=()=>{
   if((dirty+dirtyS+dirtyM)&&!$('logout').dataset.sure){$('logout').dataset.sure=1;$('logout').textContent='ยังไม่เผยแพร่ กดอีกครั้งเพื่อออก';return}
-  GH=null;ss.del(GKEY);draft=null;dirty=0;draftS=null;dirtyS=0;draftM=null;dirtyM=0;sel=null;delete $('logout').dataset.sure;$('logout').textContent='ตัดการเชื่อมต่อ GitHub';
+  GH=null;ss.del(GKEY);draft=null;dirty=0;draftS=null;dirtyS=0;draftM=null;dirtyM=0;draftK={sheets:[]};dirtyK=0;sel=null;delete $('logout').dataset.sure;$('logout').textContent='ตัดการเชื่อมต่อ GitHub';
   useSysToken();if(GH&&canAdmin()){enterAdmin();return}
   $('a-main').hidden=true;$('a-login').hidden=false;route();
 };
 function enterAdmin(){
   $('a-login').hidden=true;$('a-main').hidden=false;
   $('a-who').textContent=USERS?ME:GH.login;$('logout').hidden=!!GH.sys;
-  draft=clone(DB);delete draft.sample;dirty=0;sel=null;draftS=clone({sheets:ST.sheets.map(s=>({name:s.name,headers:s.headers,rows:s.rows})),source:ST.source});dirtyS=0;draftM=plainCopy(MC);dirtyM=0;
+  draft=clone(DB);delete draft.sample;dirty=0;sel=null;draftS=clone({sheets:ST.sheets.map(s=>({name:s.name,headers:s.headers,rows:s.rows})),source:ST.source});dirtyS=0;draftM=plainCopy(MC);dirtyM=0;draftK={source:STK.source,sheets:STK.sheets.map(s=>({name:s.name,headers:s.headers,rows:s.rows}))};dirtyK=0;
   renderAdmin();applyAccess();checkToken();
 }
 function renderAdmin(){
@@ -1538,7 +1642,11 @@ function renderAdmin(){
     const ci0=draftM.sheets[0]?draftM.sheets[0].headers[codeIdx(draftM.sheets[0])]:'';let wd=0,wst=0;for(const k of fks){if(DIDX.has(k))wd++;if(SIDX.has(k))wst++}
     $('a-minfo').textContent=`ตอนนี้: ${fks.size.toLocaleString()} เครื่อง (คอลัมน์รหัส: ${ci0}) · มีรายละเอียด ${wd.toLocaleString()} · มีประวัติ DM ${wst.toLocaleString()}${dirtyM?' · ยังไม่เผยแพร่':''}`}
   else $('a-minfo').textContent='ตอนนี้: ยังไม่ได้นำเข้า ระบบจึงค้นหาจากรหัสในไฟล์รายละเอียดแทน';
-  const parts=[];if(dirtyM)parts.push('รายชื่อเครื่องจักร');if(dirty)parts.push('รายละเอียด');if(dirtyS)parts.push('สถานะ');
+  const kn=draftK.sheets.reduce((n,s)=>n+s.rows.length,0);
+  if(kn){const c=stockCols(draftK.sheets[0]),H=draftK.sheets[0].headers,nm=i=>i>=0?`“${H[i]}”`:'ไม่พบ';
+    $('a-kinfo').textContent=`ตอนนี้: ${kn.toLocaleString()} รายการ · คอลัมน์ที่ใช้ — SAP ID: ${nm(c.ci)} · ชื่อ: ${nm(c.ni)} · PART NO: ${nm(c.pi)} · คลังหลัก: ${nm(c.qi)} · คลังสำรอง: ${nm(c.bi)}${dirtyK?' · ยังไม่เผยแพร่':''}`}
+  else $('a-kinfo').textContent='ตอนนี้: ยังไม่มีข้อมูลอะไหล่ในคลัง';
+  const parts=[];if(dirtyM)parts.push('รายชื่อเครื่องจักร');if(dirty)parts.push('รายละเอียด');if(dirtyS)parts.push('สถานะ');if(dirtyK)parts.push('อะไหล่ในคลัง');
   $('pubtxt').textContent=`มีการแก้ไข${parts.join(' และ ')}ที่ยังไม่เผยแพร่`;
   route();
 }
@@ -1603,6 +1711,8 @@ function bindImport(inputId,statusId,apply){
 const plainCopy=o=>({source:o.source,sheets:(o.sheets||[]).map(s=>({name:s.name,headers:s.headers,rows:s.rows}))});
 bindImport('xl0','a-mstatus',(file,sheets)=>{draftM={source:file.name,sheets};dirtyM++;renderAdmin()});
 bindImport('xl','a-xstatus',(file,sheets)=>{draft={source:file.name,sheets};sel=null;dirty++;renderAdmin()});
+bindImport('xl3','a-kstatus',(file,sheets)=>{draftK={source:file.name,sheets:sheets.map(s=>({name:s.name,headers:s.headers,rows:s.rows}))};dirtyK++;renderAdmin()});
+$('dl3').onclick=()=>{if(!draftK.sheets.length){say('a-kstatus','ยังไม่มีข้อมูลคลังให้ดาวน์โหลด','err');return}downloadBook(draftK.sheets,'stock.xlsx','a-kstatus')};
 bindImport('xl2','a-sstatus',(file,sheets)=>{
   const r=buildStatusIndex({sheets});
   draftS={source:file.name,sheets:sheets.map(s=>({name:s.name,headers:s.headers,rows:s.rows}))};dirtyS++;renderAdmin();
@@ -1616,7 +1726,7 @@ function downloadBook(sheets,name,statusId){
 $('dl').onclick=()=>downloadBook(draft.sheets,'machine-data.xlsx','a-xstatus');
 $('dl0').onclick=()=>{if(!draftM.sheets.length){say('a-mstatus','ยังไม่มีรายชื่อเครื่องจักรให้ดาวน์โหลด','err');return}downloadBook(draftM.sheets,'machine-list.xlsx','a-mstatus')};
 $('dl2').onclick=()=>{if(!draftS.sheets.length){say('a-sstatus','ยังไม่มีข้อมูลสถานะให้ดาวน์โหลด','err');return}downloadBook(draftS.sheets,'machine-status.xlsx','a-sstatus')};
-$('discard').onclick=()=>{draft=clone(DB);delete draft.sample;dirty=0;sel=null;draftS={sheets:ST.sheets.map(s=>({name:s.name,headers:s.headers,rows:s.rows})),source:ST.source};dirtyS=0;draftM=plainCopy(MC);dirtyM=0;renderAdmin()};
+$('discard').onclick=()=>{draftK={source:STK.source,sheets:STK.sheets.map(s=>({name:s.name,headers:s.headers,rows:s.rows}))};dirtyK=0;draft=clone(DB);delete draft.sample;dirty=0;sel=null;draftS={sheets:ST.sheets.map(s=>({name:s.name,headers:s.headers,rows:s.rows})),source:ST.source};dirtyS=0;draftM=plainCopy(MC);dirtyM=0;renderAdmin()};
 $('publish').onclick=async()=>{
   const b=$('publish');b.disabled=true;b.textContent='กำลังเผยแพร่…';
   const put=async(path,src,msg)=>{
@@ -1633,6 +1743,8 @@ $('publish').onclick=async()=>{
     if(dirty){DB=await put('data.json',draft,'อัปเดตรายละเอียดเครื่องจักร');if(!USERS)ls.set(CKEY,JSON.stringify(DB));dirty=0;say('a-xstatus','เผยแพร่รายละเอียดแล้ว ทุกคนจะเห็นภายใน 1–2 นาที','good')}
     at='a-sstatus';
     if(dirtyS){ST=await put('status.json',draftS,'อัปเดตสถานะเครื่องจักร (DM)');if(!USERS)ls.set(SKEY,JSON.stringify(ST));dirtyS=0;say('a-sstatus','เผยแพร่สถานะแล้ว ทุกคนจะเห็นภายใน 1–2 นาที','good')}
+    at='a-kstatus';
+    if(dirtyK){STK=await put('stock.json',draftK,'อัปเดตอะไหล่ในคลัง');stkLoaded=true;stkCache.clear();buildStock();dirtyK=0;say('a-kstatus','เผยแพร่อะไหล่ในคลังแล้ว Supervisor ขึ้นไปจะเห็นภายใน 1–2 นาที','good')}
     buildIndex();draft=clone(DB);delete draft.sample;draftS={sheets:ST.sheets.map(s=>({name:s.name,headers:s.headers,rows:s.rows})),source:ST.source};draftM=plainCopy(MC);renderAdmin();
   }catch(e){renderAdmin();
     say(at,ghErr(e),'err');if(e.status===401)checkToken();
@@ -1656,7 +1768,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=40; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=42; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
@@ -2086,17 +2198,18 @@ function renderParts(){
     const a=$('qAll');if(a){a.checked=QSEL.size>0&&QSEL.size===L.length;a.indeterminate=QSEL.size>0&&QSEL.size<L.length}};
   syncSel();
   const oldSc=$('qList').querySelector('.qt'),keepTop=oldSc?oldSc.scrollTop:0;
-  $('qList').innerHTML=L.length?`<div class="tbl scroll qt" style="max-height:640px"><table><thead><tr><th class="ck"><input type="checkbox" id="qAll" aria-label="เลือกทั้งหมด"${QSEL.size&&QSEL.size===L.length?' checked':''}></th><th>อะไหล่ (${L.length.toLocaleString()} ชนิด)</th><th>จำนวน</th><th>ปิดใช้งาน</th><th>ระดับ 2–3</th><th>ระดับ 1</th><th>ค้างนานสุด</th></tr></thead><tbody>
-    ${L.map(g=>`<tr class="qp" data-k="${esc(g.k)}"><td class="ck"><input type="checkbox" data-k="${esc(g.k)}"${QSEL.has(g.k)?' checked':''} aria-label="เลือก ${esc(g.name)}"></td><td class="nm wr">${esc(g.name)} <span class="ar">›</span></td><td><b>${g.n.toLocaleString()}</b></td><td>${g.off?`<span class="st off">${g.off}</span>`:'—'}</td><td>${g.l2?`<span class="st l2">${g.l2}</span>`:'—'}</td><td>${g.l1?`<span class="st l1">${g.l1}</span>`:'—'}</td><td>${g.days.toLocaleString()} วัน</td></tr>`).join('')}
+  $('qList').innerHTML=L.length?`<div class="tbl scroll qt" style="max-height:640px"><table><thead><tr><th class="ck"><input type="checkbox" id="qAll" aria-label="เลือกทั้งหมด"${QSEL.size&&QSEL.size===L.length?' checked':''}></th><th>อะไหล่ (${L.length.toLocaleString()} ชนิด)</th><th>จำนวน</th><th>ปิดใช้งาน</th><th>ระดับ 2–3</th><th>ระดับ 1</th><th>ค้างนานสุด</th>${STKI.length?'<th>ในคลัง</th>':''}</tr></thead><tbody>
+    ${L.map(g=>`<tr class="qp" data-k="${esc(g.k)}"><td class="ck"><input type="checkbox" data-k="${esc(g.k)}"${QSEL.has(g.k)?' checked':''} aria-label="เลือก ${esc(g.name)}"></td><td class="nm wr">${esc(g.name)} <span class="ar">›</span></td><td><b>${g.n.toLocaleString()}</b></td><td>${g.off?`<span class="st off">${g.off}</span>`:'—'}</td><td>${g.l2?`<span class="st l2">${g.l2}</span>`:'—'}</td><td>${g.l1?`<span class="st l1">${g.l1}</span>`:'—'}</td><td>${g.days.toLocaleString()} วัน</td>${STKI.length?`<td class="skc" data-sq="${esc(g.name)}">${stockBadge(g.name)}</td>`:''}</tr>`).join('')}
     </tbody></table></div><div class="pnote">แตะชื่ออะไหล่เพื่อเปิดหน้าต่างรายการเลข DM และตำแหน่งที่แจ้ง · ติ๊กเลือกเฉพาะอะไหล่ที่จะขอเบิกแล้วกดดาวน์โหลด</div>`:'<div class="empty">ไม่มี DM ที่เปิดอยู่ตามเงื่อนไขนี้</div>';
   const list=$('qList'),sc=list.querySelector('.qt');if(sc&&keepTop&&!QRESET)sc.scrollTop=keepTop;QRESET=false;
   // แตะชื่ออะไหล่ → เปิดหน้าต่างป๊อปอัพ ตารางด้านหลังไม่ถูกวาดใหม่และไม่ขยับ
   const byK=new Map(L.map(g=>[g.k,g]));
   list.querySelectorAll('tr.qp').forEach(tr=>tr.onclick=ev=>{if(ev.target.closest('input'))return;openPartModal(byK.get(tr.dataset.k),syncSel)});
+  list.querySelectorAll('td.skc').forEach(td=>td.onclick=ev=>{ev.stopPropagation();gotoStock(td.dataset.sq)});
   list.querySelectorAll('tr.qp input').forEach(c=>c.onchange=()=>{c.checked?QSEL.add(c.dataset.k):QSEL.delete(c.dataset.k);syncSel()});
   const all=$('qAll');if(all){syncSel();all.onchange=()=>{QSEL=all.checked?new Set(L.map(g=>g.k)):new Set();list.querySelectorAll('tr.qp input').forEach(c=>c.checked=all.checked);syncSel()}}
   $('qXl').onclick=()=>{const G=QSEL.size?L.filter(g=>QSEL.has(g.k)):L;
-    downloadBook([{name:'สรุปขอเบิก',headers:['ลำดับ','อะไหล่','จำนวน (รายการ)','ปิดใช้งาน','ระดับ 2–3','ระดับ 1','ค้างนานสุด (วัน)','เลข DM'],rows:G.map((g,i)=>[i+1,g.name,g.n,g.off,g.l2,g.l1,g.days,g.list.map(e=>e.doc).filter(Boolean).join(', ')])},
+    downloadBook([{name:'สรุปขอเบิก',headers:['ลำดับ','อะไหล่','จำนวน (รายการ)','ปิดใช้งาน','ระดับ 2–3','ระดับ 1','ค้างนานสุด (วัน)','คลังหลัก (STORE SORTING)','คลังสำรอง (STORE AMF)','SAP ID','เลข DM'],rows:G.map((g,i)=>{const k=STKI.length?stockFor(g.name):null,ok=k&&!k.many;return [i+1,g.name,g.n,g.off,g.l2,g.l1,g.days,STKI.length?(ok?k.qty:k?'หลายรายการ':'ไม่พบในคลัง'):'',ok?k.amf:'',ok?k.items.map(x=>x.code).join(', '):'',g.list.map(e=>e.doc).filter(Boolean).join(', ')]})},
       {name:'รายการ DM',headers:['อะไหล่','เลข DM','ตำแหน่ง','พื้นที่','วันที่เสีย','ค้าง (วัน)','ระดับ','แผนการแก้ไข','WORK PERMIT','อาการ'],rows:G.flatMap(g=>g.list.map(e=>[g.name,e.doc,e.code,e.area||'',fmtD(e.d),Math.round((today-dayStart(e.d))/DAY),e.lvTxt,e.plan,e.wp,e.sym]))}],
       `parts-open-dm-${isoD(today)}.xlsx`,'qStatus')};
 }
@@ -2294,7 +2407,7 @@ $('uadd').onclick=async()=>{
   if(p.length<6){say('u-status','รหัสผ่านต้องยาวอย่างน้อย 6 ตัว','err');return}
   if(!GH){say('u-status','ต้องเชื่อมต่อ GitHub ก่อน','err');return}
   if(!USERS){ // เปิดระบบครั้งแรก
-    if(dirty||dirtyS||dirtyM){say('u-status','มีการแก้ไขข้อมูลที่ยังไม่เผยแพร่ กด “เผยแพร่ให้ทุกคน” ก่อน','err');return}
+    if(dirty||dirtyS||dirtyM||dirtyK){say('u-status','มีการแก้ไขข้อมูลที่ยังไม่เผยแพร่ กด “เผยแพร่ให้ทุกคน” ก่อน','err');return}
     return userOp(async()=>{
       DKEY=await importDKey(crypto.getRandomValues(new Uint8Array(32)));
       const nu={v:2,users:{[await uhash(u)]:await userEntry(u,p,'admin')}};
