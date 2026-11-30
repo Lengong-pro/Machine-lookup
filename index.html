@@ -282,7 +282,8 @@ dl>:nth-last-child(-n+2){border-bottom:0}
 .mt .mono{font-family:var(--f-mono,ui-monospace,monospace);white-space:nowrap}
 .sk{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
 .sk.ok{background:color-mix(in srgb,#16a34a 14%,transparent);color:#15803d}.sk.out{background:var(--off-bg);color:var(--off-fg)}.sk.na{background:var(--surface-2);color:var(--muted);font-weight:500}.sk.bk{background:var(--l2-bg);color:var(--l2-fg)}.bkq{color:var(--l2-fg)}
-td.skc{cursor:pointer}td.skc .sk{margin-left:0}.kt td.num,.kt th.num{text-align:right;white-space:nowrap}@media (max-width:600px){.kt td.num{text-align:left;justify-content:flex-start}.kpis.q4:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+td.skc{cursor:pointer}.tbl tr.l1 td.stick{background:linear-gradient(color-mix(in srgb,var(--l1-bg) 22%,transparent),color-mix(in srgb,var(--l1-bg) 22%,transparent)),var(--surface)}.tbl tr.l2 td.stick{background:linear-gradient(color-mix(in srgb,var(--l2-bg) 22%,transparent),color-mix(in srgb,var(--l2-bg) 22%,transparent)),var(--surface)}.tbl tr.off td.stick{background:linear-gradient(color-mix(in srgb,var(--off-bg) 22%,transparent),color-mix(in srgb,var(--off-bg) 22%,transparent)),var(--surface)}
+.tbl .stick{position:sticky;right:0;z-index:1;background:var(--surface);box-shadow:-8px 0 10px -8px rgba(0,0,0,.25);white-space:nowrap}.tbl thead .stick{background:var(--surface-2);z-index:2}td.skc .sk{margin-left:0}.kt td.num,.kt th.num{text-align:right;white-space:nowrap}@media (max-width:600px){.kt td.num{text-align:left;justify-content:flex-start}.kpis.q4:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
 .tbl tr.pick{cursor:pointer}.tbl tr.pick:hover td{background:var(--surface-2)}.tbl tr.sel td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--fg)}
@@ -820,6 +821,7 @@ async function loadStock(){
   let k=o;if(o&&!o.missing&&o.ct){try{k=await decObj(o)}catch(e){console.error(e);k=null}}
   STK=k&&!k.missing&&k.sheets?k:{sheets:[]};if(USERS)ls.del(KKEY);buildStock();
   if(!$('v-stock').hidden)renderStock();if(!$('v-parts').hidden&&typeof renderParts==='function')renderParts();
+  if(STKI.length&&CUR_FK&&$('out').innerHTML){MULTI_KEEP=!!$('multi').innerHTML;showMachine(CUR_FK,true,CUR_G)} // การ์ดที่เปิดอยู่ → เติมคอลัมน์คลัง
 }
 const stkNorm=t=>String(t||'').toLowerCase().replace(/[\s\-_.,:;/\\()\[\]"'+=]+/g,'');
 function stockCols(sh){ // หัวตารางไฟล์คลัง: SAP ID · PART NAME · PART NO · STORE SORTING (คลังหลัก) · STORE AMF (คลังสำรอง) — คอลัมน์อื่นไม่ใช้
@@ -924,12 +926,16 @@ function statusHTML(recs){
     const cnt={};if(c.si>=0)for(const r of rows){const v=String(r[c.si]||'').trim();if(v)cnt[v]=(cnt[v]||0)+1}
     const lvls=Object.keys(cnt).sort((a,b)=>LV_ORDER[stClass(b)]-LV_ORDER[stClass(a)]);
     const show=sh.headers.map((h,i)=>i).filter(i=>i!==c.mi&&!HIDE_COLS.test(String(sh.headers[i]).trim()));
+    const stk=c.pi>=0&&show.includes(c.pi)&&canPlan()&&STKI.length>0; // Supervisor ขึ้นไป: คอลัมน์อะไหล่ในคลัง ถัดจากอะไหล่
     html+=`<div class="sum"><span>ทั้งหมด <b>${rows.length}</b> รายการ</span>${lvls.map(v=>`<span class="lv"><span class="st ${stClass(v)}">${esc(v)}</span><b>${cnt[v]}</b></span>`).join('')}</div>
-     <div class="tbl"><table><thead><tr>${show.map(i=>`<th>${esc(sh.headers[i])}</th>`).join('')}</tr></thead><tbody>
+     <div class="tbl"><table><thead><tr>${show.map(i=>`<th>${esc(sh.headers[i])}</th>`+(stk&&i===c.pi?'<th class="skc stick">อะไหล่ในคลัง</th>':'')).join('')}</tr></thead><tbody>
      ${rows.map(r=>`<tr class="${c.si>=0?stClass(r[c.si]):''}">${show.map(i=>{const h=sh.headers[i],v=r[i]??'';
         if(i===c.si)return `<td>${v?`<span class="st ${stClass(v)}">${esc(v)}</span>`:''}</td>`;
         if(/DM/i.test(h)&&/^DM/i.test(v))return `<td class="dm">${esc(v)}</td>`;
-        return `<td${String(v).length>24?' class="wr"':''}>${esc(v)}</td>`}).join('')}</tr>`).join('')}
+        const td=`<td${String(v).length>24?' class="wr"':''}>${esc(v)}</td>`;
+        if(stk&&i===c.pi){const p=String(v).replace(/-+$/,'').trim(),open=c.si>=0&&stClass(r[c.si])!=='ok';
+          return td+`<td class="skc stick">${!p?'—':open?`<span data-stk="${esc(p)}">${stockBadge(p)}</span>`:'<span class="small">ปิด DM แล้ว</span>'}</td>`}
+        return td}).join('')}</tr>`).join('')}
      </tbody></table></div>`;
   }
   return html;
@@ -960,9 +966,10 @@ function guessCodes(q,limit=50){ // ขั้นที่ 2: เดาตำแ�
 }
 function machineHint(fk){const d=DIDX.get(fk),r=SIDX.get(fk);return [d?'มีรายละเอียด':'',r&&r.length?`DM ${r.length}`:''].filter(Boolean).join(' · ')||'ยังไม่มีข้อมูลเพิ่มเติม'}
 function hl(code,q){const qt=new Set(toks(q));return esc(code).replace(/[A-Z]+|\d+/g,t=>qt.has(/^\d/.test(t)?String(+t):t)?`<mark>${t}</mark>`:t)}
-let MULTI_KEEP=false;
+let MULTI_KEEP=false,CUR_FK=null,CUR_G=null;
 function showMachine(fk,quiet,guessFrom){ // ขั้นที่ 4–5: ดึงรายละเอียด + สถานะ DM แล้วแสดงผล
   if(!MULTI_KEEP)$('multi').innerHTML='';MULTI_KEEP=false; // เปิดจากที่อื่น → ปิดตารางหลายตำแหน่ง
+  CUR_FK=fk;CUR_G=guessFrom;
   const m=MIDX.get(fk),dets=DIDX.get(fk)||[],recs=SIDX.get(fk)||[],code=(m&&m.code)||(dets[0]&&dets[0].code)||fk;
   const items=[],seen=new Set();
   const add=(h,v)=>{h=String(h||'').trim();v=String(v??'').trim();if(!v||v==='-'||seen.has(h.toLowerCase()))return;seen.add(h.toLowerCase());items.push([h,v])};
@@ -1515,6 +1522,7 @@ $('snap').addEventListener('pointerup',()=>{if(!sp)return;const {R0,x0,y0,x1=x0,
 $('snapX').onclick=closeSnap;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('snap').hidden)closeSnap()});
 $('scrBtn').onclick=startSnap;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stk]');if(b&&canPlan())gotoStock(b.dataset.stk)});
 // วางรูปจากคลิปบอร์ด (เช่น Win+Shift+S แล้ว Ctrl+V) ในหน้าค้นหา — Supervisor ขึ้นไป
 document.addEventListener('paste',e=>{if(!canSnap()||$('v-search').hidden)return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.type.startsWith('image/'));
   if(!it)return;e.preventDefault();const f=it.getAsFile();if(f)useImage(f)});
@@ -1768,7 +1776,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=42; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=43; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
