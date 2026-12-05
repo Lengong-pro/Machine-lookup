@@ -1769,7 +1769,7 @@ $('rqSend').onclick=async()=>{
 const reqPN=t=>String(t||'').toLowerCase().replace(/[^0-9a-z\u0e00-\u0e7f]+/g,' ').trim();
 const reqNum=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return n>0?n:0};
 const reqColV=(e,re)=>{if(!e)return '';const i=e.sh.headers.findIndex(h=>re.test(String(h).trim()));return i<0?'':String(e.r[i]??'').trim()};
-const reqMainType=fk=>reqColV(MIDX.get(fk),/^ประเภทเครื่องจักร$/)||reqColV((DIDX.get(fk)||[])[0],/^main\s*type$/i)||reqColV(MIDX.get(fk),/^main\s*type$/i);
+const reqMainType=fk=>reqColV(MIDX.get(fk),/^ประเภทเครื่องจักร$/)||reqColV((DIDX.get(fk)||[])[0],/^main\s*type$/i)||reqColV(MIDX.get(fk),/^main\s*type$/i)||reqColV((SIDX.get(fk)||[])[0],/^machine\s*type$/i);
 function reqAreaOf(fk){const code=codeOfFk(fk);if(isTray(code))return TMS+' · '+trayType(code);const a=areaOf(fk);if(a)return a;
   try{const e=(buildPlan().byM.get(fk)||[]).find(e=>e.area&&e.area!==NOAREA);if(e)return e.area}catch(_){}return ''}
 function reqSpec(fk){ // สเปกของเครื่องจากไฟล์รายละเอียด (ทุกแท็บ รวม Belt-SAT / Belt-MTB)
@@ -1789,21 +1789,21 @@ function reqSpecTxt(S){const f=n=>String(+n.toFixed(2));return [S.belts.length?`
   S.rw||S.rohm?`R-Brake${S.rw?' '+f(S.rw)+' W':''}${S.rw&&S.rohm?' /':''}${S.rohm?' '+f(S.rohm)+' Ω':''}`:''].filter(Boolean)}
 const reqKwOf=t=>{const m=String(t).match(/(\d+(?:[.,]\d+)?)\s*kw/i);return m?parseFloat(m[1].replace(',','.')):0};
 function reqPartCat(n){ // อะไหล่ที่ต้องตรงกับขนาด/สเปกของเครื่อง
-  if(/r[\s\-_]*brake|brake[\s\-_]*resist|braking[\s\-_]*resist|resistor|ตัวต้านทาน/i.test(n))return 'rb';
-  if(/\bvfd\b|inverter|อินเวอร์เตอร์|frequency[\s\-]*conv|sinamics|\bg120|movitrac|micromaster/i.test(n))return 'vfd';
-  if(/mot[oe]r|มอเตอร์|\b1LE\d/i.test(n)&&!/bracket|cover|\bfan\b|coupling|\bbase\b|mount|terminal|cable|shaft|plate|sensor/i.test(n))return 'mot';
-  if(/belt|สายพาน|\bBH-(FAB|PUL|PAR)\b/i.test(n)&&!/tension|scraper|clean|guide|clamp|bracket|support|cover|pulley|roller|lacing|spindle|plate/i.test(n))return 'belt';
+  if(/r[\s\-_]*br[ea]a?k|brake[\s\-_]*resist|braking[\s\-_]*resist|resistor|ตัวต้านทาน/i.test(n))return 'rb';
+  if(/\bvfd\b|inverter|อินเวอร์เตอร์|frequency[\s\-]*conv|sinamics|(single|double)\s*motor\s*module|\bg120|movitrac|micromaster/i.test(n))return 'vfd';
+  if(/mot[oe]r|มอเตอร์|\b1LE\d/i.test(n)&&!/bracket|cover|\bfan\b|coupling|\bbase\b|mount|terminal|cable|shaft|plate|sensor|switch|pulley/i.test(n))return 'mot';
+  if(/belt|สายพาน|\bBH-(FAB|PUL|PAR)\b/i.test(n)&&!/tension|scraper|clean|guide|clamp|bracket|support|cover|pulley|roller|lacing|spindle|plate|holder|edge/i.test(n))return 'belt';
   return '';
 }
 function reqFit(x,S){ // f: match / nomatch / unk / '' (อะไหล่ทั่วไป ไม่ขึ้นกับขนาด)
   const c=x.cat,n=x.name;if(!c)return {f:''};
-  if(c==='belt'){if(!S.belts.length)return {f:'unk'};const nums=(n.match(/\d{3,5}/g)||[]).map(Number).filter(v=>v>=300);if(!nums.length)return {f:'unk'};
+  if(c==='belt'){if(!S.belts.length)return {f:'unk',m:1};const nums=[...n.replace(/(\d),(\d{3})(?!\d)/g,'$1$2').matchAll(/(?:\bL\s*=?\s*|\b(?:PAR|PUL\w*|WLK|PAZ|PZA|FAB)\s*-\s*)(\d{3,7})/gi)].map(m=>+m[1]);if(!nums.length)return {f:'unk'};
     const b=S.belts.find(b=>nums.some(v=>Math.abs(v-b)<=2));return b?{f:'match',t:`ตรงความยาว L=${b}`,l:b}:{f:'nomatch',t:'ความยาวไม่ตรงกับเครื่องนี้'}}
   if(c==='mot'){const tc=reqPN(S.mtype).replace(/ /g,''),kw=reqKwOf(n);
     if(tc.length>=6){const k=tc.slice(0,10);if(x.c.includes(k))return {f:'match',t:'ตรงรุ่นมอเตอร์เครื่องนี้'};if(/1le\d/.test(x.c))return {f:'nomatch',t:'รุ่นมอเตอร์ไม่ตรงกับเครื่องนี้'}}
-    if(kw&&S.mkw)return Math.abs(kw-S.mkw)<.01?{f:'match',t:`ตรง ${S.mkw} kW`}:{f:'nomatch',t:`${kw} kW ไม่ตรงกับเครื่องนี้ (${S.mkw} kW)`};return {f:'unk'}}
-  if(c==='vfd'){const kw=reqKwOf(n);if(kw&&S.vkw)return Math.abs(kw-S.vkw)<.01?{f:'match',t:`ตรง ${S.vkw} kW`}:{f:'nomatch',t:`${kw} kW ไม่ตรงกับเครื่องนี้ (${S.vkw} kW)`};return {f:'unk'}}
-  if(c==='rb'){const w=(n.match(/(\d+)\s*w(?:att)?\b/i)||[])[1],o=(n.match(/(\d+)\s*(?:ohm|Ω|r)\b/i)||[])[1];let ok=0,bad=0;
+    if(kw&&S.mkw)return Math.abs(kw-S.mkw)<.01?{f:'match',t:`ตรง ${S.mkw} kW`}:{f:'nomatch',t:`${kw} kW ไม่ตรงกับเครื่องนี้ (${S.mkw} kW)`};return S.mkw||tc.length>=6?{f:'unk'}:{f:'unk',m:1}}
+  if(c==='vfd'){const kw=reqKwOf(n);if(kw&&S.vkw)return Math.abs(kw-S.vkw)<.01?{f:'match',t:`ตรง ${S.vkw} kW`}:{f:'nomatch',t:`${kw} kW ไม่ตรงกับเครื่องนี้ (${S.vkw} kW)`};return S.vkw?{f:'unk'}:{f:'unk',m:1}}
+  if(c==='rb'){if(!S.rw&&!S.rohm)return {f:'unk',m:1};const w=(n.match(/(\d+)\s*w(?:att)?\b/i)||[])[1],o=(n.match(/(\d+)\s*(?:ohm|Ω|r)\b/i)||[])[1];let ok=0,bad=0;
     if(w&&S.rw){+w===S.rw?ok++:bad++}if(o&&S.rohm){+o===S.rohm?ok++:bad++}
     return bad?{f:'nomatch',t:'ค่า R-Brake ไม่ตรงกับเครื่องนี้'}:ok?{f:'match',t:'ตรงค่า R-Brake เครื่องนี้'}:{f:'unk'}}
   return {f:''};
@@ -1841,15 +1841,15 @@ function reqSugRender(){
   const symF=famOf($('rqSym').value,''),symK=symF?reqPN(famTitle(symF)):'';
   const cands=[...idx];
   for(const l of S.belts){ // สายพานตามความยาวในข้อมูลเครื่อง (ถ้ายังไม่เคยมีประวัติขนาดนี้ที่ตำแหน่งนี้)
-    if(idx.some(x=>x.cat==='belt'&&x.byCode.get(code)&&reqFit(x,S).l===l))continue;
+    if(idx.some(x=>x.cat==='belt'&&reqFit(x,S).l===l))continue;
     const name=`Toothed belt, L = ${+l.toFixed(1)} mm${S.beltType?' '+S.beltType:''}`,k=reqPN(name);
     cands.push({k,c:k.replace(/ /g,''),w:k.split(' '),name,n:0,byCode:new Map(),byType:new Map(),cat:'belt',synth:l})}
   const L=[];let hid=0,shownBad=0;
   for(const x of cands){const here=x.byCode.get(code)||0,same=mt?x.byType.get(mt)||0:0,fit=x.synth?{f:'match',t:`ตามข้อมูลเครื่อง (Length Belt)`}:reqFit(x,S),sym=!!(symK&&x.k.includes(symK));let sc;
     if(toks.length){let t=0;for(const k of toks){const h=Math.max(...reqExpand(k).map(a=>reqTokHit(a,x)));if(!h){t=-1;break}t+=h}if(t<0)continue;
       sc=t*10+(x.k.startsWith(q)?8:0);if(fit.f==='nomatch'&&!here){if(!reqShowAll){hid++;continue}shownBad++}}
-    else{if(x.cat){if(!here&&fit.f!=='match')continue}else if(!here&&!same&&!sym)continue;sc=0}
-    sc+=here*25+(fit.f==='match'?(x.synth?30:18):fit.f==='nomatch'&&!here?-40:0)+(x.cat?0:Math.min(same,30)*.8)+Math.log1p(x.n)*2+(sym?12:0)+(x.stk&&!x.n?.5:0);
+    else{if(x.cat){if(!here&&fit.f!=='match'&&!(fit.m&&same))continue}else if(!here&&!same&&!sym)continue;sc=0}
+    sc+=here*25+(fit.f==='match'?(x.synth?30:18):fit.f==='nomatch'&&!here?-40:0)+(x.cat&&!fit.m?0:Math.min(same,30)*.8)+Math.log1p(x.n)*2+(sym?12:0)+(x.stk&&!x.n?.5:0);
     L.push({x,sc,here,same,fit})}
   L.sort((a,b)=>b.sc-a.sc||a.x.name.localeCompare(b.x.name));reqSugL=L.slice(0,12);reqSugI=-1;
   const foot=hid?`<button type="button" class="rqmore" data-all="1">แสดงอีก ${hid} รายการที่ขนาด/สเปกไม่ตรงกับเครื่องนี้</button>`:shownBad?`<button type="button" class="rqmore" data-all="0">ซ่อนรายการที่ขนาด/สเปกไม่ตรง</button>`:'';
@@ -1857,7 +1857,7 @@ function reqSugRender(){
   const hlp=n=>{let h=esc(n);for(const t of toks.flatMap(reqExpand).filter(t=>t.length>1).sort((a,b)=>b.length-a.length)){const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');h=h.replace(re,'<mark>$1</mark>')}return h};
   const tags=o=>{const a=[];if(o.here)a.push(`<span class="s">ตำแหน่งนี้ ${o.here} ครั้ง</span>`);
     if(o.fit.f==='match')a.push(`<span class="ft ok">✓ ${esc(o.fit.t)}</span>`);else if(o.fit.f==='nomatch')a.push(`<span class="ft bad">⚠ ${esc(o.fit.t)}</span>`);else if(o.fit.f==='unk'&&!o.here)a.push(`<span class="ft unk">ตรวจสอบขนาดก่อนเลือก</span>`);
-    if(!o.here&&!o.x.cat&&o.same)a.push(`<span class="s">เครื่องแบบเดียวกัน ${o.same} ครั้ง</span>`);else if(!o.here&&!o.same&&o.x.n&&!o.x.synth)a.push(`<span class="s">ทั้งระบบ ${o.x.n} ครั้ง</span>`);
+    if(!o.here&&(!o.x.cat||o.fit.m)&&o.same)a.push(`<span class="s">เครื่องแบบเดียวกัน ${o.same} ครั้ง</span>`);else if(!o.here&&!o.same&&o.x.n&&!o.x.synth)a.push(`<span class="s">ทั้งระบบ ${o.x.n} ครั้ง</span>`);
     if(!o.x.n&&o.x.stk&&!o.x.synth)a.push('<span class="s">จากรายการคลัง</span>');return a.join('')};
   $('rqPartSug').innerHTML=`<div class="sh">${q?'ระบบเดาว่าเป็น…':`เคยเปลี่ยนที่ตำแหน่งนี้ · ตรงสเปกเครื่องนี้ · ใช้บ่อยใน ${esc(mt||'เครื่องแบบเดียวกัน')}`}</div>`+
     reqSugL.map((o,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="false"${o.fit.f==='nomatch'&&!o.here?' class="bad"':''}><span class="c">${hlp(o.x.name)}</span><span class="tg">${tags(o)}</span></button>`).join('')+foot;
@@ -2202,7 +2202,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=48; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=49; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
