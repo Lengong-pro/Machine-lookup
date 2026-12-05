@@ -309,7 +309,13 @@ td.skc{cursor:pointer}.tbl tr.l1 td.stick{background:linear-gradient(color-mix(i
 .rqsug .sh{padding:7px 12px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--surface-2);position:sticky;top:0}
 .rqsug button{display:flex;flex-wrap:wrap;width:100%;justify-content:space-between;gap:2px 10px;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;color:var(--fg);text-align:left;font:inherit;cursor:pointer}
 .rqsug button:last-child{border-bottom:0}.rqsug button[aria-selected="true"],.rqsug button:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.rqsug .c{font-weight:600}.rqsug .s{font-size:12px;color:var(--muted)}.rqsug mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.rqsug .c{font-weight:600}.rqsug .tg{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:flex-end}.rqsug .s{font-size:12px;color:var(--muted)}
+.rqsug .ft{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}.rqsug .ft.ok{background:color-mix(in srgb,#16a34a 14%,var(--surface));color:#15803d}
+.rqsug .ft.bad{background:color-mix(in srgb,#dc2626 13%,var(--surface));color:#b91c1c}.rqsug .ft.unk{background:color-mix(in srgb,#d97706 14%,var(--surface));color:#b45309}
+.rqsug button.bad .c{color:var(--muted)}.rqsug .rqmore{justify-content:center;font-size:13px;font-weight:600;color:var(--accent);background:var(--surface-2)}
+.rqspec{margin-top:4px;line-height:1.5}.rqspec b{font-weight:600;color:var(--fg)}
+.rqarea{display:inline-block;vertical-align:middle;font-family:var(--f-body,inherit);font-size:12px;font-weight:700;letter-spacing:0;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,#0ea5e9 15%,var(--surface));color:#0369a1;border:1px solid color-mix(in srgb,#0ea5e9 40%,transparent);white-space:nowrap}
+.mhead .rqarea{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}.rqsug mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .rqctag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .rqctag.special{background:color-mix(in srgb,#7c3aed 14%,var(--surface));border-color:color-mix(in srgb,#7c3aed 45%,transparent);color:#6d28d9}
 .rqcf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.rqcf button{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
@@ -768,7 +774,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
 
 <div class="modal" id="reqModal" hidden role="dialog" aria-modal="true" aria-labelledby="rqTitle">
   <div class="mcard wide">
-    <div class="mhead"><svg class="ic"><use href="#i-inbox"/></svg><h2 id="rqTitle">ขอเปิด DM · <span class="mono" id="rqCode"></span></h2><button type="button" class="mx" id="rqClose" aria-label="ปิด">×</button></div>
+    <div class="mhead"><svg class="ic"><use href="#i-inbox"/></svg><h2 id="rqTitle">ขอเปิด DM · <span class="mono" id="rqCode"></span> <span class="rqarea" id="rqArea" hidden></span></h2><button type="button" class="mx" id="rqClose" aria-label="ปิด">×</button></div>
     <div class="mbody qm rqform">
       <div class="field"><span>ประเภทคำร้อง</span><div class="rqcat" role="radiogroup" aria-label="ประเภทคำร้อง">
         <label><input type="radio" name="rqCat" id="rqCatN" value="normal" checked><b>DM ทั่วไป</b><small>รูป 2–5 รูป</small></label>
@@ -776,9 +782,9 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
       <div class="rqkind"><label><input type="radio" name="rqKind" id="rqKindNew" checked> ขอเปิด DM ใหม่</label><label id="rqKindUpL"><input type="radio" name="rqKind" id="rqKindUp"> ขอปรับระดับ DM ที่มีอยู่</label></div>
       <label class="field" id="rqDocF" hidden><span>DM ที่ต้องการปรับระดับ</span><select id="rqDoc"></select></label>
       <label class="field"><span>ระดับที่ขอ</span><select id="rqLv"><option value="l1">เฝ้าระวัง ระดับ 1</option><option value="l2">เฝ้าระวัง ระดับ 2</option><option value="l3">เฝ้าระวัง ระดับ 3</option><option value="off">ปิดใช้งาน</option></select></label>
-      <label class="field"><span>อาการ / สาเหตุ *</span><textarea id="rqSym" rows="3" maxlength="500" placeholder="เช่น สายพานขาด มีเสียงดังผิดปกติ"></textarea></label>
-      <div class="field"><label for="rqPart">อะไหล่ที่ชำรุด (ถ้าทราบ)</label><input id="rqPart" maxlength="200" placeholder="พิมพ์บางส่วนของชื่อ เช่น belt, shaft, ลูกปืน" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="rqPartSug" aria-autocomplete="list">
-        <div class="rqsug" id="rqPartSug" role="listbox" aria-label="อะไหล่ที่ระบบเดา" hidden></div></div>
+      <label class="field"><span>อาการ / สาเหตุ *</span><textarea id="rqSym" rows="3" maxlength="500" placeholder="เช่น เพลาแตก, เพลามีเสียงดัง, ลิ่มสายพานฝั่ง D ชำรุด เป็นต้น"></textarea></label>
+      <div class="field"><label for="rqPart">อะไหล่ที่ชำรุด (ถ้าทราบ)</label><input id="rqPart" maxlength="200" placeholder="พิมพ์บางส่วนของชื่อ เช่น low, belt, เซ็นต์เซอร์ เป็นต้น" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="rqPartSug" aria-autocomplete="list">
+        <div class="small rqspec" id="rqSpec" hidden></div><div class="rqsug" id="rqPartSug" role="listbox" aria-label="อะไหล่ที่ระบบเดา" hidden></div></div>
       <div class="field"><span>รูปประกอบ * <span id="rqPhN" class="small"></span></span>
         <div class="rqphotos" id="rqPhotos"></div>
         <div class="rqadd" id="rqAddBox"><label class="btn ghost sm" for="rqCam">📷 ถ่ายรูป</label><label class="btn ghost sm" for="rqGal">🖼 เลือกจากคลังรูป</label></div>
@@ -1689,7 +1695,9 @@ function reqOpenForm(fk){
   reqPh=[];const M=$('reqModal');M.dataset.fk=fk;
   $('rqCode').textContent=code;
   $('rqKindUp').disabled=!openDM.length;$('rqKindUpL').classList.toggle('dis',!openDM.length);
-  $('rqKindNew').checked=true;$('rqCatN').checked=true;reqSugHide();reqPartCtx=fk;
+  $('rqKindNew').checked=true;$('rqCatN').checked=true;reqSugHide();reqPartCtx=fk;reqShowAll=false;
+  {const sp=reqSpecTxt(reqSpec(fk));$('rqSpec').innerHTML=sp.length?`สเปกเครื่องนี้: ${sp.map(x=>`<b>${esc(x)}</b>`).join(' · ')}`:'';$('rqSpec').hidden=!sp.length;
+   const ar=reqAreaOf(fk);$('rqArea').textContent=ar;$('rqArea').hidden=!ar}
   $('rqDoc').innerHTML=openDM.map(e=>`<option value="${esc(e.doc)}" data-lv="${esc(e.lvTxt||'')}" data-sym="${esc(e.sym||'')}" data-part="${esc(e.part||'')}">${esc(e.doc)} · ${esc(dmLvShort(e))} · ${esc(e.sym||'')}</option>`).join('');
   $('rqSym').value='';$('rqPart').value='';$('rqLv').value='l1';
   reqKindSync();reqPhRender();say('rqStatus','');$('rqSend').disabled=false;
@@ -1747,7 +1755,7 @@ $('rqSend').onclick=async()=>{
       await reqPut(path,enc,`รูปคำร้อง ${id} (${i+1})`);photos.push(path);
     }
     const sup=canPlan(),o=$('rqDoc').selectedOptions[0],lvTxt=$('rqLv').selectedOptions[0].textContent;
-    const meta={id,ts:now,user:ME,role:ROLE,code:codeOfFk(fk),fk,cat,kind:up?'up':'new',doc:up&&o?o.value:'',fromLv:up&&o?o.dataset.lv:'',level:lvTxt,sym,part:$('rqPart').value.trim(),photos,
+    const meta={id,ts:now,user:ME,role:ROLE,code:codeOfFk(fk),fk,area:reqAreaOf(fk),cat,kind:up?'up':'new',doc:up&&o?o.value:'',fromLv:up&&o?o.dataset.lv:'',level:lvTxt,sym,part:$('rqPart').value.trim(),photos,
       status:sup?'approved':'pending',auto:sup,by:sup?ME:'',at:sup?now:0,note:''};
     say('rqStatus','กำลังบันทึกคำร้อง…');
     await reqPut(`r/${mon}/${id}.json`,await encObj(meta),`คำร้องขอ${up?'ปรับระดับ':'เปิด'} DM (${lim.t}) ${meta.code} โดย ${ME}`);
@@ -1759,44 +1767,105 @@ $('rqSend').onclick=async()=>{
 
 /* ----- เดาชื่ออะไหล่ในฟอร์มคำร้อง: จากประวัติ DM ทั้งหมด (+ รายการคลังสำหรับ Supervisor) ----- */
 const reqPN=t=>String(t||'').toLowerCase().replace(/[^0-9a-z\u0e00-\u0e7f]+/g,' ').trim();
-const reqMType=c=>{const a=String(c||'').toUpperCase().split('-');for(let i=a.length-1;i>=0;i--){const t=a[i].replace(/[^A-Z]/g,'');if(t&&(i>0||a.length===1))return t}return ''};
+const reqNum=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return n>0?n:0};
+const reqColV=(e,re)=>{if(!e)return '';const i=e.sh.headers.findIndex(h=>re.test(String(h).trim()));return i<0?'':String(e.r[i]??'').trim()};
+const reqMainType=fk=>reqColV(MIDX.get(fk),/^ประเภทเครื่องจักร$/)||reqColV((DIDX.get(fk)||[])[0],/^main\s*type$/i)||reqColV(MIDX.get(fk),/^main\s*type$/i);
+function reqAreaOf(fk){const code=codeOfFk(fk);if(isTray(code))return TMS+' · '+trayType(code);const a=areaOf(fk);if(a)return a;
+  try{const e=(buildPlan().byM.get(fk)||[]).find(e=>e.area&&e.area!==NOAREA);if(e)return e.area}catch(_){}return ''}
+function reqSpec(fk){ // สเปกของเครื่องจากไฟล์รายละเอียด (ทุกแท็บ รวม Belt-SAT / Belt-MTB)
+  const S={belts:[],beltType:'',mkw:0,mtype:'',vkw:0,rw:0,rohm:0,main:reqMainType(fk)};
+  for(const e of (DIDX.get(fk)||[])){const bs=/belt/i.test(e.sh.name||'');
+    e.sh.headers.forEach((h,i)=>{if(i===e.ci)return;const t=String(h).trim(),v=e.r[i],x=String(v??'').trim();
+      if(/^type\s*belt$/i.test(t)){if(x&&x!=='-')S.beltType=S.beltType||x}
+      else if((/belt/i.test(t)&&/length|len\b|ยาว/i.test(t))||(bs&&/^(length|len|l|ความยาว)\b/i.test(t)&&!/conv/i.test(t))){const n=reqNum(v);if(n>=100)S.belts.push(n)}
+      else if(/^kw[\s_]*mot[eo]r|mot[eo]r[\s_]*kw/i.test(t))S.mkw=S.mkw||reqNum(v);
+      else if(/gear[\s_]*mot[eo]r|mot[eo]r[\s_]*type|type[\s_]*mot[eo]r/i.test(t)){if(x&&x!=='0'&&x!=='-')S.mtype=S.mtype||x}
+      else if(/vfd|inverter/i.test(t)&&/kw/i.test(t))S.vkw=S.vkw||reqNum(v);
+      else if(/r[\s_\-]*brake|brake[\s_]*res/i.test(t)){if(/ohm|Ω/i.test(t))S.rohm=S.rohm||reqNum(v);else if(/watt|\bw\b/i.test(t))S.rw=S.rw||reqNum(v)}})}
+  S.belts=[...new Set(S.belts)];return S;
+}
+function reqSpecTxt(S){const f=n=>String(+n.toFixed(2));return [S.belts.length?`สายพาน${S.beltType?' '+S.beltType:''} L=${S.belts.map(f).join(' / ')}`:'',
+  S.mkw||S.mtype?`มอเตอร์${S.mkw?' '+f(S.mkw)+' kW':''}${S.mtype?' ('+S.mtype+')':''}`:'',S.vkw?`VFD ${f(S.vkw)} kW`:'',
+  S.rw||S.rohm?`R-Brake${S.rw?' '+f(S.rw)+' W':''}${S.rw&&S.rohm?' /':''}${S.rohm?' '+f(S.rohm)+' Ω':''}`:''].filter(Boolean)}
+const reqKwOf=t=>{const m=String(t).match(/(\d+(?:[.,]\d+)?)\s*kw/i);return m?parseFloat(m[1].replace(',','.')):0};
+function reqPartCat(n){ // อะไหล่ที่ต้องตรงกับขนาด/สเปกของเครื่อง
+  if(/r[\s\-_]*brake|brake[\s\-_]*resist|braking[\s\-_]*resist|resistor|ตัวต้านทาน/i.test(n))return 'rb';
+  if(/\bvfd\b|inverter|อินเวอร์เตอร์|frequency[\s\-]*conv|sinamics|\bg120|movitrac|micromaster/i.test(n))return 'vfd';
+  if(/mot[oe]r|มอเตอร์|\b1LE\d/i.test(n)&&!/bracket|cover|\bfan\b|coupling|\bbase\b|mount|terminal|cable|shaft|plate|sensor/i.test(n))return 'mot';
+  if(/belt|สายพาน|\bBH-(FAB|PUL|PAR)\b/i.test(n)&&!/tension|scraper|clean|guide|clamp|bracket|support|cover|pulley|roller|lacing|spindle|plate/i.test(n))return 'belt';
+  return '';
+}
+function reqFit(x,S){ // f: match / nomatch / unk / '' (อะไหล่ทั่วไป ไม่ขึ้นกับขนาด)
+  const c=x.cat,n=x.name;if(!c)return {f:''};
+  if(c==='belt'){if(!S.belts.length)return {f:'unk'};const nums=(n.match(/\d{3,5}/g)||[]).map(Number).filter(v=>v>=300);if(!nums.length)return {f:'unk'};
+    const b=S.belts.find(b=>nums.some(v=>Math.abs(v-b)<=2));return b?{f:'match',t:`ตรงความยาว L=${b}`,l:b}:{f:'nomatch',t:'ความยาวไม่ตรงกับเครื่องนี้'}}
+  if(c==='mot'){const tc=reqPN(S.mtype).replace(/ /g,''),kw=reqKwOf(n);
+    if(tc.length>=6){const k=tc.slice(0,10);if(x.c.includes(k))return {f:'match',t:'ตรงรุ่นมอเตอร์เครื่องนี้'};if(/1le\d/.test(x.c))return {f:'nomatch',t:'รุ่นมอเตอร์ไม่ตรงกับเครื่องนี้'}}
+    if(kw&&S.mkw)return Math.abs(kw-S.mkw)<.01?{f:'match',t:`ตรง ${S.mkw} kW`}:{f:'nomatch',t:`${kw} kW ไม่ตรงกับเครื่องนี้ (${S.mkw} kW)`};return {f:'unk'}}
+  if(c==='vfd'){const kw=reqKwOf(n);if(kw&&S.vkw)return Math.abs(kw-S.vkw)<.01?{f:'match',t:`ตรง ${S.vkw} kW`}:{f:'nomatch',t:`${kw} kW ไม่ตรงกับเครื่องนี้ (${S.vkw} kW)`};return {f:'unk'}}
+  if(c==='rb'){const w=(n.match(/(\d+)\s*w(?:att)?\b/i)||[])[1],o=(n.match(/(\d+)\s*(?:ohm|Ω|r)\b/i)||[])[1];let ok=0,bad=0;
+    if(w&&S.rw){+w===S.rw?ok++:bad++}if(o&&S.rohm){+o===S.rohm?ok++:bad++}
+    return bad?{f:'nomatch',t:'ค่า R-Brake ไม่ตรงกับเครื่องนี้'}:ok?{f:'match',t:'ตรงค่า R-Brake เครื่องนี้'}:{f:'unk'}}
+  return {f:''};
+}
 let reqPIdx=null,reqPIdxKey=null;
 function reqPartIndex(){
   let P;try{P=buildPlan()}catch(_){return []}
-  const key=P.EV.length+':'+STKI.length;if(reqPIdx&&reqPIdxKey===key)return reqPIdx;
-  const m=new Map(),add=(name,code,w,src)=>{name=String(name||'').replace(/\s+/g,' ').trim();if(!name||name.length<2)return;
-    const k=reqPN(name);if(!k)return;let x=m.get(k);if(!x)m.set(k,x={k,c:k.replace(/ /g,''),w:k.split(' '),names:new Map(),n:0,byCode:new Map(),byType:new Map(),stk:null});
-    x.names.set(name,(x.names.get(name)||0)+1);if(src==='dm'){x.n+=w;if(code){x.byCode.set(code,(x.byCode.get(code)||0)+1);const t=reqMType(code);if(t)x.byType.set(t,(x.byType.get(t)||0)+1)}}else if(src==='stk')x.stk=x.stk||src};
-  for(const e of P.EV){if(e.part)add(e.part,e.code,1,'dm');else if(e.fam)add(famTitle(e.fam),e.code,1,'dm')}
-  if(canPlan())for(const it of STKI)add(it.name,'',0,'stk');
-  reqPIdx=[...m.values()].map(x=>(x.name=[...x.names].sort((a,b)=>b[1]-a[1])[0][0],x));reqPIdxKey=key;return reqPIdx;
+  const key=P.EV.length+':'+STKI.length+':'+DIDX.size;if(reqPIdx&&reqPIdxKey===key)return reqPIdx;
+  const mtC=new Map(),mt=fk=>{if(!mtC.has(fk))mtC.set(fk,reqMainType(fk));return mtC.get(fk)};
+  const m=new Map(),add=(name,fk,code,src)=>{name=String(name||'').replace(/\s+/g,' ').trim();if(!name||name.length<2)return;
+    const k=reqPN(name);if(!k)return;let x=m.get(k);if(!x)m.set(k,x={k,c:k.replace(/ /g,''),w:k.split(' '),names:new Map(),n:0,byCode:new Map(),byType:new Map(),stk:false});
+    x.names.set(name,(x.names.get(name)||0)+1);
+    if(src==='dm'){x.n++;if(code)x.byCode.set(code,(x.byCode.get(code)||0)+1);const t=mt(fk);if(t)x.byType.set(t,(x.byType.get(t)||0)+1)}else x.stk=true};
+  for(const e of P.EV){if(e.part)add(e.part,e.fk,e.code,'dm');else if(e.fam)add(famTitle(e.fam),e.fk,e.code,'dm')}
+  if(canPlan())for(const it of STKI)add(it.name,'','','stk');
+  reqPIdx=[...m.values()].map(x=>{x.name=[...x.names].sort((a,b)=>b[1]-a[1])[0][0];x.cat=reqPartCat(x.name);return x});reqPIdxKey=key;return reqPIdx;
 }
 function reqLev(a,b,mx){if(Math.abs(a.length-b.length)>mx)return mx+1;let p=[...Array(b.length+1).keys()];
   for(let i=1;i<=a.length;i++){const c=[i];let lo=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));lo=Math.min(lo,c[j])}if(lo>mx)return mx+1;p=c}return p[b.length]}
-function reqTokHit(t,x){ // คะแนนของคำค้น 1 คำ: ตรงตัว > ขึ้นต้นคำ > สะกดใกล้เคียง
+const REQ_CATW={belt:'belt',motor:'mot',vfd:'vfd',inverter:'vfd',resistor:'rb',brake:'rb'};
+function reqTokHit(t,x){if(x.cat&&t.length>=3)for(const w in REQ_CATW)if(REQ_CATW[w]===x.cat&&w.startsWith(t))return 3; // คะแนนของคำค้น 1 คำ: ตรงตัว > ขึ้นต้นคำ > สะกดใกล้เคียง
   if(x.w.some(w=>w.startsWith(t)))return 3;if(x.c.includes(t))return 2;
-  if(t.length>=3){const mx=t.length>=7?2:1;for(const w of x.w){if((t.length>=4&&reqLev(t,w.slice(0,t.length+1),mx)<=mx)||(w.length>=3&&reqLev(t,w,mx)<=mx))return 1}}return 0}
+  if(t.length>=3){const mx=t.length>=7?2:1;for(const w of x.w){if((t.length>=4&&reqLev(t,w.slice(0,t.length),mx)<=mx)||(w.length>=3&&reqLev(t,w,mx)<=mx))return 1}}return 0}
 const REQ_SYN={'สายพาน':['belt'],'ลูกปืน':['bearing','brg'],'แบริ่ง':['bearing'],'มอเตอร์':['motor'],'ลูกกลิ้ง':['roller'],'โรลเลอร์':['roller'],'เพลา':['shaft'],'เฟือง':['gear','sprocket'],'เกียร์':['gear'],
-  'พูเล่ย์':['pulley','pul'],'มูเล่ย์':['pulley','pul'],'มู่เล่ย์':['pulley','pul'],'พูลเลย์':['pulley','pul'],'โซ่':['chain'],'เซ็นเซอร์':['sensor'],'เซนเซอร์':['sensor'],'ยาง':['rubber'],'สปริง':['spring'],
+  'พูเล่ย์':['pulley','pul'],'มูเล่ย์':['pulley','pul'],'มู่เล่ย์':['pulley','pul'],'พูลเลย์':['pulley','pul'],'โซ่':['chain'],'เซ็นเซอร์':['sensor'],'เซ็นต์เซอร์':['sensor'],'เซ็นเซอ':['sensor'],'ลิ่ม':['key','wedge'],'ลิ่มสายพาน':['belt'],'เซนเซอร์':['sensor'],'ยาง':['rubber'],'สปริง':['spring'],
   'น็อต':['nut','bolt'],'สกรู':['screw','bolt'],'ซีล':['seal'],'คัปปลิ้ง':['coupling'],'ข้อต่อ':['coupling','joint'],'ล้อ':['wheel','roller'],'สวิตช์':['switch'],'สวิทช์':['switch'],'ไดรฟ์':['drive'],
   'อินเวอร์เตอร์':['inverter'],'กระบอกลม':['cylinder'],'โซลินอยด์':['solenoid'],'วาล์ว':['valve'],'สายไฟ':['cable'],'เบรก':['brake'],'เบรค':['brake'],'ตัวดัน':['pusher'],'ถาด':['tray'],'แผ่น':['plate'],'ขา':['bracket','leg']};
-function reqExpand(t){if(!/[\u0e00-\u0e7f]/.test(t))return [t];const o=[t];for(const k in REQ_SYN)if(k.startsWith(t)||t.startsWith(k))o.push(...REQ_SYN[k]);return o}
+const reqTh=t=>t.replace(/[\u0e47-\u0e4e]/g,'');
+function reqExpand(t){if(!/[\u0e00-\u0e7f]/.test(t))return [t];const o=[t],a=reqTh(t);for(const k in REQ_SYN){const b=reqTh(k);if(b.startsWith(a)||a.startsWith(b)||(a.length>=4&&reqLev(a,b,b.length>=7?2:1)<=(b.length>=7?2:1)))o.push(...REQ_SYN[k])}return [...new Set(o)]}
 let reqSugL=[],reqSugI=-1;
 function reqSugHide(){$('rqPartSug').hidden=true;$('rqPart').setAttribute('aria-expanded','false');reqSugI=-1}
+let reqShowAll=false;
 function reqSugRender(){
-  const idx=reqPartIndex(),q=reqPN($('rqPart').value),code=codeOfFk(reqPartCtx),mt=reqMType(code),toks=q?q.split(' '):[];
+  const idx=reqPartIndex(),q=reqPN($('rqPart').value),fk=reqPartCtx,code=codeOfFk(fk),S=reqSpec(fk),mt=S.main,toks=q?q.split(' '):[];
   const symF=famOf($('rqSym').value,''),symK=symF?reqPN(famTitle(symF)):'';
-  let L=[];
-  for(const x of idx){const here=x.byCode.get(code)||0,same=mt?x.byType.get(mt)||0:0;let sc;
-    if(toks.length){let t=0;for(const k of toks){const h=Math.max(...reqExpand(k).map(a=>reqTokHit(a,x)));if(!h){t=-1;break}t+=h}if(t<0)continue;sc=t*10+(x.k.startsWith(q)?8:0)}
-    else{if(!here&&!same&&!(symK&&x.k.includes(symK)))continue;sc=0}
-    sc+=here*25+Math.min(same,30)*.8+Math.log1p(x.n)*2+(symK&&x.k.includes(symK)?12:0)+(x.stk&&!x.n?.5:0);L.push({x,sc,here,same})}
+  const cands=[...idx];
+  for(const l of S.belts){ // สายพานตามความยาวในข้อมูลเครื่อง (ถ้ายังไม่เคยมีประวัติขนาดนี้ที่ตำแหน่งนี้)
+    if(idx.some(x=>x.cat==='belt'&&x.byCode.get(code)&&reqFit(x,S).l===l))continue;
+    const name=`Toothed belt, L = ${+l.toFixed(1)} mm${S.beltType?' '+S.beltType:''}`,k=reqPN(name);
+    cands.push({k,c:k.replace(/ /g,''),w:k.split(' '),name,n:0,byCode:new Map(),byType:new Map(),cat:'belt',synth:l})}
+  const L=[];let hid=0,shownBad=0;
+  for(const x of cands){const here=x.byCode.get(code)||0,same=mt?x.byType.get(mt)||0:0,fit=x.synth?{f:'match',t:`ตามข้อมูลเครื่อง (Length Belt)`}:reqFit(x,S),sym=!!(symK&&x.k.includes(symK));let sc;
+    if(toks.length){let t=0;for(const k of toks){const h=Math.max(...reqExpand(k).map(a=>reqTokHit(a,x)));if(!h){t=-1;break}t+=h}if(t<0)continue;
+      sc=t*10+(x.k.startsWith(q)?8:0);if(fit.f==='nomatch'&&!here){if(!reqShowAll){hid++;continue}shownBad++}}
+    else{if(x.cat){if(!here&&fit.f!=='match')continue}else if(!here&&!same&&!sym)continue;sc=0}
+    sc+=here*25+(fit.f==='match'?(x.synth?30:18):fit.f==='nomatch'&&!here?-40:0)+(x.cat?0:Math.min(same,30)*.8)+Math.log1p(x.n)*2+(sym?12:0)+(x.stk&&!x.n?.5:0);
+    L.push({x,sc,here,same,fit})}
   L.sort((a,b)=>b.sc-a.sc||a.x.name.localeCompare(b.x.name));reqSugL=L.slice(0,12);reqSugI=-1;
-  if(!reqSugL.length){if(q){$('rqPartSug').innerHTML=`<div class="sh">ไม่พบชื่อที่ใกล้เคียง — พิมพ์ชื่อเองได้เลย</div>`;$('rqPartSug').hidden=false}else reqSugHide();return}
+  const foot=hid?`<button type="button" class="rqmore" data-all="1">แสดงอีก ${hid} รายการที่ขนาด/สเปกไม่ตรงกับเครื่องนี้</button>`:shownBad?`<button type="button" class="rqmore" data-all="0">ซ่อนรายการที่ขนาด/สเปกไม่ตรง</button>`:'';
+  if(!reqSugL.length){if(q){$('rqPartSug').innerHTML=`<div class="sh">ไม่พบชื่อที่ตรงกับเครื่องนี้ — พิมพ์ชื่อเองได้เลย</div>`+foot;$('rqPartSug').hidden=false;reqSugBind()}else reqSugHide();return}
   const hlp=n=>{let h=esc(n);for(const t of toks.flatMap(reqExpand).filter(t=>t.length>1).sort((a,b)=>b.length-a.length)){const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');h=h.replace(re,'<mark>$1</mark>')}return h};
-  $('rqPartSug').innerHTML=`<div class="sh">${q?'ระบบเดาว่าเป็น…':`อะไหล่ที่เคยเปลี่ยนกับตำแหน่งนี้/เครื่องแบบเดียวกัน${mt?` (${esc(mt)})`:''}`}</div>`+reqSugL.map((o,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="false"><span class="c">${hlp(o.x.name)}</span><span class="s">${[o.here?`ตำแหน่งนี้ ${o.here} ครั้ง`:'',o.same&&!o.here?`เครื่องแบบเดียวกัน ${o.same} ครั้ง`:'',!o.here&&!o.same&&o.x.n?`ทั้งระบบ ${o.x.n} ครั้ง`:'',!o.x.n&&o.x.stk?'จากรายการคลัง':''].filter(Boolean).join(' · ')}</span></button>`).join('');
+  const tags=o=>{const a=[];if(o.here)a.push(`<span class="s">ตำแหน่งนี้ ${o.here} ครั้ง</span>`);
+    if(o.fit.f==='match')a.push(`<span class="ft ok">✓ ${esc(o.fit.t)}</span>`);else if(o.fit.f==='nomatch')a.push(`<span class="ft bad">⚠ ${esc(o.fit.t)}</span>`);else if(o.fit.f==='unk'&&!o.here)a.push(`<span class="ft unk">ตรวจสอบขนาดก่อนเลือก</span>`);
+    if(!o.here&&!o.x.cat&&o.same)a.push(`<span class="s">เครื่องแบบเดียวกัน ${o.same} ครั้ง</span>`);else if(!o.here&&!o.same&&o.x.n&&!o.x.synth)a.push(`<span class="s">ทั้งระบบ ${o.x.n} ครั้ง</span>`);
+    if(!o.x.n&&o.x.stk&&!o.x.synth)a.push('<span class="s">จากรายการคลัง</span>');return a.join('')};
+  $('rqPartSug').innerHTML=`<div class="sh">${q?'ระบบเดาว่าเป็น…':`เคยเปลี่ยนที่ตำแหน่งนี้ · ตรงสเปกเครื่องนี้ · ใช้บ่อยใน ${esc(mt||'เครื่องแบบเดียวกัน')}`}</div>`+
+    reqSugL.map((o,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="false"${o.fit.f==='nomatch'&&!o.here?' class="bad"':''}><span class="c">${hlp(o.x.name)}</span><span class="tg">${tags(o)}</span></button>`).join('')+foot;
+  reqSugBind();$('rqPartSug').hidden=false;$('rqPart').setAttribute('aria-expanded','true');
+}
+function reqSugBind(){
   $('rqPartSug').querySelectorAll('[data-i]').forEach(b=>b.onmousedown=e=>{e.preventDefault();reqSugPick(+b.dataset.i)});
-  $('rqPartSug').hidden=false;$('rqPart').setAttribute('aria-expanded','true');
+  $('rqPartSug').querySelectorAll('[data-all]').forEach(b=>b.onmousedown=e=>{e.preventDefault();reqShowAll=b.dataset.all==='1';reqSugRender()});
 }
 function reqSugPick(i){const o=reqSugL[i];if(!o)return;$('rqPart').value=o.x.name;reqSugHide();
   if(!$('rqSym').value.trim())$('rqSym').value=o.x.name+' ชำรุด'}
@@ -1810,7 +1879,7 @@ function reqSugPick(i){const o=reqSugL[i];if(!o)return;$('rqPart').value=o.x.nam
 /* ----- คำร้องของฉัน (ผู้ใช้ทั่วไป): เห็นแค่ รอ / Supervisor รับทราบแล้ว ----- */
 $('myReqBtn').onclick=()=>{
   const mine=REQ.filter(r=>r.user===ME);
-  $('myReqList').innerHTML=mine.length?mine.map(r=>`<div class="rqrow"><div><b class="mono">${esc(r.code)}</b> <span class="small">${new Date(r.ts).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</span>
+  $('myReqList').innerHTML=mine.length?mine.map(r=>`<div class="rqrow"><div><b class="mono">${esc(r.code)}</b>${(r.area||reqAreaOf(r.fk))?` <span class="rqarea">${esc(r.area||reqAreaOf(r.fk))}</span>`:''} <span class="small">${new Date(r.ts).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</span>
     <div class="small">${reqCatTag(r)} ${r.kind==='up'?`ขอปรับระดับ ${esc(r.doc)} → `:'ขอเปิด DM · '}${esc(r.level)} · ${esc(r.sym)}</div></div>
     <span class="st ${r.status==='pending'?'l1':'ok'}">${r.status==='pending'?'รอ Supervisor':'Supervisor รับทราบแล้ว'}</span></div>`).join(''):'<div class="empty">ยังไม่มีคำร้อง</div>';
   $('myReqModal').hidden=false;
@@ -1840,7 +1909,7 @@ async function renderReq(){
   const all=P[reqTab],nS=all.filter(r=>reqCatOf(r)==='special').length,list=reqCatF?all.filter(r=>reqCatOf(r)===reqCatF):all;
   const head=`<div class="rqcf">${[['','ทุกประเภท',all.length],['normal',REQ_CAT.normal.t,all.length-nS],['special',REQ_CAT.special.t,nS]].map(([k,t,n])=>`<button type="button" data-cf="${k}" aria-pressed="${reqCatF===k}">${t} <b>${n}</b></button>`).join('')}</div>`+(reqTab==='approved'&&list.length?`<div class="btns"><button class="ghost sm" type="button" id="rqXl">ดาวน์โหลดรายการที่ต้องไปเปิด DM (Excel)</button></div>`:'');
   L.innerHTML=head+(list.length?list.map(r=>`<article class="rqcard" data-id="${esc(r.id)}">
-      <div class="rqtop"><button class="lnk mono" type="button" data-fk="${esc(r.fk)}">${esc(r.code)}</button>
+      <div class="rqtop"><button class="lnk mono" type="button" data-fk="${esc(r.fk)}">${esc(r.code)}</button>${(r.area||reqAreaOf(r.fk))?`<span class="rqarea">${esc(r.area||reqAreaOf(r.fk))}</span>`:''}
         ${reqCatTag(r)}<span class="st ${stClass(r.level)}">${esc(r.level)}</span><span class="small">${r.kind==='up'?`ขอปรับระดับจาก ${esc(r.doc)} (${esc(r.fromLv||'-')})`:'ขอเปิด DM ใหม่'}</span></div>
       <div class="rqsym">${esc(r.sym)}${r.part?` <span class="pc">${esc(r.part)}</span>`:''}</div>
       <div class="small">ส่งโดย <b>${esc(r.user)}</b> · ${reqWhen(r.ts)}${r.status!=='pending'?` · ${r.auto?'อนุมัติอัตโนมัติ (Supervisor ส่งเอง)':`${r.status==='approved'?'อนุมัติ':'ไม่อนุมัติ'}โดย ${esc(r.by)} · ${reqWhen(r.at)}`}${r.note?` · เหตุผล: ${esc(r.note)}`:''}`:''}</div>
@@ -1852,8 +1921,8 @@ async function renderReq(){
   L.querySelectorAll('.rqcard').forEach(card=>{ // โหลดรูปย่ออัตโนมัติ
     card.querySelectorAll('.rqph').forEach(async b=>{try{const u=await reqPhoto(b.dataset.ph);b.innerHTML=`<img src="${u}" alt="">`;b.onclick=()=>{$('rqImg').src=u;$('rqImgModal').hidden=false}}catch(e){b.textContent='โหลดรูปไม่ได้'}})});
   L.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>reqDecide(b.closest('.rqcard').dataset.id,b.dataset.ok==='1',b.closest('.rqact').querySelector('input').value.trim(),b));
-  const xl=$('rqXl');if(xl)xl.onclick=()=>downloadBook([{name:'ต้องเปิด DM',headers:['วันที่ส่ง','ประเภทคำร้อง','ตำแหน่ง','ประเภท','ระดับที่ขอ','เลข DM เดิม','ระดับเดิม','อาการ','อะไหล่','ผู้ส่ง','ผู้อนุมัติ','เวลาอนุมัติ','จำนวนรูป'],
-    rows:list.map(r=>[reqWhen(r.ts),REQ_CAT[reqCatOf(r)].t,r.code,r.kind==='up'?'ปรับระดับ':'เปิดใหม่',r.level,r.doc,r.fromLv,r.sym,r.part,r.user,r.auto?`${r.by} (ส่งเอง)`:r.by,reqWhen(r.at),r.photos.length])}],`dm-requests-approved-${isoD(Date.now())}.xlsx`,'rqStatus2');
+  const xl=$('rqXl');if(xl)xl.onclick=()=>downloadBook([{name:'ต้องเปิด DM',headers:['วันที่ส่ง','ประเภทคำร้อง','ตำแหน่ง','พื้นที่','ประเภท','ระดับที่ขอ','เลข DM เดิม','ระดับเดิม','อาการ','อะไหล่','ผู้ส่ง','ผู้อนุมัติ','เวลาอนุมัติ','จำนวนรูป'],
+    rows:list.map(r=>[reqWhen(r.ts),REQ_CAT[reqCatOf(r)].t,r.code,r.area||reqAreaOf(r.fk),r.kind==='up'?'ปรับระดับ':'เปิดใหม่',r.level,r.doc,r.fromLv,r.sym,r.part,r.user,r.auto?`${r.by} (ส่งเอง)`:r.by,reqWhen(r.at),r.photos.length])}],`dm-requests-approved-${isoD(Date.now())}.xlsx`,'rqStatus2');
 }
 async function reqDecide(id,ok,note,btn){
   const r=REQ.find(x=>x.id===id);if(!r)return;btn.disabled=true;
@@ -2133,7 +2202,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=47; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=48; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
