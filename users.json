@@ -81,22 +81,6 @@
     "ct": "xqm64Gp5Wk1m4SFu1KhjpMUx/JXtqsNKW3k="
    }
   },
-  "IhmHRaS/BweIMN+rZrG0DVyCluwvYS4Zalt8mElALBw=": {
-   "salt": "pmPZMJI/iE6hRLY5jy+IYQ==",
-   "iter": 600000,
-   "iv": "iShdhbeELe2nvCuf",
-   "ct": "vA8T0h1UgsFLvtkSqFM2gzEHVHZGmI1egUkKTwq6Vf35k7a0+FH5dxd2CPFExyI1",
-   "n": {
-    "iv": "Znj1+APHFvuaOapK",
-    "ct": "J18Tnp1cv3YUVXdIPvSa1TKbIywlv/Y="
-   },
-   "at": "2026-10-19T14:17:15.722Z",
-   "by": "Lengong-pro",
-   "r": {
-    "iv": "o+1oOVrGJM9YRSvr",
-    "ct": "EDk+IyNlnwY6b3Nhly6AVAy0f54JW/eCfow="
-   }
-  },
   "iFkX58FRAHn97q0LaFpUg16qP/Zbc2yqpyl0n+4Ng6Y=": {
    "salt": "4O5AcHj5NhS0QOT3H9QUxQ==",
    "iter": 600000,
