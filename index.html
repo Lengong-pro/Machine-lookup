@@ -326,6 +326,16 @@ td.skc{cursor:pointer}.tbl tr.l1 td.stick{background:linear-gradient(color-mix(i
 .rqtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rqtop .lnk{font-weight:700;font-size:16px}.rqsym{font-weight:600}
 .rqphs{display:flex;gap:8px;flex-wrap:wrap}.rqph{width:84px;height:84px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);padding:0;overflow:hidden;cursor:zoom-in;font-size:12px;color:var(--muted)}.rqph img{width:100%;height:100%;object-fit:cover}
 .rqact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rqact input{flex:1;min-width:160px;font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--fg)}
+.rqrange{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin:12px 0 8px;padding:12px;border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.rqrange .field{flex:1 1 130px;min-width:0;max-width:220px}.rqrange input{width:100%;box-sizing:border-box}.rqrange input{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)}
+.rqpre{display:flex;flex-wrap:wrap;gap:6px}.rqpre button{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.rqpre button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.rqfilt{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-top:12px}.rqfilt .rqcf{margin:0;align-self:center}.rqfilt .field{flex:1 1 140px;min-width:0;max-width:260px}.rqfilt select{width:100%}.rqfilt select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--fg)}
+.rqtools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);background:var(--surface-2);position:sticky;top:0;z-index:2}.rqtools .sp{flex:1}
+.rqchk{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer}.rqchk input,.rqpick{width:19px;height:19px;accent-color:var(--accent);cursor:pointer;flex:none}
+.rqcard.sel{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.rqdl{font-size:12px;font-weight:600;color:#15803d;background:color-mix(in srgb,#16a34a 12%,var(--surface));padding:2px 8px;border-radius:999px;white-space:nowrap}
+.rqnote{margin:0 18px 12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#d97706 12%,var(--surface));display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rqday{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;padding:14px 18px}
 .rqrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.rqrow:first-child{border-top:0}
 .rqimgm{cursor:zoom-out}.rqimgm img{max-width:96vw;max-height:92vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -566,8 +576,14 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
     <div class="card"><div class="panel">
       <span class="kind">Supervisor / Admin · ช่วงทดสอบ</span>
       <h2>คำร้องขอเปิด DM</h2>
+      <div class="rqrange">
+        <label class="field"><span>วันที่ส่งคำร้อง ตั้งแต่</span><input type="date" id="rqFrom"></label>
+        <label class="field"><span>ถึง</span><input type="date" id="rqTo"></label>
+        <div class="rqpre" id="rqPre"><button type="button" data-pre="today">วันนี้</button><button type="button" data-pre="yday">เมื่อวาน</button><button type="button" data-pre="7">7 วันล่าสุด</button><button type="button" data-pre="month">เดือนนี้</button></div>
+      </div>
       <div class="small" id="rqInfo"></div>
       <div class="rqseg" id="rqSeg"></div>
+      <div class="rqfilt" id="rqFilt"></div>
       <div class="status" id="rqStatus2" role="status"></div>
     </div>
     <div id="rqBody"></div></div>
@@ -1634,10 +1650,11 @@ const reqCatTag=r=>`<span class="rqctag ${reqCatOf(r)}">${REQ_CAT[reqCatOf(r)].t
 const REQ_LV=[['l1','เฝ้าระวัง ระดับ 1'],['l2','เฝ้าระวัง ระดับ 2'],['l3','เฝ้าระวัง ระดับ 3'],['off','ปิดใช้งาน']];
 const reqOn=()=>!!(USERS&&ME&&GH&&REQ_TEST_USERS.includes(String(ME).toLowerCase()));
 const reqSup=()=>reqOn()&&canPlan();
-let reqCatF='',reqPartCtx='';
+let reqCatF='',reqPartCtx='',reqFrom='',reqTo='',reqAuto=true,reqAreaF='',reqLvF='',reqSel=new Set(),reqMonthsLoaded='';
 let REQ=[],reqBlob=new Map(),reqBranchOk=false,reqSeen=null,reqTimer=null,reqPh=[],reqTab='pending',reqLoaded=false;
 const reqKey='machine-req-cache-v1';
-function reqMonths(){const out=[],d=new Date();d.setDate(1);for(let i=0;i<3;i++){out.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);d.setMonth(d.getMonth()-1)}return out}
+function reqMonths(){const out=[],d=new Date();d.setDate(1);for(let i=0;i<3;i++){out.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);d.setMonth(d.getMonth()-1)}
+  if(reqFrom){const a=new Date(reqFrom+'T00:00:00');a.setDate(1);const b=new Date((reqTo||reqFrom)+'T00:00:00');for(let i=0;a<=b&&i<36;i++){const m=`${a.getFullYear()}-${String(a.getMonth()+1).padStart(2,'0')}`;if(!out.includes(m))out.push(m);a.setMonth(a.getMonth()+1)}}return out}
 async function reqEnsureBranch(){
   if(reqBranchOk)return;
   try{await gh(`/repos/${GH.repo}/branches/${REQ_BRANCH}`);reqBranchOk=true;return}catch(e){if(e.status!==404)throw e}
@@ -1669,7 +1686,8 @@ async function reqLoad(){ // อ่านรายการคำร้อง 3 
     try{const m=await decObj(enc);m._path=t.path;m._sha=t.sha;out.push(m)}catch(e){}
   }
   try{ls.set(reqKey+':'+GH.repo,JSON.stringify(keep))}catch(_){}
-  REQ=out.sort((a,b)=>b.ts-a.ts);reqLoaded=true;
+  REQ=out.sort((a,b)=>b.ts-a.ts);reqLoaded=true;reqMonthsLoaded=months.slice().sort().join(',');
+  if(reqAuto&&reqFrom&&reqFrom!==isoD(Date.now()))reqSetRange(isoD(Date.now()),isoD(Date.now()),true); // ข้ามวันแล้ว → ขยับไปวันใหม่อัตโนมัติ
   reqBadge();
   if(!$('v-req').hidden)renderReq();
 }
@@ -1897,33 +1915,110 @@ async function reqGeneralUsers(){ // รายชื่อผู้ใช้ท�
   const out=[];for(const e of Object.values(USERS.users)){const n=await decStr(e.n),r=await roleOf(e);if(n&&r==='user'&&REQ_TEST_USERS.includes(n.toLowerCase()))out.push(n)}
   return out.sort((a,b)=>a.localeCompare(b));
 }
+let reqInView=false;
 const reqWhen=t=>new Date(t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
+function reqSetRange(a,b,auto){if(b<a)[a,b]=[b,a];reqFrom=a;reqTo=b;reqAuto=!!auto;reqSel.clear();
+  if($('rqFrom')){$('rqFrom').value=a;$('rqTo').value=b}
+  const need=reqMonths().slice().sort().join(',');if(reqLoaded&&need!==reqMonthsLoaded){$('rqInfo').textContent='กำลังโหลดคำร้องของช่วงวันที่ที่เลือก…';reqLoad()}}
+{const pre=k=>{const t=new Date(),f=d=>isoD(d.getTime());if(k==='today')return [f(t),f(t)];if(k==='yday'){t.setDate(t.getDate()-1);return [f(t),f(t)]}
+   if(k==='7'){const a=new Date();a.setDate(a.getDate()-6);return [f(a),f(t)]}const a=new Date();a.setDate(1);return [f(a),f(t)]};
+ $('rqPre').querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const [a,c]=pre(b.dataset.pre);reqSetRange(a,c,b.dataset.pre==='today');renderReq()});
+ ['rqFrom','rqTo'].forEach(id=>$(id).addEventListener('change',()=>{if(!$('rqFrom').value||!$('rqTo').value)return;const t=isoD(Date.now());reqSetRange($('rqFrom').value,$('rqTo').value,$('rqFrom').value===t&&$('rqTo').value===t);renderReq()}));}
+const reqAr=r=>r.area||reqAreaOf(r.fk)||'ไม่ระบุพื้นที่';
+const reqInRange=r=>{const d=isoD(r.ts);return (!reqFrom||d>=reqFrom)&&(!reqTo||d<=reqTo)};
+const reqDlKey=()=>'reqDl:'+(GH&&GH.repo||'');
+function reqDlGet(){try{return JSON.parse(ls.get(reqDlKey())||'{}')}catch(_){return {}}}
+function reqDlMark(ids){const m=reqDlGet(),t=Date.now();for(const i of ids)m[i]=t;try{ls.set(reqDlKey(),JSON.stringify(m))}catch(_){}}
+const reqSafe=(t,n)=>String(t||'').replace(/[\\/:*?"<>|\r\n\t]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n).replace(/[. ]+$/,'');
+const reqFolder=(i,r)=>reqSafe(`${i}. ${r.code} ${reqSafe(r.sym,70)} ${r.level}`,140);
+function reqRangeTxt(){const f=d=>new Date(d+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});return reqFrom===reqTo?f(reqFrom):`${f(reqFrom)} – ${f(reqTo)}`}
 async function renderReq(){
   if(!reqSup()){location.hash='#search';return}
-  const P={pending:REQ.filter(r=>r.status==='pending'),approved:REQ.filter(r=>r.status==='approved'),rejected:REQ.filter(r=>r.status==='rejected')};
-  $('rqSeg').innerHTML=[['pending','รออนุมัติ',P.pending.length],['approved','อนุมัติแล้ว',P.approved.length],['rejected','ไม่อนุมัติ',P.rejected.length],['daily','ประวัติรายวัน','']].map(([k,t,n])=>`<button type="button" data-k="${k}" aria-pressed="${reqTab===k}">${t}${n!==''?` <b>${n}</b>`:''}</button>`).join('');
-  $('rqSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{reqTab=b.dataset.k;renderReq()});
-  $('rqInfo').textContent=reqLoaded?`ช่วงทดสอบ · แสดงคำร้อง 3 เดือนล่าสุด · เช็คคำร้องใหม่ทุก 1 นาที`:'กำลังโหลดคำร้อง…';
-  const L=$('rqBody');
-  if(reqTab==='daily')return renderReqDaily();
-  const all=P[reqTab],nS=all.filter(r=>reqCatOf(r)==='special').length,list=reqCatF?all.filter(r=>reqCatOf(r)===reqCatF):all;
-  const head=`<div class="rqcf">${[['','ทุกประเภท',all.length],['normal',REQ_CAT.normal.t,all.length-nS],['special',REQ_CAT.special.t,nS]].map(([k,t,n])=>`<button type="button" data-cf="${k}" aria-pressed="${reqCatF===k}">${t} <b>${n}</b></button>`).join('')}</div>`+(reqTab==='approved'&&list.length?`<div class="btns"><button class="ghost sm" type="button" id="rqXl">ดาวน์โหลดรายการที่ต้องไปเปิด DM (Excel)</button></div>`:'');
-  L.innerHTML=head+(list.length?list.map(r=>`<article class="rqcard" data-id="${esc(r.id)}">
-      <div class="rqtop"><button class="lnk mono" type="button" data-fk="${esc(r.fk)}">${esc(r.code)}</button>${(r.area||reqAreaOf(r.fk))?`<span class="rqarea">${esc(r.area||reqAreaOf(r.fk))}</span>`:''}
-        ${reqCatTag(r)}<span class="st ${stClass(r.level)}">${esc(r.level)}</span><span class="small">${r.kind==='up'?`ขอปรับระดับจาก ${esc(r.doc)} (${esc(r.fromLv||'-')})`:'ขอเปิด DM ใหม่'}</span></div>
+  if(!reqFrom)reqSetRange(isoD(Date.now()),isoD(Date.now()),true);
+  $('rqFrom').value=reqFrom;$('rqTo').value=reqTo;
+  const today=isoD(Date.now()),yd=isoD(Date.now()-DAY);
+  $('rqPre').querySelectorAll('[data-pre]').forEach(b=>{const k=b.dataset.pre;b.setAttribute('aria-pressed',(k==='today'&&reqFrom===today&&reqTo===today)||(k==='yday'&&reqFrom===yd&&reqTo===yd))});
+  const inR=REQ.filter(reqInRange),P={pending:inR.filter(r=>r.status==='pending'),approved:inR.filter(r=>r.status==='approved'),rejected:inR.filter(r=>r.status==='rejected')};
+  if(reqTab==='daily')reqTab='pending';
+  $('rqSeg').innerHTML=[['pending','รออนุมัติ'],['approved','อนุมัติแล้ว'],['rejected','ไม่อนุมัติ']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${reqTab===k}">${t} <b>${P[k].length}</b></button>`).join('');
+  $('rqSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{reqTab=b.dataset.k;reqSel.clear();renderReq()});
+  $('rqInfo').textContent=reqLoaded?`ช่วงทดสอบ · แสดงคำร้องที่ส่งวันที่ ${reqRangeTxt()}${reqAuto?' (วันนี้ · เปลี่ยนวันอัตโนมัติ)':''} · เช็คคำร้องใหม่ทุก 1 นาที`:'กำลังโหลดคำร้อง…';
+  // ตัวกรอง: ประเภท · พื้นที่ · ระดับที่ขอ (นับจากรายการในแท็บนี้)
+  const all=P[reqTab],cnt=(arr,f)=>{const m=new Map();for(const r of arr){const k=f(r);m.set(k,(m.get(k)||0)+1)}return m};
+  const fCat=r=>!reqCatF||reqCatOf(r)===reqCatF,fAr=r=>!reqAreaF||reqAr(r)===reqAreaF,fLv=r=>!reqLvF||r.level===reqLvF;
+  const cC=cnt(all.filter(r=>fAr(r)&&fLv(r)),reqCatOf),cA=cnt(all.filter(r=>fCat(r)&&fLv(r)),reqAr),cL=cnt(all.filter(r=>fCat(r)&&fAr(r)),r=>r.level);
+  const areas=[...new Set([...cA.keys(),...(reqAreaF?[reqAreaF]:[])])].sort((a,b)=>a.localeCompare(b)),lvs=REQ_LV.map(x=>x[1]).filter(t=>cL.has(t)||t===reqLvF);
+  const nC=[...cC.values()].reduce((a,b)=>a+b,0);
+  $('rqFilt').innerHTML=`<div class="rqcf">${[['','ทุกประเภท',nC],['normal',REQ_CAT.normal.t,cC.get('normal')||0],['special',REQ_CAT.special.t,cC.get('special')||0]].map(([k,t,n])=>`<button type="button" data-cf="${k}" aria-pressed="${reqCatF===k}">${t} <b>${n}</b></button>`).join('')}</div>
+    <label class="field"><span>พื้นที่</span><select id="rqAreaF"><option value="">ทุกพื้นที่ (${[...cA.values()].reduce((a,b)=>a+b,0)})</option>${areas.map(a=>`<option value="${esc(a)}"${a===reqAreaF?' selected':''}>${esc(a)} (${cA.get(a)||0})</option>`).join('')}</select></label>
+    <label class="field"><span>ระดับที่ขอ</span><select id="rqLvF"><option value="">ทุกระดับ (${[...cL.values()].reduce((a,b)=>a+b,0)})</option>${lvs.map(t=>`<option value="${esc(t)}"${t===reqLvF?' selected':''}>${esc(t)} (${cL.get(t)||0})</option>`).join('')}</select></label>`;
+  $('rqFilt').querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{reqCatF=b.dataset.cf;reqSel.clear();renderReq()});
+  $('rqAreaF').onchange=e=>{reqAreaF=e.target.value;reqSel.clear();renderReq()};$('rqLvF').onchange=e=>{reqLvF=e.target.value;reqSel.clear();renderReq()};
+  const list=all.filter(r=>fCat(r)&&fAr(r)&&fLv(r)),L=$('rqBody'),ap=reqTab==='approved',dl=ap?reqDlGet():{};
+  for(const id of [...reqSel])if(!list.some(r=>r.id===id))reqSel.delete(id);
+  const outP=REQ.filter(r=>r.status==='pending'&&!reqInRange(r));
+  const note=reqTab==='pending'&&outP.length?`<div class="rqnote">มีคำร้องรออนุมัติที่ส่งนอกช่วงวันที่นี้อีก <b>${outP.length}</b> รายการ <button type="button" class="ghost sm" id="rqOutP">แสดงทั้งหมด</button></div>`:'';
+  const tools=ap&&list.length?`<div class="rqtools"><label class="rqchk"><input type="checkbox" id="rqAll"${reqSel.size===list.length?' checked':''}> เลือกทั้งหมด (${list.length})</label>
+      <button type="button" class="ghost sm" id="rqSelNew">เลือกเฉพาะที่ยังไม่ดึงรูป (${list.filter(r=>!dl[r.id]).length})</button>
+      <span class="small" id="rqSelN">เลือกแล้ว ${reqSel.size} ตำแหน่ง</span>
+      <span class="sp"></span><button type="button" class="go sm" id="rqZip"${reqSel.size?'':' disabled'}>ดาวน์โหลดรูป (ZIP)</button><button type="button" class="ghost sm" id="rqXl">Excel${reqSel.size?' (ที่เลือก)':''}</button></div>`:'';
+  L.innerHTML=note+tools+(list.length?list.map(r=>`<article class="rqcard${reqSel.has(r.id)?' sel':''}" data-id="${esc(r.id)}">
+      <div class="rqtop">${ap?`<input type="checkbox" class="rqpick" aria-label="เลือก ${esc(r.code)}"${reqSel.has(r.id)?' checked':''}>`:''}<button class="lnk mono" type="button" data-fk="${esc(r.fk)}">${esc(r.code)}</button><span class="rqarea">${esc(reqAr(r))}</span>
+        ${reqCatTag(r)}<span class="st ${stClass(r.level)}">${esc(r.level)}</span><span class="small">${r.kind==='up'?`ขอปรับระดับจาก ${esc(r.doc)} (${esc(r.fromLv||'-')})`:'ขอเปิด DM ใหม่'}</span>${dl[r.id]?`<span class="rqdl">ดึงรูปแล้ว ${new Date(dl[r.id]).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`:''}</div>
       <div class="rqsym">${esc(r.sym)}${r.part?` <span class="pc">${esc(r.part)}</span>`:''}</div>
       <div class="small">ส่งโดย <b>${esc(r.user)}</b> · ${reqWhen(r.ts)}${r.status!=='pending'?` · ${r.auto?'อนุมัติอัตโนมัติ (Supervisor ส่งเอง)':`${r.status==='approved'?'อนุมัติ':'ไม่อนุมัติ'}โดย ${esc(r.by)} · ${reqWhen(r.at)}`}${r.note?` · เหตุผล: ${esc(r.note)}`:''}`:''}</div>
       <div class="rqphs">${r.photos.map((p,i)=>`<button type="button" class="rqph" data-ph="${esc(p)}">รูป ${i+1}</button>`).join('')}</div>
       ${r.status==='pending'?`<div class="rqact"><input type="text" placeholder="เหตุผล (ไม่บังคับ)" maxlength="200"><button class="go sm" type="button" data-ok="1">อนุมัติ</button><button class="ghost sm" type="button" data-ok="0">ไม่อนุมัติ</button></div>`:''}
-    </article>`).join(''):`<div class="empty">${reqTab==='pending'?'✓ ไม่มีคำร้องที่รออนุมัติ':'ยังไม่มีรายการ'}</div>`);
+    </article>`).join(''):`<div class="empty">${all.length?'ไม่มีรายการที่ตรงกับตัวกรอง':reqTab==='pending'?'✓ ไม่มีคำร้องที่รออนุมัติในช่วงวันที่นี้':'ไม่มีรายการในช่วงวันที่นี้'}</div>`);
   L.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>openMachine(b.dataset.fk));
-  L.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{reqCatF=b.dataset.cf;renderReq()});
   L.querySelectorAll('.rqcard').forEach(card=>{ // โหลดรูปย่ออัตโนมัติ
     card.querySelectorAll('.rqph').forEach(async b=>{try{const u=await reqPhoto(b.dataset.ph);b.innerHTML=`<img src="${u}" alt="">`;b.onclick=()=>{$('rqImg').src=u;$('rqImgModal').hidden=false}}catch(e){b.textContent='โหลดรูปไม่ได้'}})});
   L.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>reqDecide(b.closest('.rqcard').dataset.id,b.dataset.ok==='1',b.closest('.rqact').querySelector('input').value.trim(),b));
-  const xl=$('rqXl');if(xl)xl.onclick=()=>downloadBook([{name:'ต้องเปิด DM',headers:['วันที่ส่ง','ประเภทคำร้อง','ตำแหน่ง','พื้นที่','ประเภท','ระดับที่ขอ','เลข DM เดิม','ระดับเดิม','อาการ','อะไหล่','ผู้ส่ง','ผู้อนุมัติ','เวลาอนุมัติ','จำนวนรูป'],
-    rows:list.map(r=>[reqWhen(r.ts),REQ_CAT[reqCatOf(r)].t,r.code,r.area||reqAreaOf(r.fk),r.kind==='up'?'ปรับระดับ':'เปิดใหม่',r.level,r.doc,r.fromLv,r.sym,r.part,r.user,r.auto?`${r.by} (ส่งเอง)`:r.by,reqWhen(r.at),r.photos.length])}],`dm-requests-approved-${isoD(Date.now())}.xlsx`,'rqStatus2');
+  const op=$('rqOutP');if(op)op.onclick=()=>{const d=outP.reduce((m,r)=>Math.min(m,r.ts),Date.now());reqSetRange(isoD(d),isoD(Date.now()),false);renderReq()};
+  if(!ap||!list.length)return;
+  const sync=()=>{$('rqSelN').textContent=`เลือกแล้ว ${reqSel.size} ตำแหน่ง`;$('rqZip').disabled=!reqSel.size;$('rqXl').textContent='Excel'+(reqSel.size?' (ที่เลือก)':'');$('rqAll').checked=reqSel.size===list.length;$('rqAll').indeterminate=reqSel.size>0&&reqSel.size<list.length;
+    L.querySelectorAll('.rqcard').forEach(c=>{const on=reqSel.has(c.dataset.id);c.classList.toggle('sel',on);const x=c.querySelector('.rqpick');if(x)x.checked=on})};
+  L.querySelectorAll('.rqpick').forEach(x=>x.onchange=()=>{const id=x.closest('.rqcard').dataset.id;x.checked?reqSel.add(id):reqSel.delete(id);sync()});
+  $('rqAll').onchange=e=>{reqSel.clear();if(e.target.checked)list.forEach(r=>reqSel.add(r.id));sync()};
+  $('rqSelNew').onclick=()=>{reqSel.clear();list.filter(r=>!dl[r.id]).forEach(r=>reqSel.add(r.id));sync()};sync();
+  const picked=()=>{const s=list.filter(r=>reqSel.has(r.id));return s.length?s:list}; // เรียงบนลงล่างตามหน้าจอ
+  $('rqXl').onclick=()=>downloadBook([reqSheet(picked())],`dm-requests-approved-${reqFrom}_${reqTo}.xlsx`,'rqStatus2');
+  $('rqZip').onclick=()=>reqZip(list.filter(r=>reqSel.has(r.id)));
 }
+function reqSheet(rows){return {name:'ต้องเปิด DM',headers:['ลำดับ','ตำแหน่ง','พื้นที่','อาการ','ระดับที่ขอ','ประเภทคำร้อง','ประเภท','เลข DM เดิม','ระดับเดิม','อะไหล่','ผู้ส่ง','วันที่ส่ง','ผู้อนุมัติ','เวลาอนุมัติ','จำนวนรูป','โฟลเดอร์รูป'],
+  rows:rows.map((r,i)=>[i+1,r.code,reqAr(r),r.sym,r.level,REQ_CAT[reqCatOf(r)].t,r.kind==='up'?'ปรับระดับ':'เปิดใหม่',r.doc,r.fromLv,r.part,r.user,reqWhen(r.ts),r.auto?`${r.by} (ส่งเอง)`:r.by,reqWhen(r.at),r.photos.length,reqFolder(i+1,r)])}}
+async function reqPhotoBytes(path){
+  let ent=(await reqTreeCache()).find(t=>t.path===path);if(!ent){reqTree=null;ent=(await reqTreeCache()).find(t=>t.path===path)}if(!ent)throw new Error('ไม่พบรูป');
+  return new Uint8Array(await aesDec(DKEY,await reqBlobJSON(ent.sha)));
+}
+async function reqZip(rows){
+  if(!rows.length)return;const b=$('rqZip');b.disabled=true;const files=[];let miss=0,n=0;const tot=rows.reduce((a,r)=>a+r.photos.length,0);
+  try{
+    for(let i=0;i<rows.length;i++){const r=rows[i],dir=reqFolder(i+1,r);
+      for(let j=0;j<r.photos.length;j++){say('rqStatus2',`กำลังเตรียมรูป ${++n}/${tot}…`);
+        try{files.push({name:`${dir}/${j+1}.jpg`,data:await reqPhotoBytes(r.photos[j])})}catch(e){miss++}}}
+    try{const wb=XLSX.utils.book_new(),sh=reqSheet(rows);XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([sh.headers,...sh.rows]),sh.name);
+      files.push({name:`รายการ ${reqFrom}_${reqTo}.xlsx`,data:new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'}))})}catch(e){}
+    const blob=zipStore(files),a=document.createElement('a'),stamp=new Date().toTimeString().slice(0,5).replace(':','');
+    a.href=URL.createObjectURL(blob);a.download=`รูปคำร้อง-DM_${reqFrom}_${reqTo}_${stamp}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    reqDlMark(rows.map(r=>r.id));reqSel.clear();
+    say('rqStatus2',`✓ ดาวน์โหลดรูป ${rows.length} ตำแหน่ง (${n-miss} รูป)${miss?` · โหลดไม่ได้ ${miss} รูป`:''} — ในไฟล์ ZIP มีโฟลเดอร์แยกตามตำแหน่ง + Excel รายการ`,miss?'err':'good');renderReq();
+  }catch(e){say('rqStatus2',ghErr(e),'err');b.disabled=false}
+}
+/* ZIP แบบไม่บีบอัด (รูป JPEG บีบอัดมาแล้ว) รองรับชื่อไฟล์ภาษาไทย */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const parts=[],cen=[],now=new Date(),tm=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),dt=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();let off=0;
+  for(const f of files){const nm=te.encode(f.name),d=f.data,crc=crc32(d),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'});
+}
+
 async function reqDecide(id,ok,note,btn){
   const r=REQ.find(x=>x.id===id);if(!r)return;btn.disabled=true;
   try{
@@ -1931,20 +2026,6 @@ async function reqDecide(id,ok,note,btn){
     await reqPut(r._path,await encObj(m),`${ok?'อนุมัติ':'ไม่อนุมัติ'}คำร้อง ${r.code} โดย ${ME}`,r._sha);
     say('rqStatus2',`${ok?'อนุมัติ':'ไม่อนุมัติ'}คำร้อง ${r.code} แล้ว`,'good');await reqLoad();
   }catch(e){say('rqStatus2',e.status===409||e.status===422?'มี Supervisor คนอื่นพิจารณาคำร้องนี้ไปแล้ว กำลังโหลดใหม่':ghErr(e),'err');btn.disabled=false;reqLoad()}
-}
-async function renderReqDaily(){
-  const L=$('rqBody'),day=$('rqDay')?$('rqDay').value:isoD(Date.now());
-  const users=await reqGeneralUsers(),rows=users.map(u=>{const x=REQ.filter(r=>r.user===u&&isoD(r.ts)===day);
-    return {u,n:x.length,s:x.filter(r=>reqCatOf(r)==='special').length,a:x.filter(r=>r.status==='approved').length,j:x.filter(r=>r.status==='rejected').length,p:x.filter(r=>r.status==='pending').length,codes:x.map(r=>r.code)}});
-  const sent=rows.filter(r=>r.n).length;
-  L.innerHTML=`<div class="rqday"><label class="field"><span>วันที่</span><input type="date" id="rqDay" value="${day}"></label>
-    <div class="small">ส่งแล้ว <b>${sent}</b> คน · ไม่ได้ส่ง <b>${rows.length-sent}</b> คน (นับเฉพาะผู้ใช้งานทั่วไป${REQ_TEST_USERS.length?' — ช่วงทดสอบนับเฉพาะบัญชีทดสอบ':''})</div>
-    <button class="ghost sm" type="button" id="rqDayXl">ดาวน์โหลดเป็น Excel</button></div>
-    ${rows.length?`<div class="tbl"><table><thead><tr><th>ผู้ใช้</th><th>ส่ง</th><th>อนุมัติ</th><th>ไม่อนุมัติ</th><th>รอ</th><th>ตำแหน่งที่ส่ง</th></tr></thead><tbody>
-    ${rows.sort((a,b)=>b.n-a.n||a.u.localeCompare(b.u)).map(r=>`<tr${r.n?'':' class="off"'}><td><b>${esc(r.u)}</b></td><td>${r.n?`<b>${r.n}</b>${r.s?` <span class="small">(พิเศษ ${r.s})</span>`:''}`:'<span class="st off">ไม่ได้ส่ง</span>'}</td><td>${r.a||'—'}</td><td>${r.j||'—'}</td><td>${r.p||'—'}</td><td class="wr small">${esc(r.codes.join(', '))}</td></tr>`).join('')}
-    </tbody></table></div>`:'<div class="empty">ยังไม่มีบัญชีผู้ใช้งานทั่วไปที่ต้องนับ</div>'}`;
-  $('rqDay').onchange=renderReqDaily;
-  $('rqDayXl').onclick=()=>downloadBook([{name:'ประวัติ '+day,headers:['ผู้ใช้','ส่ง (คำร้อง)','DM ทั่วไป','DM พิเศษ','อนุมัติ','ไม่อนุมัติ','รอ','ตำแหน่งที่ส่ง'],rows:rows.map(r=>[r.u,r.n||'ไม่ได้ส่ง',r.n-r.s,r.s,r.a,r.j,r.p,r.codes.join(', ')])}],`dm-requests-daily-${day}.xlsx`,'rqStatus2');
 }
 $('rqImgModal').addEventListener('click',()=>{$('rqImgModal').hidden=true});
 $('reqToast').onclick=()=>{$('reqToast').hidden=true;reqTab='pending';location.hash='#req'};
@@ -1989,7 +2070,7 @@ function route(){
   if(v==='plan')initPlanView();
   if(v==='parts')initParts();
   if(v==='stock')initStock();
-  if(v==='req')renderReq();
+  if(v==='req'){if(!reqInView)reqSetRange(isoD(Date.now()),isoD(Date.now()),true);reqInView=true;renderReq()}else reqInView=false;
   $('sub').textContent=v==='req'?'คำร้องขอเปิด/ปรับระดับ DM จากหน้างาน รอ Supervisor พิจารณา':v==='stock'?'ยอดอะไหล่คงเหลือในคลัง ดูได้ว่าอะไหล่ที่พังมีของหรือไม่':v==='parts'?'อะไหล่ที่มีการแจ้งชำรุดใน DM ที่ยังเปิดอยู่ สำหรับทำเรื่องขอเบิก':v==='plan'?'คาดการณ์วันซ่อมบำรุงและอะไหล่จากประวัติ DM':admin?'สำหรับผู้ดูแล: นำเข้า แก้ไข และเผยแพร่ข้อมูลให้ทุกคน':'พิมพ์รหัส หรือถ่ายรูปป้ายบนเครื่อง ระบบจะแสดงข้อมูลออกมา';
   $('pubbar').hidden=!(admin&&(dirty+dirtyS+dirtyM+dirtyK)>0);
 }
@@ -2202,7 +2283,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=49; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=50; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
