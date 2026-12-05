@@ -128,7 +128,17 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
 .tabs a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:rgba(255,255,255,.82);font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:.04em;padding:6px 16px;border-radius:999px}
 .tabs a[aria-current="page"]{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
-.tabs a{white-space:nowrap}@media (max-width:1180px) and (min-width:761px){.tabs a{font-size:15px;padding:6px 11px}}@media (max-width:1320px) and (min-width:761px){.tabs a{font-size:14px;padding:6px 9px}}
+.tabs a{white-space:nowrap}.bt{white-space:nowrap}
+/* จอคอม/แท็บเล็ต: หัวเว็บ 2 แถว — แถวบน โลโก้ + ชื่อ + ผู้ใช้ · แถวล่าง เมนูเต็มความกว้าง ไม่เบียดโลโก้ */
+@media (min-width:761px){
+  body.nav-on .top-in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand user" "nav nav";gap:10px 16px;padding-block:10px 12px}
+  body.nav-on .brand{grid-area:brand}body.nav-on .ubox{grid-area:user}
+  body.nav-on .tabs{grid-area:nav;display:flex;gap:4px;border-radius:14px;padding:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+  body.nav-on .tabs a{flex:1 1 0;justify-content:center;min-width:0;font-size:16px;padding:8px 10px;border-radius:10px;transition:background .15s,color .15s}
+  body.nav-on .tabs a:not([aria-current="page"]):hover{background:rgba(255,255,255,.1);color:#fff}
+  body.nav-on .tabs a[aria-current="page"]{box-shadow:0 4px 14px -6px rgba(240,120,50,.8)}
+}
+@media (min-width:761px) and (max-width:1000px){body.nav-on .tabs a{font-size:14px;padding:7px 4px;gap:5px;letter-spacing:.02em}body.nav-on .tabs a .ic{width:16px;height:16px}}
 .ubox{position:relative;flex:none}
 .ubtn{background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:4px 12px 4px 4px;gap:8px}
 .ubtn .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));font-family:var(--f-display);font-size:18px;text-transform:uppercase}
@@ -167,7 +177,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 @media (min-width:960px){
   .wrap{max-width:1180px;padding-block:26px 120px}
   #v-search{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
-  .s-left{position:sticky;top:90px}
+  .s-left{position:sticky;top:calc(var(--hdr,76px) + 14px)}
   .hint{display:flex}
   #out:not(:empty)+.hint,#multi:not(:empty)~.hint{display:none}
   #multi:not(:empty)+#out:not(:empty){margin-top:16px}
@@ -354,7 +364,7 @@ td.skc{cursor:pointer}.tbl tr.l1 td.stick{background:linear-gradient(color-mix(i
 @media (max-width:760px){.rqfilt{grid-template-columns:1fr 1fr}.rqfilt .field:nth-child(2){grid-column:1/-1;order:-1}.rqclr{grid-column:1/-1;justify-self:start;padding:4px 0}
   .rqwho-h{grid-template-columns:1fr auto}.rqbar{grid-column:1/-1;order:3}.rqwho-n{grid-column:1/-1;order:4}.rqwho-b{grid-template-columns:1fr}
   .rqseg button{flex-direction:column;gap:3px;font-size:12.5px;padding:7px 2px}.rqpre{width:100%}.rqpre button{flex:1;padding:7px 4px}.rqrange{padding:12px}}
-.rqtools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);background:var(--surface-2);position:sticky;top:0;z-index:2}.rqtools .sp{flex:1}
+.rqtools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);background:var(--surface-2);position:sticky;top:var(--hdr,0px);z-index:2}.rqtools .sp{flex:1}
 .rqchk{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer}.rqchk input,.rqpick{width:19px;height:19px;accent-color:var(--accent);cursor:pointer;flex:none}
 .rqcard.sel{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
 .rqexp{color:var(--muted);font-weight:600}.rqexp.warn{color:#b91c1c}
@@ -2380,7 +2390,9 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=55; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=56;
+{const hd=document.querySelector('header.top'),set=()=>document.documentElement.style.setProperty('--hdr',(window.innerWidth>760?hd.offsetHeight:0)+'px');
+  if(window.ResizeObserver)new ResizeObserver(set).observe(hd);addEventListener('resize',set);set()}; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
