@@ -1098,6 +1098,7 @@ function guessCodes(q,limit=50){ // ขั้นที่ 2: เดาตำแ�
 function machineHint(fk){const d=DIDX.get(fk),r=SIDX.get(fk);return [d?'มีรายละเอียด':'',r&&r.length?`DM ${r.length}`:''].filter(Boolean).join(' · ')||'ยังไม่มีข้อมูลเพิ่มเติม'}
 function hl(code,q){const qt=new Set(toks(q));return esc(code).replace(/[A-Z]+|\d+/g,t=>qt.has(/^\d/.test(t)?String(+t):t)?`<mark>${t}</mark>`:t)}
 let MULTI_KEEP=false,CUR_FK=null,CUR_G=null;
+const GEN_SHOW=[/^สถานะเครื่องจักร$/,/^main\s*type$/i,/^sub\s*area$/i,/^length[\s_]*belt/i,/^type[\s_]*belt$/i,/^kw[\s_]*mot[eo]r$/i,/^kw[\s_]*vfd$/i,/^(watt|ohm)[\s_]*r[\s_\-]*brake$/i];
 function showMachine(fk,quiet,guessFrom){ // ขั้นที่ 4–5: ดึงรายละเอียด + สถานะ DM แล้วแสดงผล
   if(!MULTI_KEEP)$('multi').innerHTML='';MULTI_KEEP=false; // เปิดจากที่อื่น → ปิดตารางหลายตำแหน่ง
   CUR_FK=fk;CUR_G=guessFrom;
@@ -1109,6 +1110,8 @@ function showMachine(fk,quiet,guessFrom){ // ขั้นที่ 4–5: ดึ
   if(m)m.sh.headers.forEach((h,i)=>{if(i===m.ci)return;if(dmLv&&isStatusH(h)){add(h,dmLv.txt);return}add(h,m.r[i])});
   if(dmLv){let i=items.findIndex(([h])=>isStatusH(h));if(i<0){items.splice(Math.min(1,items.length),0,['สถานะเครื่องจักร',dmLv.txt]);seen.add('สถานะเครื่องจักร');i=Math.min(1,items.length-1)}items[i][2]='dm'}
   for(const e of dets)e.sh.headers.forEach((h,i)=>{if(i!==e.ci)add(h,e.r[i])});
+  if(!canPlan()){ // ผู้ใช้งานทั่วไป: เห็นเฉพาะหัวข้อที่จำเป็นต่อหน้างาน
+    const keep=items.filter(x=>x[2]==='dm'||isStatusH(x[0])||GEN_SHOW.some(re=>re.test(x[0])));items.length=0;items.push(...keep)}
   let open=0,worst='';
   for(const x of recs){const k=x.sh._c.si>=0?stClass(x.r[x.sh._c.si]):'';if(k&&k!=='ok'){open++;if(LV_ORDER[k]>LV_ORDER[worst])worst=k}}
   const chip=dets[0]?`แท็บ: ${dets[0].sh.name}`:'รายชื่อเครื่องจักร',pl=canPlan();if(segTab==='plan'&&!pl)segTab='info';
@@ -1784,7 +1787,7 @@ function reqOpenForm(fk){
   $('rqCode').textContent=code;
   $('rqKindUp').disabled=!openDM.length;$('rqKindUpL').classList.toggle('dis',!openDM.length);
   $('rqKindNew').checked=true;$('rqCatN').checked=true;reqSugHide();reqPartCtx=fk;reqShowAll=false;
-  {const sp=reqSpecTxt(reqSpec(fk));$('rqSpec').innerHTML=sp.length?`สเปกเครื่องนี้: ${sp.map(x=>`<b>${esc(x)}</b>`).join(' · ')}`:'';$('rqSpec').hidden=!sp.length;
+  {const sp=reqSpecTxt(canPlan()?reqSpec(fk):{...reqSpec(fk),mtype:''});$('rqSpec').innerHTML=sp.length?`สเปกเครื่องนี้: ${sp.map(x=>`<b>${esc(x)}</b>`).join(' · ')}`:'';$('rqSpec').hidden=!sp.length;
    const ar=reqAreaOf(fk);$('rqArea').textContent=ar;$('rqArea').hidden=!ar}
   $('rqDoc').innerHTML=openDM.map(e=>`<option value="${esc(e.doc)}" data-lv="${esc(e.lvTxt||'')}" data-sym="${esc(e.sym||'')}" data-part="${esc(e.part||'')}">${esc(e.doc)} · ${esc(dmLvShort(e))} · ${esc(e.sym||'')}</option>`).join('');
   $('rqSym').value='';$('rqPart').value='';$('rqLv').value='l1';
@@ -2373,7 +2376,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=53; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=54; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
