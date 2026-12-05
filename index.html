@@ -299,7 +299,21 @@ td.skc{cursor:pointer}.tbl tr.l1 td.stick{background:linear-gradient(color-mix(i
 .rqphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:6px 0}
 .rqth{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--surface-2)}.rqth img{width:100%;height:100%;object-fit:cover}
 .rqth button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;cursor:pointer}
-.rqadd{display:flex;gap:8px;flex-wrap:wrap}.small.bad{color:var(--off-fg);font-weight:600}
+.rqadd{display:flex;gap:8px;flex-wrap:wrap}
+.rqcat{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rqcat label{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);cursor:pointer}
+.rqcat input{width:18px;height:18px;accent-color:var(--accent);grid-row:span 2}.rqcat b{font-size:15px}.rqcat small{color:var(--muted);font-size:12px}
+.rqcat label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.rqcat label:has(#rqCatS:checked){border-color:#7c3aed;background:color-mix(in srgb,#7c3aed 9%,var(--surface))}#rqCatS{accent-color:#7c3aed}
+.rqform .field>label{font-size:13px;color:var(--muted)}
+.rqsug{margin-top:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:280px;overflow-y:auto}
+.rqsug .sh{padding:7px 12px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--surface-2);position:sticky;top:0}
+.rqsug button{display:flex;flex-wrap:wrap;width:100%;justify-content:space-between;gap:2px 10px;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;color:var(--fg);text-align:left;font:inherit;cursor:pointer}
+.rqsug button:last-child{border-bottom:0}.rqsug button[aria-selected="true"],.rqsug button:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.rqsug .c{font-weight:600}.rqsug .s{font-size:12px;color:var(--muted)}.rqsug mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.rqctag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.rqctag.special{background:color-mix(in srgb,#7c3aed 14%,var(--surface));border-color:color-mix(in srgb,#7c3aed 45%,transparent);color:#6d28d9}
+.rqcf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.rqcf button{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.rqcf button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}.small.bad{color:var(--off-fg);font-weight:600}
 .rqseg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rqseg button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);cursor:pointer}
 .rqseg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}.rqseg b{margin-left:4px}
 .rqcard{padding:14px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
@@ -756,11 +770,15 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <div class="mcard wide">
     <div class="mhead"><svg class="ic"><use href="#i-inbox"/></svg><h2 id="rqTitle">ขอเปิด DM · <span class="mono" id="rqCode"></span></h2><button type="button" class="mx" id="rqClose" aria-label="ปิด">×</button></div>
     <div class="mbody qm rqform">
+      <div class="field"><span>ประเภทคำร้อง</span><div class="rqcat" role="radiogroup" aria-label="ประเภทคำร้อง">
+        <label><input type="radio" name="rqCat" id="rqCatN" value="normal" checked><b>DM ทั่วไป</b><small>รูป 2–5 รูป</small></label>
+        <label><input type="radio" name="rqCat" id="rqCatS" value="special"><b>DM พิเศษ</b><small>รูปอย่างน้อย 5 รูป</small></label></div></div>
       <div class="rqkind"><label><input type="radio" name="rqKind" id="rqKindNew" checked> ขอเปิด DM ใหม่</label><label id="rqKindUpL"><input type="radio" name="rqKind" id="rqKindUp"> ขอปรับระดับ DM ที่มีอยู่</label></div>
       <label class="field" id="rqDocF" hidden><span>DM ที่ต้องการปรับระดับ</span><select id="rqDoc"></select></label>
       <label class="field"><span>ระดับที่ขอ</span><select id="rqLv"><option value="l1">เฝ้าระวัง ระดับ 1</option><option value="l2">เฝ้าระวัง ระดับ 2</option><option value="l3">เฝ้าระวัง ระดับ 3</option><option value="off">ปิดใช้งาน</option></select></label>
       <label class="field"><span>อาการ / สาเหตุ *</span><textarea id="rqSym" rows="3" maxlength="500" placeholder="เช่น สายพานขาด มีเสียงดังผิดปกติ"></textarea></label>
-      <label class="field"><span>อะไหล่ที่ชำรุด (ถ้าทราบ)</span><input id="rqPart" maxlength="200" placeholder="เช่น BH-PUL 50AT10-K13, L=4050"></label>
+      <div class="field"><label for="rqPart">อะไหล่ที่ชำรุด (ถ้าทราบ)</label><input id="rqPart" maxlength="200" placeholder="พิมพ์บางส่วนของชื่อ เช่น belt, shaft, ลูกปืน" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="rqPartSug" aria-autocomplete="list">
+        <div class="rqsug" id="rqPartSug" role="listbox" aria-label="อะไหล่ที่ระบบเดา" hidden></div></div>
       <div class="field"><span>รูปประกอบ * <span id="rqPhN" class="small"></span></span>
         <div class="rqphotos" id="rqPhotos"></div>
         <div class="rqadd" id="rqAddBox"><label class="btn ghost sm" for="rqCam">📷 ถ่ายรูป</label><label class="btn ghost sm" for="rqGal">🖼 เลือกจากคลังรูป</label></div>
@@ -1602,10 +1620,15 @@ document.addEventListener('paste',e=>{if(!canSnap()||$('v-search').hidden)return
    r/YYYY-MM/<id>.json = ข้อมูลคำร้อง (เข้ารหัส) · p/YYYY-MM/<id>-<n>.json = รูป (เข้ารหัส) */
 const REQ_TEST_USERS=['test','testsup']; // ช่วงทดสอบ: ฟีเจอร์นี้เห็นเฉพาะบัญชีเหล่านี้ (ไม่สนตัวพิมพ์)
 const REQ_BRANCH='dm-requests-test';     // ข้อมูลทดสอบแยกจากของจริง
-const REQ_MIN_PH=2,REQ_MAX_PH=5,REQ_DAYS=62;
+const REQ_DAYS=62;
+const REQ_CAT={normal:{t:'DM ทั่วไป',min:2,max:5},special:{t:'DM พิเศษ',min:5,max:Infinity}};
+const reqCat=()=>$('rqCatS').checked?'special':'normal',reqLim=()=>REQ_CAT[reqCat()];
+const reqCatOf=r=>r.cat==='special'?'special':'normal';
+const reqCatTag=r=>`<span class="rqctag ${reqCatOf(r)}">${REQ_CAT[reqCatOf(r)].t}</span>`;
 const REQ_LV=[['l1','เฝ้าระวัง ระดับ 1'],['l2','เฝ้าระวัง ระดับ 2'],['l3','เฝ้าระวัง ระดับ 3'],['off','ปิดใช้งาน']];
 const reqOn=()=>!!(USERS&&ME&&GH&&REQ_TEST_USERS.includes(String(ME).toLowerCase()));
 const reqSup=()=>reqOn()&&canPlan();
+let reqCatF='',reqPartCtx='';
 let REQ=[],reqBlob=new Map(),reqBranchOk=false,reqSeen=null,reqTimer=null,reqPh=[],reqTab='pending',reqLoaded=false;
 const reqKey='machine-req-cache-v1';
 function reqMonths(){const out=[],d=new Date();d.setDate(1);for(let i=0;i<3;i++){out.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);d.setMonth(d.getMonth()-1)}return out}
@@ -1666,7 +1689,7 @@ function reqOpenForm(fk){
   reqPh=[];const M=$('reqModal');M.dataset.fk=fk;
   $('rqCode').textContent=code;
   $('rqKindUp').disabled=!openDM.length;$('rqKindUpL').classList.toggle('dis',!openDM.length);
-  $('rqKindNew').checked=true;
+  $('rqKindNew').checked=true;$('rqCatN').checked=true;reqSugHide();reqPartCtx=fk;
   $('rqDoc').innerHTML=openDM.map(e=>`<option value="${esc(e.doc)}" data-lv="${esc(e.lvTxt||'')}" data-sym="${esc(e.sym||'')}" data-part="${esc(e.part||'')}">${esc(e.doc)} · ${esc(dmLvShort(e))} · ${esc(e.sym||'')}</option>`).join('');
   $('rqSym').value='';$('rqPart').value='';$('rqLv').value='l1';
   reqKindSync();reqPhRender();say('rqStatus','');$('rqSend').disabled=false;
@@ -1682,6 +1705,7 @@ function reqKindSync(){
   else opts.forEach(op=>op.disabled=false);
 }
 ['rqKindNew','rqKindUp','rqDoc'].forEach(id=>$(id).addEventListener('change',reqKindSync));
+['rqCatN','rqCatS'].forEach(id=>$(id).addEventListener('change',()=>{say('rqStatus','');reqPhRender()}));
 function reqCloseForm(){$('reqModal').hidden=true;document.body.style.overflow='';reqPh=[]}
 $('rqClose').onclick=reqCloseForm;
 async function reqShrink(file){ // ย่อรูปให้ด้านยาวไม่เกิน 1280px, JPEG ~70%
@@ -1692,7 +1716,7 @@ async function reqShrink(file){ // ย่อรูปให้ด้านยา
 }
 async function reqAddFiles(files){
   $('rqSend').disabled=true;say('rqStatus','กำลังเตรียมรูป…');
-  for(const f of files){if(reqPh.length>=REQ_MAX_PH)break;if(!/^image\//.test(f.type))continue;
+  for(const f of files){if(reqPh.length>=reqLim().max)break;if(!/^image\//.test(f.type))continue;
     try{const b=await reqShrink(f);reqPh.push({blob:b,url:URL.createObjectURL(b)})}catch(e){}}
   reqPhRender();$('rqSend').disabled=false;say('rqStatus','');
 }
@@ -1701,13 +1725,16 @@ $('rqGal').addEventListener('change',e=>{reqAddFiles([...e.target.files]);e.targ
 function reqPhRender(){
   $('rqPhotos').innerHTML=reqPh.map((p,i)=>`<div class="rqth"><img src="${p.url}" alt="รูปที่ ${i+1}"><button type="button" data-rm="${i}" aria-label="ลบรูป">✕</button></div>`).join('');
   $('rqPhotos').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const p=reqPh.splice(+b.dataset.rm,1)[0];if(p)URL.revokeObjectURL(p.url);reqPhRender()});
-  const n=reqPh.length;$('rqPhN').textContent=`${n}/${REQ_MAX_PH} รูป${n<REQ_MIN_PH?` · ต้องมีอย่างน้อย ${REQ_MIN_PH} รูป`:''}`;$('rqPhN').className=n<REQ_MIN_PH?'small bad':'small';
-  $('rqAddBox').hidden=n>=REQ_MAX_PH;
+  const n=reqPh.length,L=reqLim(),inf=L.max===Infinity,msg=n<L.min?` · ต้องมีอย่างน้อย ${L.min} รูป`:n>L.max?` · ${REQ_CAT.normal.t}แนบได้ไม่เกิน ${L.max} รูป ลบออก ${n-L.max} รูป`:'';
+  $('rqPhN').textContent=`${inf?`${n} รูป (ไม่จำกัด)`:`${n}/${L.max} รูป`}${msg}`;$('rqPhN').className=msg?'small bad':'small';
+  $('rqAddBox').hidden=n>=L.max;
 }
 $('rqSend').onclick=async()=>{
   const fk=$('reqModal').dataset.fk,sym=$('rqSym').value.trim(),up=$('rqKindUp').checked;
   if(!sym){say('rqStatus','กรอกอาการ/สาเหตุก่อน','err');$('rqSym').focus();return}
-  if(reqPh.length<REQ_MIN_PH){say('rqStatus',`ต้องแนบรูปอย่างน้อย ${REQ_MIN_PH} รูป`,'err');return}
+  const lim=reqLim(),cat=reqCat();
+  if(reqPh.length<lim.min){say('rqStatus',`${lim.t} ต้องแนบรูปอย่างน้อย ${lim.min} รูป`,'err');return}
+  if(reqPh.length>lim.max){say('rqStatus',`${lim.t} แนบได้ไม่เกิน ${lim.max} รูป — ลบออก ${reqPh.length-lim.max} รูป หรือเปลี่ยนเป็น ${REQ_CAT.special.t}`,'err');return}
   $('rqSend').disabled=true;
   try{
     await reqEnsureBranch();
@@ -1720,21 +1747,71 @@ $('rqSend').onclick=async()=>{
       await reqPut(path,enc,`รูปคำร้อง ${id} (${i+1})`);photos.push(path);
     }
     const sup=canPlan(),o=$('rqDoc').selectedOptions[0],lvTxt=$('rqLv').selectedOptions[0].textContent;
-    const meta={id,ts:now,user:ME,role:ROLE,code:codeOfFk(fk),fk,kind:up?'up':'new',doc:up&&o?o.value:'',fromLv:up&&o?o.dataset.lv:'',level:lvTxt,sym,part:$('rqPart').value.trim(),photos,
+    const meta={id,ts:now,user:ME,role:ROLE,code:codeOfFk(fk),fk,cat,kind:up?'up':'new',doc:up&&o?o.value:'',fromLv:up&&o?o.dataset.lv:'',level:lvTxt,sym,part:$('rqPart').value.trim(),photos,
       status:sup?'approved':'pending',auto:sup,by:sup?ME:'',at:sup?now:0,note:''};
     say('rqStatus','กำลังบันทึกคำร้อง…');
-    await reqPut(`r/${mon}/${id}.json`,await encObj(meta),`คำร้องขอ${up?'ปรับระดับ':'เปิด'} DM ${meta.code} โดย ${ME}`);
+    await reqPut(`r/${mon}/${id}.json`,await encObj(meta),`คำร้องขอ${up?'ปรับระดับ':'เปิด'} DM (${lim.t}) ${meta.code} โดย ${ME}`);
     reqCloseForm();
     say('status',sup?'✓ บันทึกคำร้องแล้ว (Supervisor ส่งเอง อนุมัติอัตโนมัติ)':'✓ ส่งคำร้องแล้ว รอ Supervisor รับทราบ','good');
     reqLoad();
   }catch(e){say('rqStatus',ghErr(e),'err');$('rqSend').disabled=false}
 };
 
+/* ----- เดาชื่ออะไหล่ในฟอร์มคำร้อง: จากประวัติ DM ทั้งหมด (+ รายการคลังสำหรับ Supervisor) ----- */
+const reqPN=t=>String(t||'').toLowerCase().replace(/[^0-9a-z\u0e00-\u0e7f]+/g,' ').trim();
+const reqMType=c=>{const a=String(c||'').toUpperCase().split('-');for(let i=a.length-1;i>=0;i--){const t=a[i].replace(/[^A-Z]/g,'');if(t&&(i>0||a.length===1))return t}return ''};
+let reqPIdx=null,reqPIdxKey=null;
+function reqPartIndex(){
+  let P;try{P=buildPlan()}catch(_){return []}
+  const key=P.EV.length+':'+STKI.length;if(reqPIdx&&reqPIdxKey===key)return reqPIdx;
+  const m=new Map(),add=(name,code,w,src)=>{name=String(name||'').replace(/\s+/g,' ').trim();if(!name||name.length<2)return;
+    const k=reqPN(name);if(!k)return;let x=m.get(k);if(!x)m.set(k,x={k,c:k.replace(/ /g,''),w:k.split(' '),names:new Map(),n:0,byCode:new Map(),byType:new Map(),stk:null});
+    x.names.set(name,(x.names.get(name)||0)+1);if(src==='dm'){x.n+=w;if(code){x.byCode.set(code,(x.byCode.get(code)||0)+1);const t=reqMType(code);if(t)x.byType.set(t,(x.byType.get(t)||0)+1)}}else if(src==='stk')x.stk=x.stk||src};
+  for(const e of P.EV){if(e.part)add(e.part,e.code,1,'dm');else if(e.fam)add(famTitle(e.fam),e.code,1,'dm')}
+  if(canPlan())for(const it of STKI)add(it.name,'',0,'stk');
+  reqPIdx=[...m.values()].map(x=>(x.name=[...x.names].sort((a,b)=>b[1]-a[1])[0][0],x));reqPIdxKey=key;return reqPIdx;
+}
+function reqLev(a,b,mx){if(Math.abs(a.length-b.length)>mx)return mx+1;let p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const c=[i];let lo=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));lo=Math.min(lo,c[j])}if(lo>mx)return mx+1;p=c}return p[b.length]}
+function reqTokHit(t,x){ // คะแนนของคำค้น 1 คำ: ตรงตัว > ขึ้นต้นคำ > สะกดใกล้เคียง
+  if(x.w.some(w=>w.startsWith(t)))return 3;if(x.c.includes(t))return 2;
+  if(t.length>=3){const mx=t.length>=7?2:1;for(const w of x.w){if((t.length>=4&&reqLev(t,w.slice(0,t.length+1),mx)<=mx)||(w.length>=3&&reqLev(t,w,mx)<=mx))return 1}}return 0}
+const REQ_SYN={'สายพาน':['belt'],'ลูกปืน':['bearing','brg'],'แบริ่ง':['bearing'],'มอเตอร์':['motor'],'ลูกกลิ้ง':['roller'],'โรลเลอร์':['roller'],'เพลา':['shaft'],'เฟือง':['gear','sprocket'],'เกียร์':['gear'],
+  'พูเล่ย์':['pulley','pul'],'มูเล่ย์':['pulley','pul'],'มู่เล่ย์':['pulley','pul'],'พูลเลย์':['pulley','pul'],'โซ่':['chain'],'เซ็นเซอร์':['sensor'],'เซนเซอร์':['sensor'],'ยาง':['rubber'],'สปริง':['spring'],
+  'น็อต':['nut','bolt'],'สกรู':['screw','bolt'],'ซีล':['seal'],'คัปปลิ้ง':['coupling'],'ข้อต่อ':['coupling','joint'],'ล้อ':['wheel','roller'],'สวิตช์':['switch'],'สวิทช์':['switch'],'ไดรฟ์':['drive'],
+  'อินเวอร์เตอร์':['inverter'],'กระบอกลม':['cylinder'],'โซลินอยด์':['solenoid'],'วาล์ว':['valve'],'สายไฟ':['cable'],'เบรก':['brake'],'เบรค':['brake'],'ตัวดัน':['pusher'],'ถาด':['tray'],'แผ่น':['plate'],'ขา':['bracket','leg']};
+function reqExpand(t){if(!/[\u0e00-\u0e7f]/.test(t))return [t];const o=[t];for(const k in REQ_SYN)if(k.startsWith(t)||t.startsWith(k))o.push(...REQ_SYN[k]);return o}
+let reqSugL=[],reqSugI=-1;
+function reqSugHide(){$('rqPartSug').hidden=true;$('rqPart').setAttribute('aria-expanded','false');reqSugI=-1}
+function reqSugRender(){
+  const idx=reqPartIndex(),q=reqPN($('rqPart').value),code=codeOfFk(reqPartCtx),mt=reqMType(code),toks=q?q.split(' '):[];
+  const symF=famOf($('rqSym').value,''),symK=symF?reqPN(famTitle(symF)):'';
+  let L=[];
+  for(const x of idx){const here=x.byCode.get(code)||0,same=mt?x.byType.get(mt)||0:0;let sc;
+    if(toks.length){let t=0;for(const k of toks){const h=Math.max(...reqExpand(k).map(a=>reqTokHit(a,x)));if(!h){t=-1;break}t+=h}if(t<0)continue;sc=t*10+(x.k.startsWith(q)?8:0)}
+    else{if(!here&&!same&&!(symK&&x.k.includes(symK)))continue;sc=0}
+    sc+=here*25+Math.min(same,30)*.8+Math.log1p(x.n)*2+(symK&&x.k.includes(symK)?12:0)+(x.stk&&!x.n?.5:0);L.push({x,sc,here,same})}
+  L.sort((a,b)=>b.sc-a.sc||a.x.name.localeCompare(b.x.name));reqSugL=L.slice(0,12);reqSugI=-1;
+  if(!reqSugL.length){if(q){$('rqPartSug').innerHTML=`<div class="sh">ไม่พบชื่อที่ใกล้เคียง — พิมพ์ชื่อเองได้เลย</div>`;$('rqPartSug').hidden=false}else reqSugHide();return}
+  const hlp=n=>{let h=esc(n);for(const t of toks.flatMap(reqExpand).filter(t=>t.length>1).sort((a,b)=>b.length-a.length)){const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');h=h.replace(re,'<mark>$1</mark>')}return h};
+  $('rqPartSug').innerHTML=`<div class="sh">${q?'ระบบเดาว่าเป็น…':`อะไหล่ที่เคยเปลี่ยนกับตำแหน่งนี้/เครื่องแบบเดียวกัน${mt?` (${esc(mt)})`:''}`}</div>`+reqSugL.map((o,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="false"><span class="c">${hlp(o.x.name)}</span><span class="s">${[o.here?`ตำแหน่งนี้ ${o.here} ครั้ง`:'',o.same&&!o.here?`เครื่องแบบเดียวกัน ${o.same} ครั้ง`:'',!o.here&&!o.same&&o.x.n?`ทั้งระบบ ${o.x.n} ครั้ง`:'',!o.x.n&&o.x.stk?'จากรายการคลัง':''].filter(Boolean).join(' · ')}</span></button>`).join('');
+  $('rqPartSug').querySelectorAll('[data-i]').forEach(b=>b.onmousedown=e=>{e.preventDefault();reqSugPick(+b.dataset.i)});
+  $('rqPartSug').hidden=false;$('rqPart').setAttribute('aria-expanded','true');
+}
+function reqSugPick(i){const o=reqSugL[i];if(!o)return;$('rqPart').value=o.x.name;reqSugHide();
+  if(!$('rqSym').value.trim())$('rqSym').value=o.x.name+' ชำรุด'}
+{let t;$('rqPart').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(reqSugRender,120)});
+ $('rqPart').addEventListener('focus',reqSugRender);$('rqPart').addEventListener('blur',()=>setTimeout(reqSugHide,150));
+ $('rqPart').addEventListener('keydown',e=>{if($('rqPartSug').hidden||!reqSugL.length)return;
+   const bs=[...$('rqPartSug').querySelectorAll('[data-i]')];
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();reqSugI=(reqSugI+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.setAttribute('aria-selected',i===reqSugI));bs[reqSugI].scrollIntoView({block:'nearest'})}
+   else if(e.key==='Enter'&&reqSugI>=0){e.preventDefault();reqSugPick(reqSugI)}else if(e.key==='Escape'){e.stopPropagation();reqSugHide()}});}
+
 /* ----- คำร้องของฉัน (ผู้ใช้ทั่วไป): เห็นแค่ รอ / Supervisor รับทราบแล้ว ----- */
 $('myReqBtn').onclick=()=>{
   const mine=REQ.filter(r=>r.user===ME);
   $('myReqList').innerHTML=mine.length?mine.map(r=>`<div class="rqrow"><div><b class="mono">${esc(r.code)}</b> <span class="small">${new Date(r.ts).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</span>
-    <div class="small">${r.kind==='up'?`ขอปรับระดับ ${esc(r.doc)} → `:'ขอเปิด DM · '}${esc(r.level)} · ${esc(r.sym)}</div></div>
+    <div class="small">${reqCatTag(r)} ${r.kind==='up'?`ขอปรับระดับ ${esc(r.doc)} → `:'ขอเปิด DM · '}${esc(r.level)} · ${esc(r.sym)}</div></div>
     <span class="st ${r.status==='pending'?'l1':'ok'}">${r.status==='pending'?'รอ Supervisor':'Supervisor รับทราบแล้ว'}</span></div>`).join(''):'<div class="empty">ยังไม่มีคำร้อง</div>';
   $('myReqModal').hidden=false;
 };
@@ -1760,22 +1837,23 @@ async function renderReq(){
   $('rqInfo').textContent=reqLoaded?`ช่วงทดสอบ · แสดงคำร้อง 3 เดือนล่าสุด · เช็คคำร้องใหม่ทุก 1 นาที`:'กำลังโหลดคำร้อง…';
   const L=$('rqBody');
   if(reqTab==='daily')return renderReqDaily();
-  const list=P[reqTab];
-  const head=reqTab==='approved'&&list.length?`<div class="btns"><button class="ghost sm" type="button" id="rqXl">ดาวน์โหลดรายการที่ต้องไปเปิด DM (Excel)</button></div>`:'';
+  const all=P[reqTab],nS=all.filter(r=>reqCatOf(r)==='special').length,list=reqCatF?all.filter(r=>reqCatOf(r)===reqCatF):all;
+  const head=`<div class="rqcf">${[['','ทุกประเภท',all.length],['normal',REQ_CAT.normal.t,all.length-nS],['special',REQ_CAT.special.t,nS]].map(([k,t,n])=>`<button type="button" data-cf="${k}" aria-pressed="${reqCatF===k}">${t} <b>${n}</b></button>`).join('')}</div>`+(reqTab==='approved'&&list.length?`<div class="btns"><button class="ghost sm" type="button" id="rqXl">ดาวน์โหลดรายการที่ต้องไปเปิด DM (Excel)</button></div>`:'');
   L.innerHTML=head+(list.length?list.map(r=>`<article class="rqcard" data-id="${esc(r.id)}">
       <div class="rqtop"><button class="lnk mono" type="button" data-fk="${esc(r.fk)}">${esc(r.code)}</button>
-        <span class="st ${stClass(r.level)}">${esc(r.level)}</span><span class="small">${r.kind==='up'?`ขอปรับระดับจาก ${esc(r.doc)} (${esc(r.fromLv||'-')})`:'ขอเปิด DM ใหม่'}</span></div>
+        ${reqCatTag(r)}<span class="st ${stClass(r.level)}">${esc(r.level)}</span><span class="small">${r.kind==='up'?`ขอปรับระดับจาก ${esc(r.doc)} (${esc(r.fromLv||'-')})`:'ขอเปิด DM ใหม่'}</span></div>
       <div class="rqsym">${esc(r.sym)}${r.part?` <span class="pc">${esc(r.part)}</span>`:''}</div>
       <div class="small">ส่งโดย <b>${esc(r.user)}</b> · ${reqWhen(r.ts)}${r.status!=='pending'?` · ${r.auto?'อนุมัติอัตโนมัติ (Supervisor ส่งเอง)':`${r.status==='approved'?'อนุมัติ':'ไม่อนุมัติ'}โดย ${esc(r.by)} · ${reqWhen(r.at)}`}${r.note?` · เหตุผล: ${esc(r.note)}`:''}`:''}</div>
       <div class="rqphs">${r.photos.map((p,i)=>`<button type="button" class="rqph" data-ph="${esc(p)}">รูป ${i+1}</button>`).join('')}</div>
       ${r.status==='pending'?`<div class="rqact"><input type="text" placeholder="เหตุผล (ไม่บังคับ)" maxlength="200"><button class="go sm" type="button" data-ok="1">อนุมัติ</button><button class="ghost sm" type="button" data-ok="0">ไม่อนุมัติ</button></div>`:''}
     </article>`).join(''):`<div class="empty">${reqTab==='pending'?'✓ ไม่มีคำร้องที่รออนุมัติ':'ยังไม่มีรายการ'}</div>`);
   L.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>openMachine(b.dataset.fk));
+  L.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{reqCatF=b.dataset.cf;renderReq()});
   L.querySelectorAll('.rqcard').forEach(card=>{ // โหลดรูปย่ออัตโนมัติ
     card.querySelectorAll('.rqph').forEach(async b=>{try{const u=await reqPhoto(b.dataset.ph);b.innerHTML=`<img src="${u}" alt="">`;b.onclick=()=>{$('rqImg').src=u;$('rqImgModal').hidden=false}}catch(e){b.textContent='โหลดรูปไม่ได้'}})});
   L.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>reqDecide(b.closest('.rqcard').dataset.id,b.dataset.ok==='1',b.closest('.rqact').querySelector('input').value.trim(),b));
-  const xl=$('rqXl');if(xl)xl.onclick=()=>downloadBook([{name:'ต้องเปิด DM',headers:['วันที่ส่ง','ตำแหน่ง','ประเภท','ระดับที่ขอ','เลข DM เดิม','ระดับเดิม','อาการ','อะไหล่','ผู้ส่ง','ผู้อนุมัติ','เวลาอนุมัติ','จำนวนรูป'],
-    rows:list.map(r=>[reqWhen(r.ts),r.code,r.kind==='up'?'ปรับระดับ':'เปิดใหม่',r.level,r.doc,r.fromLv,r.sym,r.part,r.user,r.auto?`${r.by} (ส่งเอง)`:r.by,reqWhen(r.at),r.photos.length])}],`dm-requests-approved-${isoD(Date.now())}.xlsx`,'rqStatus2');
+  const xl=$('rqXl');if(xl)xl.onclick=()=>downloadBook([{name:'ต้องเปิด DM',headers:['วันที่ส่ง','ประเภทคำร้อง','ตำแหน่ง','ประเภท','ระดับที่ขอ','เลข DM เดิม','ระดับเดิม','อาการ','อะไหล่','ผู้ส่ง','ผู้อนุมัติ','เวลาอนุมัติ','จำนวนรูป'],
+    rows:list.map(r=>[reqWhen(r.ts),REQ_CAT[reqCatOf(r)].t,r.code,r.kind==='up'?'ปรับระดับ':'เปิดใหม่',r.level,r.doc,r.fromLv,r.sym,r.part,r.user,r.auto?`${r.by} (ส่งเอง)`:r.by,reqWhen(r.at),r.photos.length])}],`dm-requests-approved-${isoD(Date.now())}.xlsx`,'rqStatus2');
 }
 async function reqDecide(id,ok,note,btn){
   const r=REQ.find(x=>x.id===id);if(!r)return;btn.disabled=true;
@@ -1788,16 +1866,16 @@ async function reqDecide(id,ok,note,btn){
 async function renderReqDaily(){
   const L=$('rqBody'),day=$('rqDay')?$('rqDay').value:isoD(Date.now());
   const users=await reqGeneralUsers(),rows=users.map(u=>{const x=REQ.filter(r=>r.user===u&&isoD(r.ts)===day);
-    return {u,n:x.length,a:x.filter(r=>r.status==='approved').length,j:x.filter(r=>r.status==='rejected').length,p:x.filter(r=>r.status==='pending').length,codes:x.map(r=>r.code)}});
+    return {u,n:x.length,s:x.filter(r=>reqCatOf(r)==='special').length,a:x.filter(r=>r.status==='approved').length,j:x.filter(r=>r.status==='rejected').length,p:x.filter(r=>r.status==='pending').length,codes:x.map(r=>r.code)}});
   const sent=rows.filter(r=>r.n).length;
   L.innerHTML=`<div class="rqday"><label class="field"><span>วันที่</span><input type="date" id="rqDay" value="${day}"></label>
     <div class="small">ส่งแล้ว <b>${sent}</b> คน · ไม่ได้ส่ง <b>${rows.length-sent}</b> คน (นับเฉพาะผู้ใช้งานทั่วไป${REQ_TEST_USERS.length?' — ช่วงทดสอบนับเฉพาะบัญชีทดสอบ':''})</div>
     <button class="ghost sm" type="button" id="rqDayXl">ดาวน์โหลดเป็น Excel</button></div>
     ${rows.length?`<div class="tbl"><table><thead><tr><th>ผู้ใช้</th><th>ส่ง</th><th>อนุมัติ</th><th>ไม่อนุมัติ</th><th>รอ</th><th>ตำแหน่งที่ส่ง</th></tr></thead><tbody>
-    ${rows.sort((a,b)=>b.n-a.n||a.u.localeCompare(b.u)).map(r=>`<tr${r.n?'':' class="off"'}><td><b>${esc(r.u)}</b></td><td>${r.n?`<b>${r.n}</b>`:'<span class="st off">ไม่ได้ส่ง</span>'}</td><td>${r.a||'—'}</td><td>${r.j||'—'}</td><td>${r.p||'—'}</td><td class="wr small">${esc(r.codes.join(', '))}</td></tr>`).join('')}
+    ${rows.sort((a,b)=>b.n-a.n||a.u.localeCompare(b.u)).map(r=>`<tr${r.n?'':' class="off"'}><td><b>${esc(r.u)}</b></td><td>${r.n?`<b>${r.n}</b>${r.s?` <span class="small">(พิเศษ ${r.s})</span>`:''}`:'<span class="st off">ไม่ได้ส่ง</span>'}</td><td>${r.a||'—'}</td><td>${r.j||'—'}</td><td>${r.p||'—'}</td><td class="wr small">${esc(r.codes.join(', '))}</td></tr>`).join('')}
     </tbody></table></div>`:'<div class="empty">ยังไม่มีบัญชีผู้ใช้งานทั่วไปที่ต้องนับ</div>'}`;
   $('rqDay').onchange=renderReqDaily;
-  $('rqDayXl').onclick=()=>downloadBook([{name:'ประวัติ '+day,headers:['ผู้ใช้','ส่ง (คำร้อง)','อนุมัติ','ไม่อนุมัติ','รอ','ตำแหน่งที่ส่ง'],rows:rows.map(r=>[r.u,r.n||'ไม่ได้ส่ง',r.a,r.j,r.p,r.codes.join(', ')])}],`dm-requests-daily-${day}.xlsx`,'rqStatus2');
+  $('rqDayXl').onclick=()=>downloadBook([{name:'ประวัติ '+day,headers:['ผู้ใช้','ส่ง (คำร้อง)','DM ทั่วไป','DM พิเศษ','อนุมัติ','ไม่อนุมัติ','รอ','ตำแหน่งที่ส่ง'],rows:rows.map(r=>[r.u,r.n||'ไม่ได้ส่ง',r.n-r.s,r.s,r.a,r.j,r.p,r.codes.join(', ')])}],`dm-requests-daily-${day}.xlsx`,'rqStatus2');
 }
 $('rqImgModal').addEventListener('click',()=>{$('rqImgModal').hidden=true});
 $('reqToast').onclick=()=>{$('reqToast').hidden=true;reqTab='pending';location.hash='#req'};
@@ -2055,7 +2133,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=46; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=47; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
