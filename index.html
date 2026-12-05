@@ -140,6 +140,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .role.user{background:color-mix(in srgb,var(--frame) 14%,transparent);color:var(--frame)}
 .role.supervisor{background:color-mix(in srgb,var(--accent) 18%,transparent);color:color-mix(in srgb,var(--accent) 75%,var(--fg))}
 .role.admin{background:var(--navy);color:#fff}
+.tst{margin-left:8px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,#d97706 16%,transparent);color:#b45309;vertical-align:middle}
+.rqtest{color:#b45309}
 .role.shift{background:color-mix(in srgb,#7c3aed 16%,transparent);color:#6d28d9}
 .umenu button{width:100%;justify-content:flex-start;background:none;color:var(--fg);font-weight:500;padding:9px 10px}
 .umenu button:hover{background:var(--surface-2)}
@@ -593,10 +595,10 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
     </div>
   </section>
 
-  <!-- ===== คำร้องขอเปิด DM (Supervisor / Admin · ช่วงทดสอบ) ===== -->
+  <!-- ===== คำร้องขอเปิด DM (Supervisor / Admin) ===== -->
   <section class="view" id="v-req" hidden>
     <div class="card"><div class="panel rqpanel">
-      <div class="rqhead"><div><span class="kind">Supervisor / Admin · ช่วงทดสอบ</span><h2>คำร้องขอเปิด DM</h2></div><span class="rqsync" id="rqSync"></span></div>
+      <div class="rqhead"><div><span class="kind" id="rqKind">Supervisor / Admin</span><h2>คำร้องขอเปิด DM</h2></div><span class="rqsync" id="rqSync"></span></div>
       <div class="rqrange">
         <div class="rqdates"><label class="field"><span>ส่งคำร้องตั้งแต่</span><input type="date" id="rqFrom"></label><span class="rqdash" aria-hidden="true">–</span><label class="field"><span>ถึง</span><input type="date" id="rqTo"></label></div>
         <div class="rqpre" id="rqPre" role="group" aria-label="ช่วงวันที่ลัด"><button type="button" data-pre="today">วันนี้</button><button type="button" data-pre="yday">เมื่อวาน</button><button type="button" data-pre="7">7 วัน</button><button type="button" data-pre="month">เดือนนี้</button></div>
@@ -1661,18 +1663,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-stk]');if(
 document.addEventListener('paste',e=>{if(!canSnap()||$('v-search').hidden)return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.type.startsWith('image/'));
   if(!it)return;e.preventDefault();const f=it.getAsFile();if(f)useImage(f)});
 
-/* ---------- คำร้องขอเปิด DM (ช่วงทดสอบ: เฉพาะบัญชีทดสอบ) ----------
+/* ---------- คำร้องขอเปิด DM (เปิดใช้ทุกสิทธิ์) ----------
    เก็บใน branch แยกของ repo (หน้าเว็บไม่ต้อง build ใหม่ทุกครั้งที่มีคำร้อง)
    r/YYYY-MM/<id>.json = ข้อมูลคำร้อง (เข้ารหัส) · p/YYYY-MM/<id>-<n>.json = รูป (เข้ารหัส) */
-const REQ_TEST_USERS=['test','testsup']; // ช่วงทดสอบ: ฟีเจอร์นี้เห็นเฉพาะบัญชีเหล่านี้ (ไม่สนตัวพิมพ์)
-const REQ_BRANCH='dm-requests-test';     // ข้อมูลทดสอบแยกจากของจริง
+const TEST_ACCS=['test','testsup']; // บัญชีทดสอบ: ป้ายสิทธิ์มี (Test) และคำร้องแยกไปเก็บใน branch ทดสอบ ไม่ปนของจริง
+const isTestAcc=n=>TEST_ACCS.includes(String(n||'').toLowerCase());
+const reqBranch=()=>isTestAcc(ME)?'dm-requests-test':'dm-requests';
 const REQ_DAYS=62;
 const REQ_CAT={normal:{t:'DM ทั่วไป',min:2,max:5},special:{t:'DM พิเศษ',min:5,max:Infinity}};
 const reqCat=()=>$('rqCatS').checked?'special':'normal',reqLim=()=>REQ_CAT[reqCat()];
 const reqCatOf=r=>r.cat==='special'?'special':'normal';
 const reqCatTag=r=>`<span class="rqctag ${reqCatOf(r)}">${REQ_CAT[reqCatOf(r)].t}</span>`;
 const REQ_LV=[['l1','เฝ้าระวัง ระดับ 1'],['l2','เฝ้าระวัง ระดับ 2'],['l3','เฝ้าระวัง ระดับ 3'],['off','ปิดใช้งาน']];
-const reqOn=()=>!!(USERS&&ME&&GH&&REQ_TEST_USERS.includes(String(ME).toLowerCase()));
+const reqOn=()=>!!(USERS&&ME&&GH);
 const reqSup=()=>reqOn()&&canPlan();
 let reqCatF='',reqPartCtx='',reqFrom='',reqTo='',reqAuto=true,reqAreaF='',reqLvF='',reqSel=new Set(),reqMonthsLoaded='';
 let REQ=[],reqBlob=new Map(),reqBranchOk=false,reqSeen=null,reqTimer=null,reqPh=[],reqTab='pending',reqLoaded=false;
@@ -1681,13 +1684,13 @@ function reqMonths(){const out=[],d=new Date();d.setDate(1);for(let i=0;i<3;i++)
   if(reqFrom){const a=new Date(reqFrom+'T00:00:00');a.setDate(1);const b=new Date((reqTo||reqFrom)+'T00:00:00');for(let i=0;a<=b&&i<36;i++){const m=`${a.getFullYear()}-${String(a.getMonth()+1).padStart(2,'0')}`;if(!out.includes(m))out.push(m);a.setMonth(a.getMonth()+1)}}return out}
 async function reqEnsureBranch(){
   if(reqBranchOk)return;
-  try{await gh(`/repos/${GH.repo}/branches/${REQ_BRANCH}`);reqBranchOk=true;return}catch(e){if(e.status!==404)throw e}
+  try{await gh(`/repos/${GH.repo}/branches/${reqBranch()}`);reqBranchOk=true;return}catch(e){if(e.status!==404)throw e}
   const repo=await gh(`/repos/${GH.repo}`),ref=await gh(`/repos/${GH.repo}/git/ref/heads/${repo.default_branch||'main'}`);
-  try{await gh(`/repos/${GH.repo}/git/refs`,{method:'POST',body:JSON.stringify({ref:'refs/heads/'+REQ_BRANCH,sha:ref.object.sha})})}catch(e){if(e.status!==422)throw e}
+  try{await gh(`/repos/${GH.repo}/git/refs`,{method:'POST',body:JSON.stringify({ref:'refs/heads/'+reqBranch(),sha:ref.object.sha})})}catch(e){if(e.status!==422)throw e}
   reqBranchOk=true;
 }
 async function reqPut(path,obj,msg,sha){
-  const body={message:msg,content:b64e(te.encode(JSON.stringify(obj))),branch:REQ_BRANCH};if(sha)body.sha=sha;
+  const body={message:msg,content:b64e(te.encode(JSON.stringify(obj))),branch:reqBranch()};if(sha)body.sha=sha;
   return gh(`/repos/${GH.repo}/contents/${path}`,{method:'PUT',body:JSON.stringify(body)});
 }
 async function reqBlobJSON(sha){ // blob ไม่เปลี่ยนตาม sha → แคชไว้ได้
@@ -1697,7 +1700,7 @@ async function reqBlobJSON(sha){ // blob ไม่เปลี่ยนตาม
 }
 /* อ่าน git แบบประหยัด: เช็คแค่ "หัว branch" ทุกนาที ถ้าไม่เปลี่ยนก็ไม่โหลดอะไรต่อ · tree/commit ไม่เปลี่ยนตาม sha → แคชในหน่วยความจำ */
 let reqHead='',reqRootT=null,reqLastLoad=0;const reqTC=new Map(),reqCC=new Map();
-async function reqHeadSha(){return (await gh(`/repos/${GH.repo}/git/ref/heads/${REQ_BRANCH}`)).object.sha}
+async function reqHeadSha(){return (await gh(`/repos/${GH.repo}/git/ref/heads/${reqBranch()}`)).object.sha}
 async function reqTreeGet(sha){if(!reqTC.has(sha)){if(reqTC.size>400)reqTC.clear();reqTC.set(sha,(await gh(`/repos/${GH.repo}/git/trees/${sha}`)).tree||[])}return reqTC.get(sha)}
 async function reqRoot(head){if(!reqCC.has(head))reqCC.set(head,(await gh(`/repos/${GH.repo}/git/commits/${head}`)).tree.sha);
   const o={};for(const e of await reqTreeGet(reqCC.get(head)))if(e.type==='tree')o[e.path]=e.sha;return o}
@@ -1745,7 +1748,7 @@ function reqExpired(id){const d=reqIdDay(id);if(!d)return false;const age=(Date.
   if(age>REQ_KEEP.approved)return true;if(age<=REQ_KEEP.other)return false;const r=REQ.find(x=>x.id===id);return !!r&&r.status!=='approved'}
 async function reqCleanup(){ // Supervisor ทำให้วันละครั้ง: สร้าง branch ใหม่ที่ไม่มีไฟล์หมดอายุและไม่มีประวัติเก่า → GitHub คืนพื้นที่จริง
   if(!reqSup()||!reqLoaded||reqCleanup.busy)return;
-  const k='reqClean:'+GH.repo;if(Date.now()-(+ls.get(k)||0)<12*3600e3)return;
+  const k='reqClean:'+GH.repo+':'+reqBranch();if(Date.now()-(+ls.get(k)||0)<12*3600e3)return;
   reqCleanup.busy=true;
   try{
     const head=await reqHeadSha(),c=await gh(`/repos/${GH.repo}/git/commits/${head}`),full=await gh(`/repos/${GH.repo}/git/trees/${c.tree.sha}?recursive=1`);
@@ -1759,7 +1762,7 @@ async function reqCleanup(){ // Supervisor ทำให้วันละคร�
     const nt=await gh(`/repos/${GH.repo}/git/trees`,{method:'POST',body:JSON.stringify({tree:keep})});
     const nc=await gh(`/repos/${GH.repo}/git/commits`,{method:'POST',body:JSON.stringify({message:`ลบคำร้องหมดอายุ ${dropIds.size} รายการ (อนุมัติแล้ว >45 วัน, อื่นๆ >30 วัน) โดย ${ME}`,tree:nt.sha,parents:[]})});
     if(await reqHeadSha()!==head){ls.set(k,'0');return} // มีคำร้องใหม่เข้ามาระหว่างนี้ → ไว้ลองรอบหน้า
-    await gh(`/repos/${GH.repo}/git/refs/heads/${REQ_BRANCH}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha,force:true})});
+    await gh(`/repos/${GH.repo}/git/refs/heads/${reqBranch()}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha,force:true})});
     reqCleanup.last=dropIds.size;reqLoad(true);
   }catch(e){}finally{reqCleanup.busy=false}
 }
@@ -1774,7 +1777,7 @@ function reqBadge(){
 }
 function reqToast(msg){const b=$('reqToast');b.querySelector('span').textContent=msg;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,12000)}
 function reqStart(){ // เรียกหลังเข้าสู่ระบบ
-  clearInterval(reqTimer);reqHead='';reqLoaded=false;reqUsersC=null;if(!reqOn()){reqBadge();return}
+  clearInterval(reqTimer);reqHead='';reqLoaded=false;reqUsersC=null;reqBranchOk=false;reqRootT=null;REQ=[];if(!reqOn()){reqBadge();return}
   reqLoad();if(reqSup())reqTimer=setInterval(()=>{if(!document.hidden)reqLoad()},60000); // ผู้ใช้ทั่วไป: โหลดเมื่อเปิดดูคำร้องของตัวเอง
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reqOn()&&(reqSup()||Date.now()-reqLastLoad>5*60000))reqLoad()});
@@ -1981,8 +1984,8 @@ $('myReqClose').onclick=()=>{$('myReqModal').hidden=true};
 async function reqPhoto(path){ // โหลดรูปจริงเมื่อเปิดดู
   const ent=await reqFind(path),o=await reqBlobJSON(ent.sha),b=await aesDec(DKEY,o);return URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));
 }
-async function reqGeneralUsers(){ // รายชื่อผู้ใช้ทั่วไป (ช่วงทดสอบ: เฉพาะบัญชีทดสอบ)
-  const out=[];for(const e of Object.values(USERS.users)){const n=await decStr(e.n),r=await roleOf(e);if(n&&r==='user'&&REQ_TEST_USERS.includes(n.toLowerCase()))out.push(n)}
+async function reqGeneralUsers(){ // รายชื่อผู้ใช้งานทั่วไป (บัญชีทดสอบนับแยกกับบัญชีจริง)
+  const t=isTestAcc(ME),out=[];for(const e of Object.values(USERS.users)){const n=await decStr(e.n),r=await roleOf(e);if(n&&r==='user'&&isTestAcc(n)===t)out.push(n)}
   return out.sort((a,b)=>a.localeCompare(b));
 }
 let reqInView=false;
@@ -2013,6 +2016,7 @@ async function renderReq(){
   $('rqSeg').innerHTML=[['all','ทั้งหมด'],['pending','รออนุมัติ'],['approved','อนุมัติแล้ว'],['rejected','ไม่อนุมัติ']].map(([k,t])=>`<button type="button" role="tab" data-k="${k}" aria-pressed="${reqTab===k}" aria-selected="${reqTab===k}"><span>${t}</span><b class="${k}">${P[k].length}</b></button>`).join('');
   reqWho(inR);
   $('rqSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{reqTab=b.dataset.k;reqSel.clear();renderReq()});
+  $('rqKind').innerHTML=isTestAcc(ME)?'Supervisor / Admin · <span class="rqtest">บัญชีทดสอบ — ข้อมูลชุดทดสอบ ไม่ปนของจริง</span>':'Supervisor / Admin';
   $('rqSync').innerHTML=reqLoaded?`<i></i>อัปเดตอัตโนมัติทุก 1 นาที`:'กำลังโหลด…';
   $('rqInfo').innerHTML=reqLoaded?`ลบคำร้องอัตโนมัติ: อนุมัติแล้วเก็บ 45 วัน · อื่นๆ 30 วัน (นับจากวันที่ส่ง)${reqCleanup.last?` · รอบล่าสุดลบไป ${reqCleanup.last} รายการ`:''}`:'กำลังโหลดคำร้อง…';
   // ตัวกรอง: ประเภท · พื้นที่ · ระดับที่ขอ (นับจากรายการในแท็บนี้)
@@ -2376,7 +2380,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=54; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=55; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
@@ -2828,6 +2832,7 @@ for(const id of ['pFrom','pTo'])$(id).addEventListener('change',()=>{document.qu
 const UKEY='machine-users-cache-v1',SESS='machine-session-v1',PBKDF2_ITER=600000;
 const ROLE_TH={user:'ผู้ใช้งานทั่วไป',supervisor:'Supervisor',shift:'Shift MN',admin:'Aether'}; // shift = สิทธิ์เท่า Supervisor (แยกไว้บอกตำแหน่งจริง)
 const ROLE_RANK={admin:0,shift:1,supervisor:2,user:3};
+const roleLabel=(role,name)=>(ROLE_TH[role]||role)+(isTestAcc(name)?' (Test)':'');
 let USERS=null,DKEY=null,ME=null,ROLE='user',SYS=null,BOOT=false;
 const te=new TextEncoder(),td=new TextDecoder();
 const b64e=buf=>{const b=buf instanceof Uint8Array?buf:new Uint8Array(buf);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
@@ -2870,7 +2875,7 @@ function applyRoleUI(){
   const nav=canAdmin();$('nav').hidden=!nav;document.body.classList.toggle('nav-on',nav);
   $('ubox').hidden=!USERS;
   if(USERS){$('uname').textContent=ME;$('uname2').textContent=ME;$('uav').textContent=(ME||'?').slice(0,1);
-    const r=$('urole');r.textContent=ROLE_TH[ROLE];r.className='role '+ROLE}
+    const r=$('urole');r.textContent=roleLabel(ROLE,ME);r.className='role '+ROLE+(isTestAcc(ME)?' test':'')}
 }
 function useSysToken(){if(SYS&&!(GH&&GH.manual))GH={token:SYS.token,repo:SYS.repo,login:ME,sys:true}}
 async function startApp(){
@@ -2964,7 +2969,7 @@ function applyAccess(){ // ซ่อน/แสดงส่วนของ Admin 
   if(!canAdmin()&&location.hash==='#admin')location.hash='#search';
   $('u-card').hidden=!isAdmin();$('sys-card').hidden=!isAdmin()||!USERS;
   if(GH)$('a-who').textContent=USERS?ME:GH.login;
-  $('a-role').textContent='🔒 '+(USERS?ROLE_TH[ROLE]+(BOOT?' (ช่วงตั้งค่าสิทธิ์)':''):'ผู้ดูแล (GitHub)');
+  $('a-role').textContent='🔒 '+(USERS?roleLabel(ROLE,ME)+(BOOT?' (ช่วงตั้งค่าสิทธิ์)':''):'ผู้ดูแล (GitHub)');
   if(isAdmin())renderUsers();
   route();
 }
@@ -2979,12 +2984,12 @@ async function renderUsers(){
   const ent=Object.entries(USERS.users);uInfo={};
   for(const [h,e] of ent)uInfo[h]={name:(await decStr(e.n))||'(อ่านชื่อไม่ได้)',role:await roleOf(e)};
   const meH=await uhash(ME),cnt={user:0,supervisor:0,shift:0,admin:0};for(const h in uInfo)cnt[uInfo[h].role]++;
-  $('u-info').textContent=`ผู้ใช้ ${ent.length} คน · Aether ${cnt.admin} · Shift MN ${cnt.shift} · Supervisor ${cnt.supervisor} · ผู้ใช้งานทั่วไป ${cnt.user} · ข้อมูลใน repo เข้ารหัสแล้ว`;
+  $('u-info').textContent=`ผู้ใช้ ${ent.length} คน · Aether ${cnt.admin} · Shift MN ${cnt.shift} · Supervisor ${cnt.supervisor} · ผู้ใช้งานทั่วไป ${cnt.user}${(()=>{const t=Object.values(uInfo).filter(x=>isTestAcc(x.name)).length;return t?` (รวมบัญชีทดสอบ ${t})`:''})()} · ข้อมูลใน repo เข้ารหัสแล้ว`;
   $('u-boot').hidden=!BOOT;
   if(BOOT)$('u-boot').textContent='ยังไม่มีใครเป็น Aether ระหว่างนี้ทุกคนที่เข้าสู่ระบบจะเห็นหน้า Admin ตั้งสิทธิ์ “Aether” ให้ตัวเองก่อน แล้วค่อยตั้งสิทธิ์ให้คนอื่น';
-  const opts=r=>Object.entries(ROLE_TH).map(([k,v])=>`<option value="${k}"${k===r?' selected':''}>${v}</option>`).join('');
-  $('u-list').innerHTML=ent.sort((a,b)=>(ROLE_RANK[uInfo[a[0]].role]-ROLE_RANK[uInfo[b[0]].role])||uInfo[a[0]].name.localeCompare(uInfo[b[0]].name)).map(([h])=>`<div class="urow"><span><span class="nm">${esc(uInfo[h].name)}</span>${h===meH?'<span class="me">(คุณ)</span>':''}</span>
-    <span class="bt2"><select data-role="${h}" aria-label="สิทธิ์ของ ${esc(uInfo[h].name)}">${opts(uInfo[h].role)}</select><button class="ghost sm" type="button" data-reset="${h}">ตั้งรหัสใหม่</button>${h===meH?'':`<button class="danger sm" type="button" data-del="${h}">ลบ</button>`}</span></div>`).join('');
+  const opts=(r,n)=>Object.entries(ROLE_TH).map(([k,v])=>`<option value="${k}"${k===r?' selected':''}>${roleLabel(k,n)}</option>`).join('');
+  $('u-list').innerHTML=ent.sort((a,b)=>(isTestAcc(uInfo[a[0]].name)-isTestAcc(uInfo[b[0]].name))||(ROLE_RANK[uInfo[a[0]].role]-ROLE_RANK[uInfo[b[0]].role])||uInfo[a[0]].name.localeCompare(uInfo[b[0]].name)).map(([h])=>`<div class="urow"><span><span class="nm">${esc(uInfo[h].name)}</span>${isTestAcc(uInfo[h].name)?'<span class="tst">ทดสอบ</span>':''}${h===meH?'<span class="me">(คุณ)</span>':''}</span>
+    <span class="bt2"><select data-role="${h}" aria-label="สิทธิ์ของ ${esc(uInfo[h].name)}">${opts(uInfo[h].role,uInfo[h].name)}</select><button class="ghost sm" type="button" data-reset="${h}">ตั้งรหัสใหม่</button>${h===meH?'':`<button class="danger sm" type="button" data-del="${h}">ลบ</button>`}</span></div>`).join('');
   $('u-list').querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{const i=uInfo[b.dataset.reset];$('nu').value=i.name;$('nrole').value=i.role;$('np').value='';$('np').focus();updUadd()});
   $('u-list').querySelectorAll('[data-role]').forEach(s=>s.onchange=()=>{
     const h=s.dataset.role,role=s.value;
