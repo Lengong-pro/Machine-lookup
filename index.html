@@ -140,6 +140,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .role.user{background:color-mix(in srgb,var(--frame) 14%,transparent);color:var(--frame)}
 .role.supervisor{background:color-mix(in srgb,var(--accent) 18%,transparent);color:color-mix(in srgb,var(--accent) 75%,var(--fg))}
 .role.admin{background:var(--navy);color:#fff}
+.role.shift{background:color-mix(in srgb,#7c3aed 16%,transparent);color:#6d28d9}
 .umenu button{width:100%;justify-content:flex-start;background:none;color:var(--fg);font-weight:500;padding:9px 10px}
 .umenu button:hover{background:var(--surface-2)}
 .wrap{max-width:640px;margin:0 auto;padding-block:18px 110px;
@@ -717,7 +718,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
         <div class="three">
           <label class="field"><span>ชื่อผู้ใช้</span><input id="nu" class="mono" autocapitalize="off" spellcheck="false" autocomplete="off"></label>
           <label class="field"><span>รหัสผ่าน (อย่างน้อย 6 ตัว)</span><div class="pw"><input id="np" class="mono" type="password" autocomplete="new-password" spellcheck="false"><button type="button" class="eye" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg class="ic on"><use href="#i-eye"/></svg><svg class="ic off"><use href="#i-eyeoff"/></svg></button></div></label>
-          <label class="field"><span>สิทธิ์</span><select id="nrole"><option value="user">ผู้ใช้งานทั่วไป</option><option value="supervisor">Supervisor</option><option value="admin">Admin</option></select></label>
+          <label class="field"><span>สิทธิ์</span><select id="nrole"><option value="user">ผู้ใช้งานทั่วไป</option><option value="supervisor">Supervisor</option><option value="shift">Shift MN</option><option value="admin">Aether</option></select></label>
         </div>
         <div class="btns"><button class="cta" type="button" id="uadd">เพิ่มผู้ใช้</button></div>
         <div class="status" id="u-status" role="status"></div>
@@ -2372,7 +2373,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=52; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=53; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
@@ -2822,7 +2823,8 @@ for(const id of ['pFrom','pTo'])$(id).addEventListener('change',()=>{document.qu
 
 /* ---------- ความปลอดภัย: ล็อกอิน + เข้ารหัสข้อมูล (AES-256-GCM, PBKDF2-SHA256) + สิทธิ์ผู้ใช้ ---------- */
 const UKEY='machine-users-cache-v1',SESS='machine-session-v1',PBKDF2_ITER=600000;
-const ROLE_TH={user:'ผู้ใช้งานทั่วไป',supervisor:'Supervisor',admin:'Admin'};
+const ROLE_TH={user:'ผู้ใช้งานทั่วไป',supervisor:'Supervisor',shift:'Shift MN',admin:'Aether'}; // shift = สิทธิ์เท่า Supervisor (แยกไว้บอกตำแหน่งจริง)
+const ROLE_RANK={admin:0,shift:1,supervisor:2,user:3};
 let USERS=null,DKEY=null,ME=null,ROLE='user',SYS=null,BOOT=false;
 const te=new TextEncoder(),td=new TextDecoder();
 const b64e=buf=>{const b=buf instanceof Uint8Array?buf:new Uint8Array(buf);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
@@ -2853,7 +2855,7 @@ async function computeRoles(){ // สิทธิ์ของฉัน, โห�
   ROLE=await roleOf(USERS.users[await uhash(ME)]);
   SYS=null;if(USERS.sys){const s=await decStr(USERS.sys);if(s)try{SYS=JSON.parse(s)}catch(_){}}
 }
-const canAdmin=()=>!USERS||BOOT||ROLE==='supervisor'||ROLE==='admin';
+const canAdmin=()=>!USERS||BOOT||ROLE==='supervisor'||ROLE==='shift'||ROLE==='admin';
 const isAdmin=()=>!USERS||BOOT||ROLE==='admin';
 function saveSession(u,raw,remember){const v=JSON.stringify({u,k:b64e(raw)});ss.del(SESS);ls.del(SESS);(remember?ls:ss).set(SESS,v)}
 async function restoreSession(){
@@ -2968,22 +2970,22 @@ async function renderUsers(){
   if(!isAdmin())return;
   if(!USERS){
     $('u-info').textContent='ยังไม่ได้เปิดระบบล็อกอิน ตอนนี้ใครมีลิงก์ก็ดูข้อมูลได้ สร้างผู้ใช้คนแรกเพื่อเปิดระบบ ระบบจะเข้ารหัสข้อมูลทั้งหมด และลบไฟล์ข้อมูลแบบไม่เข้ารหัสออกจาก repo';
-    $('u-list').innerHTML='';$('u-boot').hidden=true;$('nrole').value='admin';$('nrole').disabled=true;$('uadd').textContent='เปิดระบบล็อกอิน + สร้าง Admin คนแรก';return;
+    $('u-list').innerHTML='';$('u-boot').hidden=true;$('nrole').value='admin';$('nrole').disabled=true;$('uadd').textContent='เปิดระบบล็อกอิน + สร้าง Aether คนแรก';return;
   }
   $('nrole').disabled=false;
   const ent=Object.entries(USERS.users);uInfo={};
   for(const [h,e] of ent)uInfo[h]={name:(await decStr(e.n))||'(อ่านชื่อไม่ได้)',role:await roleOf(e)};
-  const meH=await uhash(ME),cnt={user:0,supervisor:0,admin:0};for(const h in uInfo)cnt[uInfo[h].role]++;
-  $('u-info').textContent=`ผู้ใช้ ${ent.length} คน · Admin ${cnt.admin} · Supervisor ${cnt.supervisor} · ผู้ใช้งานทั่วไป ${cnt.user} · ข้อมูลใน repo เข้ารหัสแล้ว`;
+  const meH=await uhash(ME),cnt={user:0,supervisor:0,shift:0,admin:0};for(const h in uInfo)cnt[uInfo[h].role]++;
+  $('u-info').textContent=`ผู้ใช้ ${ent.length} คน · Aether ${cnt.admin} · Shift MN ${cnt.shift} · Supervisor ${cnt.supervisor} · ผู้ใช้งานทั่วไป ${cnt.user} · ข้อมูลใน repo เข้ารหัสแล้ว`;
   $('u-boot').hidden=!BOOT;
-  if(BOOT)$('u-boot').textContent='ยังไม่มีใครเป็น Admin ระหว่างนี้ทุกคนที่เข้าสู่ระบบจะเห็นหน้า Admin ตั้งสิทธิ์ “Admin” ให้ตัวเองก่อน แล้วค่อยตั้งสิทธิ์ให้คนอื่น';
+  if(BOOT)$('u-boot').textContent='ยังไม่มีใครเป็น Aether ระหว่างนี้ทุกคนที่เข้าสู่ระบบจะเห็นหน้า Admin ตั้งสิทธิ์ “Aether” ให้ตัวเองก่อน แล้วค่อยตั้งสิทธิ์ให้คนอื่น';
   const opts=r=>Object.entries(ROLE_TH).map(([k,v])=>`<option value="${k}"${k===r?' selected':''}>${v}</option>`).join('');
-  $('u-list').innerHTML=ent.sort((a,b)=>uInfo[a[0]].name.localeCompare(uInfo[b[0]].name)).map(([h])=>`<div class="urow"><span><span class="nm">${esc(uInfo[h].name)}</span>${h===meH?'<span class="me">(คุณ)</span>':''}</span>
+  $('u-list').innerHTML=ent.sort((a,b)=>(ROLE_RANK[uInfo[a[0]].role]-ROLE_RANK[uInfo[b[0]].role])||uInfo[a[0]].name.localeCompare(uInfo[b[0]].name)).map(([h])=>`<div class="urow"><span><span class="nm">${esc(uInfo[h].name)}</span>${h===meH?'<span class="me">(คุณ)</span>':''}</span>
     <span class="bt2"><select data-role="${h}" aria-label="สิทธิ์ของ ${esc(uInfo[h].name)}">${opts(uInfo[h].role)}</select><button class="ghost sm" type="button" data-reset="${h}">ตั้งรหัสใหม่</button>${h===meH?'':`<button class="danger sm" type="button" data-del="${h}">ลบ</button>`}</span></div>`).join('');
   $('u-list').querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{const i=uInfo[b.dataset.reset];$('nu').value=i.name;$('nrole').value=i.role;$('np').value='';$('np').focus();updUadd()});
   $('u-list').querySelectorAll('[data-role]').forEach(s=>s.onchange=()=>{
     const h=s.dataset.role,role=s.value;
-    if(h===meH&&role!=='admin'&&cnt.admin-(uInfo[h].role==='admin'?1:0)<1){say('u-status','ต้องมี Admin อย่างน้อย 1 คน ตั้งคนอื่นเป็น Admin ก่อน','err');s.value=uInfo[h].role;return}
+    if(h===meH&&role!=='admin'&&cnt.admin-(uInfo[h].role==='admin'?1:0)<1){say('u-status','ต้องมี Aether อย่างน้อย 1 คน ตั้งคนอื่นเป็น Aether ก่อน','err');s.value=uInfo[h].role;return}
     userOp(()=>mutateUsers(async U=>{if(!U.users[h])throw 'ไม่พบผู้ใช้นี้แล้ว';U.users[h].r=await aesEnc(DKEY,te.encode(role))},'เปลี่ยนสิทธิ์ผู้ใช้'),`ตั้งสิทธิ์ “${uInfo[h].name}” เป็น ${ROLE_TH[role]} แล้ว`);
   });
   $('u-list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
@@ -3029,7 +3031,7 @@ $('uadd').onclick=async()=>{
   }
   const h=await uhash(u),meH=await uhash(ME);
   if(h===meH&&role!=='admin'&&ROLE==='admin'){const others=Object.keys(uInfo).filter(k=>k!==meH&&uInfo[k].role==='admin').length;
-    if(!others){say('u-status','ต้องมี Admin อย่างน้อย 1 คน ตั้งคนอื่นเป็น Admin ก่อน','err');return}}
+    if(!others){say('u-status','ต้องมี Aether อย่างน้อย 1 คน ตั้งคนอื่นเป็น Aether ก่อน','err');return}}
   return userOp(()=>mutateUsers(async U=>{U.users[h]=await userEntry(u,p,role)},'เพิ่ม/ตั้งรหัสผู้ใช้'),`บันทึกผู้ใช้ “${u}” (${ROLE_TH[role]}) แล้ว`);
 };
 $('syssave').onclick=async()=>{
