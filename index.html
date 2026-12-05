@@ -334,6 +334,7 @@ td.skc{cursor:pointer}.tbl tr.l1 td.stick{background:linear-gradient(color-mix(i
 .rqtools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);background:var(--surface-2);position:sticky;top:0;z-index:2}.rqtools .sp{flex:1}
 .rqchk{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer}.rqchk input,.rqpick{width:19px;height:19px;accent-color:var(--accent);cursor:pointer;flex:none}
 .rqcard.sel{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.rqexp{color:var(--muted);font-weight:600}.rqexp.warn{color:#b91c1c}
 .rqdl{font-size:12px;font-weight:600;color:#15803d;background:color-mix(in srgb,#16a34a 12%,var(--surface));padding:2px 8px;border-radius:999px;white-space:nowrap}
 .rqnote{margin:0 18px 12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,#d97706 12%,var(--surface));display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rqday{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;padding:14px 18px}
@@ -1671,12 +1672,31 @@ async function reqBlobJSON(sha){ // blob ไม่เปลี่ยนตาม
   const b=await gh(`/repos/${GH.repo}/git/blobs/${sha}`),txt=td.decode(b64d(String(b.content).replace(/\s/g,''))),o=JSON.parse(txt);
   reqBlob.set(sha,o);return o;
 }
-async function reqLoad(){ // อ่านรายการคำร้อง 3 เดือนล่าสุด
+/* อ่าน git แบบประหยัด: เช็คแค่ "หัว branch" ทุกนาที ถ้าไม่เปลี่ยนก็ไม่โหลดอะไรต่อ · tree/commit ไม่เปลี่ยนตาม sha → แคชในหน่วยความจำ */
+let reqHead='',reqRootT=null,reqLastLoad=0;const reqTC=new Map(),reqCC=new Map();
+async function reqHeadSha(){return (await gh(`/repos/${GH.repo}/git/ref/heads/${REQ_BRANCH}`)).object.sha}
+async function reqTreeGet(sha){if(!reqTC.has(sha)){if(reqTC.size>400)reqTC.clear();reqTC.set(sha,(await gh(`/repos/${GH.repo}/git/trees/${sha}`)).tree||[])}return reqTC.get(sha)}
+async function reqRoot(head){if(!reqCC.has(head))reqCC.set(head,(await gh(`/repos/${GH.repo}/git/commits/${head}`)).tree.sha);
+  const o={};for(const e of await reqTreeGet(reqCC.get(head)))if(e.type==='tree')o[e.path]=e.sha;return o}
+async function reqFind(path){ // หา blob ของไฟล์ใน branch (เช่น รูป) โดยไม่ต้องดึงรายชื่อไฟล์ทั้งหมด
+  for(let k=0;k<2;k++){
+    if(!reqRootT||k)reqRootT=await reqRoot(await reqHeadSha());
+    const [top,...rest]=path.split('/');let sha=reqRootT[top];
+    for(let i=0;sha&&i<rest.length;i++){const e=(await reqTreeGet(sha)).find(x=>x.path===rest[i]);if(!e)break;if(i===rest.length-1)return e;sha=e.sha}
+  }
+  throw new Error('ไม่พบรูป');
+}
+async function reqLoad(force){ // อ่านรายการคำร้อง 3 เดือนล่าสุด (+ เดือนของช่วงวันที่ที่เลือก)
   if(!reqOn())return;
   try{await reqEnsureBranch()}catch(e){return}
-  let tree;try{tree=await gh(`/repos/${GH.repo}/git/trees/${REQ_BRANCH}?recursive=1`)}catch(e){return}
-  reqTree=tree.tree||[];reqTreeAt=Date.now();
-  const months=reqMonths(),ents=(tree.tree||[]).filter(t=>t.type==='blob'&&/^r\/\d{4}-\d{2}\/[^/]+\.json$/.test(t.path)&&months.includes(t.path.split('/')[1]));
+  let head;try{head=await reqHeadSha()}catch(e){return}
+  reqLastLoad=Date.now();
+  const months=reqMonths(),mk=months.slice().sort().join(',');
+  if(!force&&reqLoaded&&head===reqHead&&mk===reqMonthsLoaded)return; // ไม่มีอะไรเปลี่ยน
+  let root;try{root=await reqRoot(head)}catch(e){return}
+  const ents=[];
+  try{if(root.r)for(const m of await reqTreeGet(root.r))if(m.type==='tree'&&months.includes(m.path))
+    for(const t of await reqTreeGet(m.sha))if(t.type==='blob'&&/\.json$/.test(t.path))ents.push({path:`r/${m.path}/${t.path}`,sha:t.sha})}catch(e){return}
   let cache={};try{cache=JSON.parse(ls.get(reqKey+':'+GH.repo)||'{}')}catch(_){}
   const out=[],keep={};
   for(const t of ents){
@@ -1686,11 +1706,41 @@ async function reqLoad(){ // อ่านรายการคำร้อง 3 
     try{const m=await decObj(enc);m._path=t.path;m._sha=t.sha;out.push(m)}catch(e){}
   }
   try{ls.set(reqKey+':'+GH.repo,JSON.stringify(keep))}catch(_){}
-  REQ=out.sort((a,b)=>b.ts-a.ts);reqLoaded=true;reqMonthsLoaded=months.slice().sort().join(',');
+  reqHead=head;reqRootT=root;
+  REQ=out.sort((a,b)=>b.ts-a.ts);reqLoaded=true;reqMonthsLoaded=mk;
   if(reqAuto&&reqFrom&&reqFrom!==isoD(Date.now()))reqSetRange(isoD(Date.now()),isoD(Date.now()),true); // ข้ามวันแล้ว → ขยับไปวันใหม่อัตโนมัติ
   reqBadge();
   if(!$('v-req').hidden)renderReq();
+  if(!$('myReqModal').hidden)reqMyRender();
+  if(reqSup())setTimeout(reqCleanup,4000);
 }
+/* ---------- ลบคำร้องหมดอายุอัตโนมัติ: อนุมัติแล้วเก็บ 45 วัน · อื่นๆ 30 วัน (นับจากวันที่ส่ง) ---------- */
+const REQ_KEEP={approved:45,other:30};
+const reqIdDay=id=>{const m=/^(\d{4})(\d{2})(\d{2})-/.exec(id||'');return m?new Date(+m[1],m[2]-1,+m[3]).getTime():0};
+const reqExpireAt=r=>reqIdDay(r.id)+(r.status==='approved'?REQ_KEEP.approved:REQ_KEEP.other)*DAY;
+function reqExpired(id){const d=reqIdDay(id);if(!d)return false;const age=(Date.now()-d)/DAY;
+  if(age>REQ_KEEP.approved)return true;if(age<=REQ_KEEP.other)return false;const r=REQ.find(x=>x.id===id);return !!r&&r.status!=='approved'}
+async function reqCleanup(){ // Supervisor ทำให้วันละครั้ง: สร้าง branch ใหม่ที่ไม่มีไฟล์หมดอายุและไม่มีประวัติเก่า → GitHub คืนพื้นที่จริง
+  if(!reqSup()||!reqLoaded||reqCleanup.busy)return;
+  const k='reqClean:'+GH.repo;if(Date.now()-(+ls.get(k)||0)<12*3600e3)return;
+  reqCleanup.busy=true;
+  try{
+    const head=await reqHeadSha(),c=await gh(`/repos/${GH.repo}/git/commits/${head}`),full=await gh(`/repos/${GH.repo}/git/trees/${c.tree.sha}?recursive=1`);
+    if(full.truncated)return;
+    const idOf=p=>{const m=/^[rp]\/\d{4}-\d{2}\/(\d{8}-\d{6}-[a-z0-9]+)/.exec(p);return m?m[1]:''};
+    const blobs=(full.tree||[]).filter(t=>t.type==='blob'),keep=[],dropIds=new Set();
+    for(const t of blobs){const id=idOf(t.path);if(id&&reqExpired(id))dropIds.add(id);else keep.push({path:t.path,mode:t.mode||'100644',type:'blob',sha:t.sha})}
+    ls.set(k,String(Date.now()));
+    if(!dropIds.size)return;
+    if(!keep.some(t=>t.path==='README.md'))keep.push({path:'README.md',mode:'100644',type:'blob',content:'คำร้องขอเปิด DM (ข้อมูลเข้ารหัส) · ลบอัตโนมัติ: อนุมัติแล้ว 45 วัน, อื่นๆ 30 วัน นับจากวันที่ส่ง\n'});
+    const nt=await gh(`/repos/${GH.repo}/git/trees`,{method:'POST',body:JSON.stringify({tree:keep})});
+    const nc=await gh(`/repos/${GH.repo}/git/commits`,{method:'POST',body:JSON.stringify({message:`ลบคำร้องหมดอายุ ${dropIds.size} รายการ (อนุมัติแล้ว >45 วัน, อื่นๆ >30 วัน) โดย ${ME}`,tree:nt.sha,parents:[]})});
+    if(await reqHeadSha()!==head){ls.set(k,'0');return} // มีคำร้องใหม่เข้ามาระหว่างนี้ → ไว้ลองรอบหน้า
+    await gh(`/repos/${GH.repo}/git/refs/heads/${REQ_BRANCH}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha,force:true})});
+    reqCleanup.last=dropIds.size;reqLoad(true);
+  }catch(e){}finally{reqCleanup.busy=false}
+}
+
 function reqBadge(){
   const n=REQ.filter(r=>r.status==='pending').length,t=$('t-req');
   if(t){t.hidden=!reqSup();t.querySelector('.nb').textContent=n?String(n):'';}
@@ -1701,10 +1751,10 @@ function reqBadge(){
 }
 function reqToast(msg){const b=$('reqToast');b.querySelector('span').textContent=msg;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,12000)}
 function reqStart(){ // เรียกหลังเข้าสู่ระบบ
-  clearInterval(reqTimer);if(!reqOn()){reqBadge();return}
-  reqLoad();reqTimer=setInterval(()=>{if(!document.hidden)reqLoad()},60000);
+  clearInterval(reqTimer);reqHead='';reqLoaded=false;if(!reqOn()){reqBadge();return}
+  reqLoad();if(reqSup())reqTimer=setInterval(()=>{if(!document.hidden)reqLoad()},60000); // ผู้ใช้ทั่วไป: โหลดเมื่อเปิดดูคำร้องของตัวเอง
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reqOn())reqLoad()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reqOn()&&(reqSup()||Date.now()-reqLastLoad>5*60000))reqLoad()});
 
 /* ----- ฟอร์มส่งคำร้อง ----- */
 const codeOfFk=fk=>(MIDX.get(fk)||{}).code||((UNIV.find(u=>u.fk===fk)||{}).code)||fk;
@@ -1734,11 +1784,11 @@ function reqKindSync(){
 ['rqCatN','rqCatS'].forEach(id=>$(id).addEventListener('change',()=>{say('rqStatus','');reqPhRender()}));
 function reqCloseForm(){$('reqModal').hidden=true;document.body.style.overflow='';reqPh=[]}
 $('rqClose').onclick=reqCloseForm;
-async function reqShrink(file){ // ย่อรูปให้ด้านยาวไม่เกิน 1280px, JPEG ~70%
+async function reqShrink(file){ // ย่อรูปให้ด้านยาวไม่เกิน 1024px, JPEG ~68% (≈ครึ่งหนึ่งของเดิม ยังอ่านรายละเอียดได้)
   const img=await new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=rej;i.src=u});
-  const k=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  const k=Math.min(1,1024/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
   c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  return new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',.7));
+  return new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',.68));
 }
 async function reqAddFiles(files){
   $('rqSend').disabled=true;say('rqStatus','กำลังเตรียมรูป…');
@@ -1895,22 +1945,19 @@ function reqSugPick(i){const o=reqSugL[i];if(!o)return;$('rqPart').value=o.x.nam
    else if(e.key==='Enter'&&reqSugI>=0){e.preventDefault();reqSugPick(reqSugI)}else if(e.key==='Escape'){e.stopPropagation();reqSugHide()}});}
 
 /* ----- คำร้องของฉัน (ผู้ใช้ทั่วไป): เห็นแค่ รอ / Supervisor รับทราบแล้ว ----- */
-$('myReqBtn').onclick=()=>{
+$('myReqBtn').onclick=()=>{reqMyRender();$('myReqModal').hidden=false;reqLoad()};
+function reqMyRender(){
   const mine=REQ.filter(r=>r.user===ME);
   $('myReqList').innerHTML=mine.length?mine.map(r=>`<div class="rqrow"><div><b class="mono">${esc(r.code)}</b>${(r.area||reqAreaOf(r.fk))?` <span class="rqarea">${esc(r.area||reqAreaOf(r.fk))}</span>`:''} <span class="small">${new Date(r.ts).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</span>
     <div class="small">${reqCatTag(r)} ${r.kind==='up'?`ขอปรับระดับ ${esc(r.doc)} → `:'ขอเปิด DM · '}${esc(r.level)} · ${esc(r.sym)}</div></div>
     <span class="st ${r.status==='pending'?'l1':'ok'}">${r.status==='pending'?'รอ Supervisor':'Supervisor รับทราบแล้ว'}</span></div>`).join(''):'<div class="empty">ยังไม่มีคำร้อง</div>';
-  $('myReqModal').hidden=false;
-};
+}
 $('myReqClose').onclick=()=>{$('myReqModal').hidden=true};
 
 /* ----- หน้าคำร้อง DM (Supervisor ขึ้นไป) ----- */
 async function reqPhoto(path){ // โหลดรูปจริงเมื่อเปิดดู
-  let ent=(await reqTreeCache()).find(t=>t.path===path);if(!ent){reqTree=null;ent=(await reqTreeCache()).find(t=>t.path===path)}if(!ent)throw new Error('ไม่พบรูป');
-  const o=await reqBlobJSON(ent.sha),b=await aesDec(DKEY,o);return URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));
+  const ent=await reqFind(path),o=await reqBlobJSON(ent.sha),b=await aesDec(DKEY,o);return URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));
 }
-let reqTree=null,reqTreeAt=0;
-async function reqTreeCache(){if(!reqTree||Date.now()-reqTreeAt>60000){reqTree=(await gh(`/repos/${GH.repo}/git/trees/${REQ_BRANCH}?recursive=1`)).tree||[];reqTreeAt=Date.now()}return reqTree}
 async function reqGeneralUsers(){ // รายชื่อผู้ใช้ทั่วไป (ช่วงทดสอบ: เฉพาะบัญชีทดสอบ)
   const out=[];for(const e of Object.values(USERS.users)){const n=await decStr(e.n),r=await roleOf(e);if(n&&r==='user'&&REQ_TEST_USERS.includes(n.toLowerCase()))out.push(n)}
   return out.sort((a,b)=>a.localeCompare(b));
@@ -1942,7 +1989,7 @@ async function renderReq(){
   if(reqTab==='daily')reqTab='pending';
   $('rqSeg').innerHTML=[['pending','รออนุมัติ'],['approved','อนุมัติแล้ว'],['rejected','ไม่อนุมัติ']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${reqTab===k}">${t} <b>${P[k].length}</b></button>`).join('');
   $('rqSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{reqTab=b.dataset.k;reqSel.clear();renderReq()});
-  $('rqInfo').textContent=reqLoaded?`ช่วงทดสอบ · แสดงคำร้องที่ส่งวันที่ ${reqRangeTxt()}${reqAuto?' (วันนี้ · เปลี่ยนวันอัตโนมัติ)':''} · เช็คคำร้องใหม่ทุก 1 นาที`:'กำลังโหลดคำร้อง…';
+  $('rqInfo').textContent=reqLoaded?`ช่วงทดสอบ · แสดงคำร้องที่ส่งวันที่ ${reqRangeTxt()}${reqAuto?' (วันนี้ · เปลี่ยนวันอัตโนมัติ)':''} · เช็คคำร้องใหม่ทุก 1 นาที · ลบอัตโนมัติ: อนุมัติแล้วเก็บ 45 วัน, อื่นๆ 30 วัน (นับจากวันที่ส่ง)${reqCleanup.last?` · รอบล่าสุดลบไป ${reqCleanup.last} รายการ`:''}`:'กำลังโหลดคำร้อง…';
   // ตัวกรอง: ประเภท · พื้นที่ · ระดับที่ขอ (นับจากรายการในแท็บนี้)
   const all=P[reqTab],cnt=(arr,f)=>{const m=new Map();for(const r of arr){const k=f(r);m.set(k,(m.get(k)||0)+1)}return m};
   const fCat=r=>!reqCatF||reqCatOf(r)===reqCatF,fAr=r=>!reqAreaF||reqAr(r)===reqAreaF,fLv=r=>!reqLvF||r.level===reqLvF;
@@ -1966,7 +2013,7 @@ async function renderReq(){
       <div class="rqtop">${ap?`<input type="checkbox" class="rqpick" aria-label="เลือก ${esc(r.code)}"${reqSel.has(r.id)?' checked':''}>`:''}<button class="lnk mono" type="button" data-fk="${esc(r.fk)}">${esc(r.code)}</button><span class="rqarea">${esc(reqAr(r))}</span>
         ${reqCatTag(r)}<span class="st ${stClass(r.level)}">${esc(r.level)}</span><span class="small">${r.kind==='up'?`ขอปรับระดับจาก ${esc(r.doc)} (${esc(r.fromLv||'-')})`:'ขอเปิด DM ใหม่'}</span>${dl[r.id]?`<span class="rqdl">ดึงรูปแล้ว ${new Date(dl[r.id]).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`:''}</div>
       <div class="rqsym">${esc(r.sym)}${r.part?` <span class="pc">${esc(r.part)}</span>`:''}</div>
-      <div class="small">ส่งโดย <b>${esc(r.user)}</b> · ${reqWhen(r.ts)}${r.status!=='pending'?` · ${r.auto?'อนุมัติอัตโนมัติ (Supervisor ส่งเอง)':`${r.status==='approved'?'อนุมัติ':'ไม่อนุมัติ'}โดย ${esc(r.by)} · ${reqWhen(r.at)}`}${r.note?` · เหตุผล: ${esc(r.note)}`:''}`:''}</div>
+      <div class="small">ส่งโดย <b>${esc(r.user)}</b> · ${reqWhen(r.ts)}${r.status!=='pending'?` · ${r.auto?'อนุมัติอัตโนมัติ (Supervisor ส่งเอง)':`${r.status==='approved'?'อนุมัติ':'ไม่อนุมัติ'}โดย ${esc(r.by)} · ${reqWhen(r.at)}`}${r.note?` · เหตุผล: ${esc(r.note)}`:''}`:''}${(()=>{const d=Math.ceil((reqExpireAt(r)-Date.now())/DAY);return d<=10?` · <span class="rqexp${ap&&!dl[r.id]?' warn':''}">ลบอัตโนมัติ${d<=0?'เร็วๆ นี้':`ใน ${d} วัน`}${ap&&!dl[r.id]?' — ยังไม่ได้ดึงรูป':''}</span>`:''})()}</div>
       <div class="rqphs">${r.photos.map((p,i)=>`<button type="button" class="rqph" data-ph="${esc(p)}">รูป ${i+1}</button>`).join('')}</div>
       ${r.status==='pending'?`<div class="rqact"><input type="text" placeholder="เหตุผล (ไม่บังคับ)" maxlength="200"><button class="go sm" type="button" data-ok="1">อนุมัติ</button><button class="ghost sm" type="button" data-ok="0">ไม่อนุมัติ</button></div>`:''}
     </article>`).join(''):`<div class="empty">${all.length?'ไม่มีรายการที่ตรงกับตัวกรอง':reqTab==='pending'?'✓ ไม่มีคำร้องที่รออนุมัติในช่วงวันที่นี้':'ไม่มีรายการในช่วงวันที่นี้'}</div>`);
@@ -1988,7 +2035,7 @@ async function renderReq(){
 function reqSheet(rows){return {name:'ต้องเปิด DM',headers:['ลำดับ','ตำแหน่ง','พื้นที่','อาการ','ระดับที่ขอ','ประเภทคำร้อง','ประเภท','เลข DM เดิม','ระดับเดิม','อะไหล่','ผู้ส่ง','วันที่ส่ง','ผู้อนุมัติ','เวลาอนุมัติ','จำนวนรูป','โฟลเดอร์รูป'],
   rows:rows.map((r,i)=>[i+1,r.code,reqAr(r),r.sym,r.level,REQ_CAT[reqCatOf(r)].t,r.kind==='up'?'ปรับระดับ':'เปิดใหม่',r.doc,r.fromLv,r.part,r.user,reqWhen(r.ts),r.auto?`${r.by} (ส่งเอง)`:r.by,reqWhen(r.at),r.photos.length,reqFolder(i+1,r)])}}
 async function reqPhotoBytes(path){
-  let ent=(await reqTreeCache()).find(t=>t.path===path);if(!ent){reqTree=null;ent=(await reqTreeCache()).find(t=>t.path===path)}if(!ent)throw new Error('ไม่พบรูป');
+  const ent=await reqFind(path);
   return new Uint8Array(await aesDec(DKEY,await reqBlobJSON(ent.sha)));
 }
 async function reqZip(rows){
@@ -2283,7 +2330,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=50; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
+const APP_VER=51; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
   if(!/github\.io$/i.test(location.hostname))return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER=(\d+)/);
