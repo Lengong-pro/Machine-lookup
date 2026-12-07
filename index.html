@@ -497,6 +497,27 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
 .mcard.wide .mhead h2{font-size:19px;overflow-wrap:anywhere;flex:1;min-width:0}
 .mhead .mx{margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:26px;line-height:1;width:38px;height:38px;border-radius:12px;cursor:pointer;flex:none}
 .mbody.qm{overflow:auto;min-height:0;padding:14px 16px 18px}.mbody.qm .tbl{margin:0}.mbody.qm thead th{position:sticky;top:-14px;z-index:1}
+.kuh{white-space:nowrap}.kuc{white-space:nowrap}
+.kub{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--fg);cursor:pointer;white-space:nowrap}
+.kub:hover{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}.kub .ic{width:15px;height:15px;color:var(--accent)}.kub b{color:var(--accent)}.kun{font-size:12px;color:var(--muted)}
+.kuhd{flex:1;min-width:0;display:flex;flex-direction:column}.kuk{font-size:12px;opacity:.75;letter-spacing:.02em}.kuhd h2{font-size:19px;overflow-wrap:anywhere;margin:0}
+.kusub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--muted)}.kusub b{color:var(--fg)}.kusub .dot{opacity:.5}
+.kucat{font-weight:600;color:#6d28d9;background:color-mix(in srgb,#7c3aed 12%,var(--surface));padding:2px 9px;border-radius:999px}
+.kubar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.kubar input,.kubar select{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)}
+.kusec{border:1px solid var(--line);border-radius:14px;overflow:hidden}.kusec>header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.kusec>header>div{flex:1;min-width:0;display:flex;flex-direction:column}.kusec>header b{font-size:15px}
+.kuic{width:10px;height:10px;border-radius:50%;flex:none}.kuic.a{background:#16a34a}.kuic.b{background:#7c3aed}.kuic.c{background:#94a3b8}
+.kun2{font-weight:700;font-size:14px;min-width:30px;text-align:center;padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.kusec .tbl{border:0;border-radius:0;margin:0}.kut td,.kut th{white-space:nowrap}.kut td.wr{white-space:normal}.kut .num{text-align:right}
+.kufit{font-size:12px;font-weight:700;color:#15803d;background:color-mix(in srgb,#16a34a 12%,var(--surface));padding:1px 8px;border-radius:999px;white-space:nowrap}
+.kuempty{padding:16px;color:var(--muted);text-align:center;font-size:13px}.kuempty.big{padding:36px 16px;font-size:15px;color:var(--fg);border:1px dashed var(--line);border-radius:14px}
+.kugrp{border-top:1px solid var(--line)}.kugrp:first-of-type{border-top:0}.kugrp summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none}.kugrp summary::-webkit-details-marker{display:none}
+.kugrp summary::before{content:'›';font-size:18px;line-height:1;color:var(--muted);transition:transform .15s}.kugrp[open] summary::before{transform:rotate(90deg)}.kugrp summary span{margin-left:auto;font-size:13px;color:var(--muted)}
+.kuchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}.kuchip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.kuchip:hover{border-color:var(--accent)}.kuchip i{width:8px;height:8px;border-radius:50%;background:#16a34a}.kuchip i.l1{background:#eab308}.kuchip i.l2{background:#f97316}.kuchip i.off{background:#475569}
+#kuBody{display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){.kut .num{text-align:left}.kubar{grid-template-columns:1fr 1fr}.kubar .field:first-child{grid-column:1/-1}.kubar #kuXl{grid-column:1/-1}}
 .qmsel{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}.qmsel input{width:17px;height:17px;accent-color:var(--accent);margin:0}
 @media (max-width:560px){.modal:has(.mcard.wide){padding:8px}.mcard.wide{max-height:calc(100dvh - 16px);border-radius:16px}}
 .tokwarn{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14px;line-height:1.5}.tokwarn.bad{background:var(--off-bg);color:var(--off-fg)}.tokwarn.warn{background:var(--l1-bg);color:var(--l1-fg)}
@@ -522,7 +543,8 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></symbol>
   <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
 </svg>
 
 <section class="gate" id="gate" hidden>
@@ -853,6 +875,19 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <div class="mcard wide">
     <div class="mhead"><svg class="ic"><use href="#i-box"/></svg><h2 id="qmTitle"></h2><button type="button" class="mx" id="qmClose" aria-label="ปิด">×</button></div>
     <div class="mbody qm"><div class="small" id="qmSub"></div><label class="qmsel"><input type="checkbox" id="qmPick"> เลือกอะไหล่นี้เพื่อขอเบิก</label><div id="qmList"></div></div>
+  </div>
+</div>
+<div class="modal" id="kuModal" hidden role="dialog" aria-modal="true" aria-labelledby="kuTitle">
+  <div class="mcard wide">
+    <div class="mhead"><svg class="ic"><use href="#i-pin"/></svg><div class="kuhd"><span class="kuk">ตำแหน่งที่ใช้อะไหล่นี้</span><h2 id="kuTitle"></h2></div><button type="button" class="mx" id="kuClose" aria-label="ปิด">×</button></div>
+    <div class="mbody qm">
+      <div class="kusub" id="kuSub"></div>
+      <div class="kubar"><label class="field"><span>ค้นหาตำแหน่ง</span><input id="kuQ" placeholder="รหัสตำแหน่ง / Main Type" autocomplete="off"></label>
+        <label class="field"><span>พื้นที่</span><select id="kuArea"></select></label>
+        <label class="field"><span>เรียงตาม</span><select id="kuSort"><option value="area">พื้นที่</option><option value="st">สถานะ (หนักสุดก่อน)</option><option value="n">เปลี่ยนบ่อยสุด</option></select></label>
+        <button type="button" class="ghost sm" id="kuXl">Excel</button></div>
+      <div id="kuBody"></div>
+    </div>
   </div>
 </div>
 <div class="upd" id="updBar" hidden role="status"><span id="updTxt"></span><button type="button" class="cta sm" id="updBtn">โหลดเวอร์ชันใหม่</button></div>
@@ -2159,10 +2194,75 @@ function renderStock(){
   $('kKpi').querySelectorAll('.kpi').forEach(b=>b.onclick=()=>{KF=b.dataset.k;renderStock()});
   const q=v=>v===null?'—':v>0?`<b>${fmtQ(v)}</b>`:`<span class="st off">${v===0?'หมด':fmtQ(v)}</span>`;
   const show=L.slice(0,400);
-  $('kList').innerHTML=L.length?`<div class="tbl scroll" style="max-height:640px"><table class="mt kt"><thead><tr>${hasC?'<th>SAP ID</th>':''}<th>ชื่ออะไหล่ (PART NAME)</th>${hasP?'<th>PART NO</th>':''}<th class="num">คลังหลัก<div class="small">STORE SORTING</div></th>${hasB?'<th class="num">คลังสำรอง<div class="small">STORE AMF</div></th>':''}</tr></thead><tbody>
+  $('kList').innerHTML=L.length?`<div class="tbl scroll" style="max-height:640px"><table class="mt kt"><thead><tr>${hasC?'<th>SAP ID</th>':''}<th>ชื่ออะไหล่ (PART NAME)</th>${hasP?'<th>PART NO</th>':''}<th class="num">คลังหลัก<div class="small">STORE SORTING</div></th>${hasB?'<th class="num">คลังสำรอง<div class="small">STORE AMF</div></th>':''}<th class="kuh">ตำแหน่งที่ใช้</th></tr></thead><tbody>
     ${show.map(x=>`<tr${bk(x)?' class="bkr"':''}>${hasC?`<td class="mono" data-l="SAP ID">${esc(x.code||'—')}</td>`:''}<td class="c wr"><b>${esc(x.name||'—')}</b></td>${hasP?`<td data-l="PART NO" class="wr">${esc(x.pno||'—')}</td>`:''}
-      <td class="num" data-l="คลังหลัก">${q(x.qty)}</td>${hasB?`<td class="num" data-l="คลังสำรอง AMF">${x.amf>0?`<b class="bkq">${fmtQ(x.amf)}</b>`:x.amf===null?'—':'0'}</td>`:''}</tr>`).join('')}</tbody></table></div>${L.length>show.length?`<div class="pnote">แสดง ${show.length} จาก ${L.length.toLocaleString()} รายการ พิมพ์ค้นหาเพื่อกรองให้แคบลง</div>`:''}`:'<div class="empty">ไม่พบอะไหล่ตามเงื่อนไขนี้</div>';
+      <td class="num" data-l="คลังหลัก">${q(x.qty)}</td>${hasB?`<td class="num" data-l="คลังสำรอง AMF">${x.amf>0?`<b class="bkq">${fmtQ(x.amf)}</b>`:x.amf===null?'—':'0'}</td>`:''}<td class="kuc" data-l="ตำแหน่งที่ใช้">${kuBtn(x)}</td></tr>`).join('')}</tbody></table></div>${L.length>show.length?`<div class="pnote">แสดง ${show.length} จาก ${L.length.toLocaleString()} รายการ พิมพ์ค้นหาเพื่อกรองให้แคบลง</div>`:''}`:'<div class="empty">ไม่พบอะไหล่ตามเงื่อนไขนี้</div>';
+  $('kList').querySelectorAll('[data-ku]').forEach(b=>b.onclick=()=>openUseModal(STKI[+b.dataset.ku]));
 }
+/* ----- ตำแหน่งที่ใช้อะไหล่นี้: ① เคยเปลี่ยน (ประวัติ DM) ② สเปกตรง (สายพาน/มอเตอร์/VFD/R-Brake) ③ เครื่อง Main Type เดียวกัน ----- */
+let KU=null,KUkey='';
+function stockUseIndex(){
+  let P;try{P=buildPlan()}catch(_){P={EV:[]}}
+  const key=STKI.length+':'+P.EV.length+':'+DIDX.size+':'+MIDX.size;if(KU&&KUkey===key)return KU;
+  const hist=new Map();
+  for(const e of P.EV){if(!e.part)continue;const s=stockFor(e.part);if(!s||s.many)continue;
+    for(const it of s.items){let m=hist.get(it);if(!m)hist.set(it,m=new Map());let x=m.get(e.fk);if(!x)m.set(e.fk,x={n:0,last:0});x.n++;if(e.d>x.last)x.last=e.d}}
+  const fks=new Set([...MIDX.keys(),...DIDX.keys()]),main=new Map(),specs=[];
+  for(const fk of fks){const t=reqMainType(fk);if(t)main.set(fk,t)}
+  for(const fk of DIDX.keys()){const S=reqSpec(fk);if(S.belts.length||S.mkw||S.mtype||S.vkw||S.rw||S.rohm)specs.push([fk,S])}
+  KU={hist,main,specs,cache:new Map()};KUkey=key;return KU;
+}
+function stockUses(it){
+  const U=stockUseIndex();if(U.cache.has(it))return U.cache.get(it);
+  const h=U.hist.get(it)||new Map(),cat=reqPartCat(it.name),sp=new Map();
+  if(cat){const x={name:it.name,cat,c:reqPN(it.name).replace(/ /g,'')};for(const [fk,S] of U.specs){const f=reqFit(x,S);if(f.f==='match')sp.set(fk,f.t)}}
+  const types=new Map();
+  if(!cat){const ts=new Set([...h.keys()].map(fk=>U.main.get(fk)).filter(Boolean));
+    if(ts.size)for(const [fk,t] of U.main)if(ts.has(t)&&!h.has(fk)){if(!types.has(t))types.set(t,[]);types.get(t).push(fk)}}
+  const o={h,sp,cat,types,n:new Set([...h.keys(),...sp.keys()]).size,nt:[...types.values()].reduce((a,b)=>a+b.length,0)};U.cache.set(it,o);return o;
+}
+function kuBtn(x){const u=stockUses(x),i=STKI.indexOf(x);
+  return u.n||u.nt?`<button type="button" class="kub" data-ku="${i}"><svg class="ic"><use href="#i-pin"/></svg>${u.n?`<b>${u.n.toLocaleString()}</b> ตำแหน่ง`:'ดูเครื่องที่อาจใช้'}</button>`:'<span class="kun">ไม่พบข้อมูล</span>'}
+const kuSt=fk=>{const s=dmStatus(SIDX.get(fk)||[]);return s?s.txt:'ปกติ'};
+const kuCls=t=>t==='ปกติ'?'ok':stClass(t),kuRank=t=>t==='ปกติ'?0:dmRank(t);
+let kuCur=null,kuArea='',kuQ='',kuSort='area';
+function openUseModal(it){kuCur=it;kuArea='';kuQ='';kuSort='area';$('kuQ').value='';$('kuSort').value='area';
+  const M=$('kuModal');$('kuTitle').textContent=it.name||it.code;renderUse();M.hidden=false;document.body.style.overflow='hidden';M.querySelector('.mbody').scrollTop=0;$('kuClose').focus({preventScroll:true})}
+function closeUseModal(){if($('kuModal').hidden)return;$('kuModal').hidden=true;document.body.style.overflow=''}
+function renderUse(){
+  const it=kuCur,u=stockUses(it),U=stockUseIndex(),CAT={belt:'สายพาน',mot:'มอเตอร์',vfd:'VFD',rb:'R-Brake'};
+  $('kuSub').innerHTML=[it.code?`<span class="mono">SAP ${esc(it.code)}</span>`:'',it.pno?`PART NO ${esc(it.pno)}`:'',
+    `คลังหลัก <b>${fmtQ(it.qty)}</b>`,it.amf!==null?`AMF <b>${fmtQ(it.amf)}</b>`:'',u.cat?`<span class="kucat">${CAT[u.cat]} · จับคู่ตามสเปกเครื่อง</span>`:''].filter(Boolean).join('<span class="dot">·</span>');
+  const row=fk=>({fk,code:codeOfFk(fk),area:reqAreaOf(fk)||'ไม่ระบุพื้นที่',main:U.main.get(fk)||'—',st:kuSt(fk)});
+  const A=[...u.h.entries()].map(([fk,x])=>({...row(fk),n:x.n,last:x.last,fit:u.sp.get(fk)||''}));
+  const B=[...u.sp.entries()].filter(([fk])=>!u.h.has(fk)).map(([fk,t])=>({...row(fk),fit:t}));
+  const C=[...u.types.entries()].map(([t,fks])=>[t,fks.map(row)]);
+  const areas=[...new Set([...A,...B,...C.flatMap(c=>c[1])].map(r=>r.area))].sort((a,b)=>a.localeCompare(b));
+  if(kuArea&&!areas.includes(kuArea))kuArea='';
+  $('kuArea').innerHTML=`<option value="">ทุกพื้นที่</option>`+areas.map(a=>`<option${a===kuArea?' selected':''}>${esc(a)}</option>`).join('');
+  const q=kuQ.toLowerCase(),ok=r=>(!kuArea||r.area===kuArea)&&(!q||r.code.toLowerCase().includes(q)||r.main.toLowerCase().includes(q));
+  const srt=L=>L.sort(kuSort==='st'?(a,b)=>kuRank(b.st)-kuRank(a.st)||a.code.localeCompare(b.code):kuSort==='n'?(a,b)=>(b.n||0)-(a.n||0)||a.code.localeCompare(b.code):(a,b)=>a.area.localeCompare(b.area)||a.code.localeCompare(b.code));
+  const fA=srt(A.filter(ok)),fB=srt(B.filter(ok)),fC=C.map(([t,L])=>[t,srt(L.filter(ok))]).filter(c=>c[1].length);
+  const pos=r=>`<button class="lnk mono" type="button" data-fk="${esc(r.fk)}">${esc(r.code)}</button>`,st=r=>`<span class="st ${kuCls(r.st)}">${esc(r.st)}</span>`;
+  const sec=(ic,t,sub,n,body)=>`<section class="kusec"><header><span class="kuic ${ic}"></span><div><b>${t}</b><span class="small">${sub}</span></div><span class="kun2">${n.toLocaleString()}</span></header>${body}</section>`;
+  const tbl=(L,last)=>`<div class="tbl"><table class="mt kut"><thead><tr><th>ตำแหน่ง</th><th>พื้นที่</th><th>Main Type</th><th>สถานะ</th>${last.h}</tr></thead><tbody>${L.map(r=>`<tr><td data-l="ตำแหน่ง">${pos(r)}</td><td data-l="พื้นที่">${esc(r.area)}</td><td data-l="Main Type" class="wr">${esc(r.main)}</td><td data-l="สถานะ">${st(r)}</td>${last.d(r)}</tr>`).join('')}</tbody></table></div>`;
+  let html='';
+  if(A.length)html+=sec('a','เคยเปลี่ยนอะไหล่นี้','จากประวัติ DM — มั่นใจที่สุด',fA.length,fA.length?tbl(fA,{h:'<th class="num">เปลี่ยน</th><th>ล่าสุด</th>',d:r=>`<td class="num" data-l="เปลี่ยน"><b>${r.n}</b> ครั้ง</td><td data-l="ล่าสุด">${r.last?fmtD(r.last):'—'}${r.fit?` <span class="kufit">✓ สเปกตรง</span>`:''}</td>`}):'<div class="kuempty">ไม่มีในพื้นที่/คำค้นนี้</div>');
+  if(u.cat)html+=sec('b','สเปกเครื่องตรงกับอะไหล่นี้',`เทียบ${CAT[u.cat]}จากชื่ออะไหล่กับข้อมูลเครื่อง (ยังไม่เคยเปลี่ยน)`,fB.length,fB.length?tbl(fB,{h:'<th>ตรงตาม</th>',d:r=>`<td data-l="ตรงตาม"><span class="kufit">✓ ${esc(r.fit)}</span></td>`}):`<div class="kuempty">${B.length?'ไม่มีในพื้นที่/คำค้นนี้':reqFit({name:it.name,cat:u.cat,c:''},{belts:[],mkw:0,mtype:'',vkw:0,rw:0,rohm:0}).f==='unk'&&!/\d/.test(it.name)?'ชื่ออะไหล่ไม่มีตัวเลขขนาด จึงเทียบสเปกไม่ได้':'ไม่พบเครื่องที่สเปกตรง'}</div>`);
+  if(C.length)html+=sec('c','เครื่องแบบเดียวกัน — อาจใช้อะไหล่นี้','Main Type เดียวกับตำแหน่งที่เคยเปลี่ยน แต่ยังไม่เคยเปลี่ยนเอง · กดเพื่อดูรายชื่อ',fC.reduce((a,c)=>a+c[1].length,0),
+    fC.length?fC.map(([t,L])=>`<details class="kugrp"><summary><b>${esc(t)}</b><span>${L.length.toLocaleString()} ตำแหน่ง</span></summary><div class="kuchips">${L.map(r=>`<button type="button" class="kuchip" data-fk="${esc(r.fk)}"><span class="mono">${esc(r.code)}</span><i class="${kuCls(r.st)}" title="${esc(r.st)}"></i></button>`).join('')}</div></details>`).join(''):'<div class="kuempty">ไม่มีในพื้นที่/คำค้นนี้</div>');
+  if(!html)html='<div class="kuempty big">ยังไม่พบตำแหน่งที่ใช้อะไหล่นี้<br><span class="small">ไม่มีในประวัติ DM และชื่ออะไหล่ไม่ได้บอกขนาดที่เทียบกับข้อมูลเครื่องได้</span></div>';
+  $('kuBody').innerHTML=html;
+  $('kuBody').querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{closeUseModal();openMachine(b.dataset.fk)});
+  $('kuXl').hidden=!(A.length||B.length||C.length);
+  $('kuXl').onclick=()=>downloadBook([{name:'ตำแหน่งที่ใช้',headers:['กลุ่ม','ตำแหน่ง','พื้นที่','Main Type','สถานะ','เปลี่ยน (ครั้ง)','ล่าสุด','ตรงตาม'],
+    rows:[...fA.map(r=>['เคยเปลี่ยน',r.code,r.area,r.main,r.st,r.n,r.last?fmtD(r.last):'',r.fit]),...fB.map(r=>['สเปกตรง',r.code,r.area,r.main,r.st,'','',r.fit]),...fC.flatMap(([t,L])=>L.map(r=>['Main Type เดียวกัน',r.code,r.area,r.main,r.st,'','','']))]}],
+    `ตำแหน่งที่ใช้-${stkNorm(it.code||it.name).slice(0,30)}.xlsx`,'kStatus');
+}
+{let t;$('kuQ').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{kuQ=$('kuQ').value.trim();renderUse()},150)});
+ $('kuArea').onchange=e=>{kuArea=e.target.value;renderUse()};$('kuSort').onchange=e=>{kuSort=e.target.value;renderUse()};
+ $('kuClose').onclick=closeUseModal;$('kuModal').addEventListener('click',e=>{if(e.target.id==='kuModal')closeUseModal()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeUseModal()});}
 function gotoStock(q){location.hash='#stock';setTimeout(()=>{$('kQ').value=q;KF='';renderStock()},0)}
 
 /* ---------- tabs ---------- */
@@ -2390,7 +2490,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=56;
+const APP_VER=57;
 {const hd=document.querySelector('header.top'),set=()=>document.documentElement.style.setProperty('--hdr',(window.innerWidth>760?hd.offsetHeight:0)+'px');
   if(window.ResizeObserver)new ResizeObserver(set).observe(hd);addEventListener('resize',set);set()}; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
