@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gJDg4F2WqmV0I4rWuIPOhzYiRocWbKQlhTAqkrjWKLw=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fMJTlClE68U0eu8UB1mwTDG4WRTf3mDEx/WaSdmjAjs=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:0;padding-bottom:0}body{margin:0;font-size:14px}img{max-width:100%}html,body{min-height:100%}</style>
@@ -531,6 +531,44 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
 @media (max-width:560px){.modal:has(.mcard.wide){padding:8px}.mcard.wide{max-height:calc(100dvh - 16px);border-radius:16px}}
 .tokwarn{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14px;line-height:1.5}.tokwarn.bad{background:var(--off-bg);color:var(--off-fg)}.tokwarn.warn{background:var(--l1-bg);color:var(--l1-fg)}
 .upd{position:fixed;left:50%;transform:translateX(-50%);top:78px;z-index:80;background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;font-weight:600;max-width:calc(100vw - 24px)}
+/* ----- คลังความรู้ ----- */
+.tsm{display:none}@media (max-width:759px){body.nav-on .tabs a .tlg{display:none}body.nav-on .tabs a .tsm{display:inline}}
+.kbhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.kbhead h2{margin:0}
+.kbsearch{margin-top:12px}.kbcats{margin:12px 0 0}.kbon{color:var(--ok);font-weight:600}.kboffl{color:var(--warn)}
+.kblist{display:flex;flex-direction:column}
+.kbit{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 18px;border-top:1px solid var(--line);cursor:pointer;transition:background .12s}
+.kbit:hover,.kbit:focus-visible{background:color-mix(in srgb,var(--accent) 6%,var(--surface));outline:none}
+.kbic{width:52px;height:60px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.03em;color:#fff;background:#6b7280}
+.kbic.sm{width:auto;height:auto;padding:1px 6px;border-radius:6px;font-size:11px;display:inline-flex;margin-right:6px}
+.kbic.pdf{background:#d9412f}.kbic.img{background:#2f8f6a}.kbic.vid{background:#7b4fd1}.kbic.xls{background:#1f7a45}.kbic.doc{background:#2a5bd7}.kbic.ppt{background:#d0642a}.kbic.note{background:var(--navy-2,#23324f)}
+.kbmain{min-width:0}.kbmain b{font-size:16px;overflow-wrap:anywhere}.kbdesc{margin-top:4px;color:var(--ink,inherit);font-size:14px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kbtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.kbtags span{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.kbst{font-size:12px;white-space:nowrap}
+.kbrel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;margin:0 0 4px;border:1px dashed var(--line);border-radius:12px}
+.kbrl{font-weight:700;font-size:14px;margin-right:2px}.kbchip{font:inherit;font-size:13px;font-weight:600;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer;display:inline-flex;align-items:center;max-width:100%;text-align:left}
+.kbchip:hover{border-color:var(--accent)}
+.kbv{position:fixed;inset:0;z-index:80;background:var(--bg,#f4f5f8);display:flex;flex-direction:column}
+.kbvh{display:flex;align-items:center;gap:10px;padding:10px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(100deg,var(--navy),var(--navy-2));color:#fff}
+.kbvx{background:rgba(255,255,255,.14);border:0;color:#fff;font:inherit;font-weight:700;font-size:16px;padding:8px 12px;border-radius:10px;cursor:pointer;flex:none}
+.kbvt{min-width:0;flex:1;display:flex;flex-direction:column}.kbvt b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kbvt .small{color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbvz{display:flex;align-items:center;gap:4px;flex:none}.kbvz button{background:rgba(255,255,255,.14);border:0;color:#fff;font:inherit;font-weight:700;min-width:36px;height:36px;border-radius:10px;cursor:pointer}.kbvz .fw{padding:0 10px}.kbvz span{min-width:46px;text-align:center;font-size:13px}
+.kbva{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.kbva .btn[aria-pressed=true]{color:var(--ok);border-color:var(--ok)}
+.kbvb{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;position:relative}
+.kbpages{--kbw:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 8px 40px}
+.kbpg{width:min(var(--kbw),calc(900px * var(--kbw) / 100%));width:calc(min(100%,900px) * var(--kbw) / 100%);max-width:none;background:#fff;box-shadow:0 2px 10px -4px rgba(0,0,0,.35);flex:none}
+.kbpg canvas{width:100%;height:auto;display:block}
+.kbpginfo{position:sticky;top:8px;z-index:2;margin:8px auto 0;width:max-content;background:rgba(10,16,32,.7);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
+.kbimg{padding:12px;text-align:center}.kbimg img{width:100%;max-width:none;height:auto}
+.kbvid{display:block;width:100%;max-height:100%;background:#000}
+.kbnote{max-width:760px;margin:0 auto;padding:18px 18px 60px;font-size:16px;line-height:1.7;background:var(--surface);min-height:100%}.kbnote h3{margin:18px 0 6px}.kbnote ul{padding-left:22px}
+.kbxls{padding:12px}.kbxt th,.kbxt td{white-space:nowrap}
+.kbload{display:flex;flex-direction:column;align-items:center;gap:10px;padding:60px 20px;color:var(--muted)}.kbload .bar,.kbprog{width:min(320px,80%);height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.kbload .bar i,.kbprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .2s}
+.kbprog{width:100%}
+.kbfa{display:flex;justify-content:space-between;gap:8px}.kbfa .cta{margin-left:auto}
+.kbtypes{max-height:150px;overflow:auto;margin:6px 0 2px}.kbform textarea{font:inherit;line-height:1.5}.kbic.note{font-size:11px;letter-spacing:0}.kbform .warn{color:var(--warn)}
+@media (max-width:759px){.kbit{grid-template-columns:44px minmax(0,1fr);padding:12px 14px}.kbic{width:44px;height:52px;font-size:12px}.kbst{grid-column:2}.kbvz .fw{display:none}}
 </style>
 </head>
 <body>
@@ -551,6 +589,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/></symbol>
   <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
@@ -591,6 +630,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
       <a href="#plan" id="t-plan"><svg class="ic"><use href="#i-cal"/></svg>พยากรณ์</a>
       <a href="#parts" id="t-parts"><svg class="ic"><use href="#i-box"/></svg>อะไหล่ชำรุด</a>
       <a href="#stock" id="t-stock"><svg class="ic"><use href="#i-store"/></svg>คลังอะไหล่</a>
+      <a href="#kb" id="t-kb" hidden><svg class="ic"><use href="#i-book"/></svg><span class="tlg">คลังความรู้</span><span class="tsm">ความรู้</span></a>
       <a href="#req" id="t-req" hidden><svg class="ic"><use href="#i-inbox"/></svg>คำร้อง DM<span class="nb"></span></a>
       <a href="#admin" id="t-admin"><svg class="ic"><use href="#i-shield"/></svg>Admin</a>
     </nav>
@@ -667,6 +707,19 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
       <div class="status" id="kStatus" role="status"></div>
     </div>
     <div id="kList"></div></div>
+  </section>
+
+  <!-- ===== คลังความรู้ (Supervisor ขึ้นไป) ===== -->
+  <section class="view" id="v-kb" hidden>
+    <div class="card"><div class="panel">
+      <span class="kind">Supervisor ขึ้นไป · เข้ารหัสทุกไฟล์</span>
+      <div class="kbhead"><h2>คลังความรู้</h2><button type="button" class="cta sm" id="kbAdd" hidden>＋ เพิ่มความรู้</button></div>
+      <div class="small" id="kbInfo"></div>
+      <label class="field kbsearch"><span>ค้นหา</span><input id="kbQ" type="search" placeholder="ชื่อคู่มือ / หมวด / Main Type / รหัสตำแหน่ง" autocomplete="off"></label>
+      <div class="rqcf kbcats" id="kbCats"></div>
+      <div class="status" id="kbStatus" role="status"></div>
+    </div>
+    <div class="kblist" id="kbList"></div></div>
   </section>
 
   <!-- ===== อะไหล่ชำรุด (Supervisor / Admin) ===== -->
@@ -885,6 +938,37 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <div class="mcard wide">
     <div class="mhead"><svg class="ic"><use href="#i-box"/></svg><h2 id="qmTitle"></h2><button type="button" class="mx" id="qmClose" aria-label="ปิด">×</button></div>
     <div class="mbody qm"><div class="small" id="qmSub"></div><label class="qmsel"><input type="checkbox" id="qmPick"> เลือกอะไหล่นี้เพื่อขอเบิก</label><div id="qmList"></div></div>
+  </div>
+</div>
+<div class="kbv" id="kbV" hidden role="dialog" aria-modal="true" aria-labelledby="kbVT">
+  <div class="kbvh">
+    <button type="button" class="kbvx" id="kbVClose" aria-label="ปิด">‹ กลับ</button>
+    <div class="kbvt"><b id="kbVT"></b><span class="small" id="kbVS"></span></div>
+    <div class="kbvz" id="kbZoom" hidden><button type="button" id="kbZo" aria-label="ย่อ">−</button><span id="kbZv">100%</span><button type="button" id="kbZi" aria-label="ขยาย">＋</button><button type="button" id="kbZf" class="fw">พอดีจอ</button></div>
+  </div>
+  <div class="kbva"><button type="button" class="btn ghost sm" id="kbOff" aria-pressed="false">⬇ เก็บไว้อ่านออฟไลน์</button><button type="button" class="btn ghost sm" id="kbDl">ดาวน์โหลด</button><button type="button" class="btn ghost sm" id="kbEd">แก้ไข</button></div>
+  <div class="kbvb" id="kbVB"></div>
+</div>
+<div class="modal" id="kbF" hidden role="dialog" aria-modal="true" aria-labelledby="kbFT">
+  <div class="mcard wide kbfc">
+    <div class="mhead"><svg class="ic"><use href="#i-book"/></svg><h2 id="kbFT">เพิ่มความรู้</h2><button type="button" class="mx" id="kbFX" aria-label="ปิด">×</button></div>
+    <div class="mbody qm kbform">
+      <div class="field"><span>ชนิด</span><div class="rqcat" role="radiogroup" aria-label="ชนิด">
+        <label><input type="radio" name="kbKind" id="kbKindF" checked><b>ไฟล์</b><small>PDF · รูป · วิดีโอ · Word · Excel ฯลฯ</small></label>
+        <label><input type="radio" name="kbKind" id="kbKindN"><b>บทความ</b><small>พิมพ์ข้อความเอง</small></label></div></div>
+      <div class="field" id="kbFileBox"><span>ไฟล์ *</span><input type="file" id="kbFile"><div class="small" id="kbFileI"></div></div>
+      <label class="field"><span>ชื่อ *</span><input id="kbTitle" maxlength="150" placeholder="เช่น คู่มือเปลี่ยนสายพาน ICS Tray"></label>
+      <label class="field"><span>หมวด</span><input id="kbCatI" maxlength="60" list="kbCatList" placeholder="เช่น Manual, ขั้นตอนงาน, Spec, Safety"><datalist id="kbCatList"></datalist></label>
+      <label class="field"><span>คำอธิบายสั้นๆ</span><textarea id="kbDesc" rows="2" maxlength="400" placeholder="ใช้ทำอะไร / มีเนื้อหาอะไรบ้าง (ช่วยให้ค้นหาเจอง่าย)"></textarea></label>
+      <div class="field" id="kbBodyBox" hidden><label for="kbBody">เนื้อหา</label><textarea id="kbBody" rows="10" placeholder="# หัวข้อ&#10;- ขั้นตอนที่ 1&#10;- ขั้นตอนที่ 2&#10;**ตัวหนา** · ลิงก์ https:// กดได้"></textarea></div>
+      <div class="field"><span>ใช้กับเครื่องแบบไหน (Main Type) <span class="small" id="kbTypeN"></span></span>
+        <input id="kbTypeQ" placeholder="พิมพ์กรอง Main Type…" autocomplete="off"><div class="rqcf kbtypes" id="kbTypes"></div>
+        <div class="small">เลือกแล้ว คู่มือนี้จะขึ้นบนการ์ดเครื่องจักรแบบนั้นให้กดเปิดได้ทันที</div></div>
+      <label class="field"><span>รหัสตำแหน่งเฉพาะ (ถ้ามี)</span><input id="kbCodes" placeholder="เช่น LP258-BHT57-HS353, LP201-BHT06-HS055" autocomplete="off"></label>
+      <div class="kbprog" id="kbProg" hidden><i id="kbProgI"></i></div>
+      <div class="status" id="kbFStatus" role="status"></div>
+      <div class="kbfa"><button type="button" class="btn ghost" id="kbDel" hidden>ลบรายการนี้</button><button class="cta" type="button" id="kbSave">บันทึก</button></div>
+    </div>
   </div>
 </div>
 <div class="modal" id="kuModal" hidden role="dialog" aria-modal="true" aria-labelledby="kuTitle">
@@ -1186,6 +1270,7 @@ function showMachine(fk,quiet,guessFrom){ // ขั้นที่ 4–5: ดึ
   $('out').innerHTML=`<article class="card"><div class="plate"><div class="code">${esc(code)}</div></div>
    ${guessFrom?`<div class="guess">ระบบเดาจาก “<b>${esc(guessFrom)}</b>” → <b>${esc(code)}</b></div>`:''}
    <div class="meta"><span class="found">✓ พบเครื่องจักร</span>${reqOn()?`<button class="cta sm rqbtn" type="button" data-req="${esc(fk)}">ขอเปิด DM</button>`:''}<span class="chip">${esc(chip)}</span></div>
+   ${pl&&kbOn()?'<div class="kbrel" id="kbRel" hidden></div>':''}
    <div class="seg${pl?' three':''}" role="tablist">
      <button type="button" role="tab" data-t="info" aria-selected="${segTab==='info'}">${pl?'รายละเอียด':'รายละเอียดเครื่องจักร'}</button>
      <button type="button" role="tab" data-t="st" aria-selected="${segTab==='st'}">${pl?'สถานะ DM':'สถานะเครื่องจักร'}<span class="n ${worst}">${open?open+' ค้าง':recs.length}</span></button>
@@ -1198,6 +1283,7 @@ function showMachine(fk,quiet,guessFrom){ // ขั้นที่ 4–5: ดึ
   $('out').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{segTab=b.dataset.t;
     $('out').querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',x===b));
     $('out').querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==segTab);if(segTab==='plan')bindTimeline($('out'))});
+  if(pl&&kbOn())kbCardFill(fk,code).catch(()=>{});
   if(!quiet)addRecent(code);
 }
 function showOne(e,quiet){showMachine(e.fk,quiet)}
@@ -1304,7 +1390,7 @@ $('q').addEventListener('keydown',e=>{
 $('q').addEventListener('blur',()=>setTimeout(hideSugg,150));
 
 /* ไฟล์จากภายนอกทุกไฟล์ต้องตรงกับลายเซ็น (SRI) — ถ้าผู้ให้บริการถูกแก้ไฟล์ เบราว์เซอร์จะไม่ยอมรัน */
-const SRI={'xlsx.full.min.js':'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw','pako.min.js':'sha384-rNlaE5fs9dGIjmxWDALQh/RBAaGRYT5ChrzHo6tRfgrZ36iRFAiquP5g41Jsv+0j','tesseract.min.js':'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F','worker.min.js':'sha384-zxn+VqofFzXpH99dUb3fa4ywoSBQJPy6/6oEaJHPlblZXr53a0g1Jl6720vgSzB7','ort.min.js':'sha384-iIUcLMyKywiZsreSNWd+Fn3vv/J8zYc8u1+XMuFJ0TexsNqNbx+4jvzWrFpQnqiR'};
+const SRI={'pdf.min.js':'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e','pdf.worker.min.js':'sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2','xlsx.full.min.js':'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw','pako.min.js':'sha384-rNlaE5fs9dGIjmxWDALQh/RBAaGRYT5ChrzHo6tRfgrZ36iRFAiquP5g41Jsv+0j','tesseract.min.js':'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F','worker.min.js':'sha384-zxn+VqofFzXpH99dUb3fa4ywoSBQJPy6/6oEaJHPlblZXr53a0g1Jl6720vgSzB7','ort.min.js':'sha384-iIUcLMyKywiZsreSNWd+Fn3vv/J8zYc8u1+XMuFJ0TexsNqNbx+4jvzWrFpQnqiR'};
 async function sriFetchURL(urls,name){ // โหลดไฟล์ → ตรวจ SHA-384 → คืน blob URL (ใช้กับ worker ที่ใส่ integrity ไม่ได้)
   let last;for(const u of urls){try{const r=await fetch(u,{cache:'force-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.arrayBuffer();
     const h='sha384-'+b64e(new Uint8Array(await crypto.subtle.digest('SHA-384',b)));if(h!==SRI[name])throw new Error('ลายเซ็นไฟล์ '+name+' ไม่ตรง — ไม่รันเพื่อความปลอดภัย');
@@ -2296,18 +2382,21 @@ function gotoStock(q){location.hash='#stock';setTimeout(()=>{$('kQ').value=q;KF=
 
 /* ---------- tabs ---------- */
 function route(){
-  let v=location.hash==='#admin'?'admin':location.hash==='#plan'?'plan':location.hash==='#parts'?'parts':location.hash==='#stock'?'stock':location.hash==='#req'?'req':'search';
+  let v=location.hash==='#admin'?'admin':location.hash==='#plan'?'plan':location.hash==='#parts'?'parts':location.hash==='#stock'?'stock':location.hash==='#req'?'req':location.hash==='#kb'?'kb':'search';
   if(v!=='search'&&!canAdmin()){v='search';history.replaceState(null,'','#search')}
   $('scrBtn').hidden=!canSnap();
   if(v!=='admin')loadStock(); // Supervisor ขึ้นไป: โหลดข้อมูลคลังครั้งแรกที่ต้องใช้
   const admin=v==='admin';
   if(v==='req'&&!reqSup()){v='search';history.replaceState(null,'','#search')}
-  for(const k of ['search','plan','parts','stock','req','admin']){$('v-'+k).hidden=v!==k;const t=$('t-'+k);if(v===k)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
+  if(v==='kb'&&!(USERS&&canPlan())){v='search';history.replaceState(null,'','#search')}
+  if(v!=='kb')kbClose();
+  for(const k of ['search','plan','parts','stock','kb','req','admin']){$('v-'+k).hidden=v!==k;const t=$('t-'+k);if(v===k)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
   if(v==='plan')initPlanView();
   if(v==='parts')initParts();
   if(v==='stock')initStock();
+  if(v==='kb'){const had=!!KB;renderKB().then(()=>{if(had)return kbLoad(true).then(renderKB)}).catch(e=>console.warn(e))}
   if(v==='req'){if(!reqInView)reqSetRange(isoD(Date.now()),isoD(Date.now()),true);reqInView=true;renderReq()}else reqInView=false;
-  $('sub').textContent=v==='req'?'คำร้องขอเปิด/ปรับระดับ DM จากหน้างาน รอ Supervisor พิจารณา':v==='stock'?'ยอดอะไหล่คงเหลือในคลัง ดูได้ว่าอะไหล่ที่พังมีของหรือไม่':v==='parts'?'อะไหล่ที่มีการแจ้งชำรุดใน DM ที่ยังเปิดอยู่ สำหรับทำเรื่องขอเบิก':v==='plan'?'คาดการณ์วันซ่อมบำรุงและอะไหล่จากประวัติ DM':admin?'สำหรับผู้ดูแล: นำเข้า แก้ไข และเผยแพร่ข้อมูลให้ทุกคน':'พิมพ์รหัส หรือถ่ายรูปป้ายบนเครื่อง ระบบจะแสดงข้อมูลออกมา';
+  $('sub').textContent=v==='kb'?'คู่มือ ขั้นตอนงาน และความรู้ต่างๆ เปิดอ่านได้ทุกที่ เก็บไว้อ่านออฟไลน์ได้':v==='req'?'คำร้องขอเปิด/ปรับระดับ DM จากหน้างาน รอ Supervisor พิจารณา':v==='stock'?'ยอดอะไหล่คงเหลือในคลัง ดูได้ว่าอะไหล่ที่พังมีของหรือไม่':v==='parts'?'อะไหล่ที่มีการแจ้งชำรุดใน DM ที่ยังเปิดอยู่ สำหรับทำเรื่องขอเบิก':v==='plan'?'คาดการณ์วันซ่อมบำรุงและอะไหล่จากประวัติ DM':admin?'สำหรับผู้ดูแล: นำเข้า แก้ไข และเผยแพร่ข้อมูลให้ทุกคน':'พิมพ์รหัส หรือถ่ายรูปป้ายบนเครื่อง ระบบจะแสดงข้อมูลออกมา';
   $('pubbar').hidden=!(admin&&(dirty+dirtyS+dirtyM+dirtyK)>0);
 }
 window.addEventListener('hashchange',route);
@@ -2527,7 +2616,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=62;
+const APP_VER=63;
 {const hd=document.querySelector('header.top'),set=()=>document.documentElement.style.setProperty('--hdr',(window.innerWidth>760?hd.offsetHeight:0)+'px');
   if(window.ResizeObserver)new ResizeObserver(set).observe(hd);addEventListener('resize',set);set()}; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
@@ -3081,11 +3170,238 @@ async function restoreSession(){
     DKEY=await importDKey(b64d(v.k));ME=v.u;KS=v.ks?await ksImport(b64d(v.ks)):null;if(st===ss)sessPatch({la:Date.now()});PW_WEAK=v.w?'':null;return true}catch(e){return false}
 }
 function applyRoleUI(){
-  const nav=canAdmin();$('nav').hidden=!nav;document.body.classList.toggle('nav-on',nav);
+  const nav=canAdmin();$('nav').hidden=!nav;$('t-kb').hidden=!(USERS&&canPlan());document.body.classList.toggle('nav-on',nav);
   $('ubox').hidden=!USERS;
   if(USERS){$('uname').textContent=ME;$('uname2').textContent=ME;$('uav').textContent=(ME||'?').slice(0,1);
     const r=$('urole');r.textContent=roleLabel(ROLE,ME);r.className='role '+ROLE+(isTestAcc(ME)?' test':'')}
 }
+/* ---------- คลังความรู้ (เฉพาะ Supervisor ขึ้นไป) ----------
+   ไฟล์แต่ละไฟล์เข้ารหัสด้วยกุญแจสุ่มของตัวเอง (kb/<id>-<ver>.bin) · สารบัญ kb.s.enc.json (ชื่อ หมวด กุญแจไฟล์) ล็อกด้วยกุญแจ Supervisor
+   หมุนกุญแจ Supervisor → เข้ารหัสสารบัญใหม่อย่างเดียว ไฟล์ไม่ต้องอัปโหลดใหม่ */
+const KB_FILE='kb.s.enc.json',KB_TOTAL=850*1024*1024,KB_MAX=45*1024*1024,KB_BIG=20*1024*1024,KB_IDX='kb-idx';
+const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
+let KB=null,kbQ='',kbCat='',KBV=null,kbEdit=null,kbFileSel=null,kbMT=null,kbOffKeys=new Set();
+const kbOn=()=>!!(USERS&&KS&&splitOn()&&canPlan());
+const kbSize=n=>n>=1048576?(n/1048576).toFixed(n>=10485760?0:1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const KB_T={pdf:{t:'PDF',c:'pdf'},img:{t:'รูป',c:'img'},vid:{t:'วิดีโอ',c:'vid'},xls:{t:'Excel',c:'xls'},doc:{t:'Word',c:'doc'},ppt:{t:'PPT',c:'ppt'},note:{t:'บทความ',c:'note'},file:{t:'ไฟล์',c:'file'}};
+function kbType(it){if(it.kind==='note')return 'note';const n=(it.name||'').toLowerCase(),m=it.mime||'';
+  if(m==='application/pdf'||n.endsWith('.pdf'))return 'pdf';if(m.startsWith('image/')||/\.(png|jpe?g|gif|webp|bmp)$/.test(n))return 'img';
+  if(m.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/.test(n))return 'vid';if(/\.(xlsx|xlsm|xls|csv)$/.test(n))return 'xls';
+  if(/\.(docx?|rtf)$/.test(n))return 'doc';if(/\.(pptx?)$/.test(n))return 'ppt';return 'file'}
+/* ----- เก็บไฟล์ในเครื่อง (IndexedDB) — เก็บแบบยังเข้ารหัสอยู่ ----- */
+let kbDBp=null;
+const kbDB=()=>kbDBp||(kbDBp=new Promise((ok,no)=>{const r=indexedDB.open('ml-kb',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+async function idbOp(mode,fn){const db=await kbDB();return new Promise((ok,no)=>{const tx=db.transaction('f',mode),r=fn(tx.objectStore('f'));tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error)})}
+const idbGet=k=>idbOp('readonly',s=>s.get(k)),idbPut=(k,v)=>idbOp('readwrite',s=>s.put(v,k)),idbDel=k=>idbOp('readwrite',s=>s.delete(k)),idbKeys=()=>idbOp('readonly',s=>s.getAllKeys());
+async function kbOffRefresh(){try{kbOffKeys=new Set(await idbKeys())}catch(_){kbOffKeys=new Set()}}
+/* ----- เข้ารหัส/ถอดรหัสไฟล์ ----- */
+async function kbEncrypt(bytes){const raw=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt']),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,bytes));
+  const out=new Uint8Array(17+ct.length);out.set(te.encode('MLKB1'));out.set(iv,5);out.set(ct,17);return {data:out,cek:b64e(raw)}}
+async function kbDecrypt(buf,cek){const u=new Uint8Array(buf);if(td.decode(u.subarray(0,5))!=='MLKB1')throw new Error('รูปแบบไฟล์ไม่ถูกต้อง');
+  const k=await crypto.subtle.importKey('raw',b64d(cek),'AES-GCM',false,['decrypt']);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(5,17)},k,u.subarray(17)))}
+/* ----- สารบัญ ----- */
+async function kbLoad(force){
+  if(!kbOn())return null;if(KB&&!force)return KB;
+  let cached=null;try{const c=ls.get(KB_IDX);if(c)cached=await decObjK(KS,JSON.parse(c))}catch(_){}
+  let fresh=null;
+  try{const r=await fetch(KB_FILE+'?t='+Date.now(),{cache:'no-store'});
+    if(r.ok){const o=await r.json();fresh=await decObjK(KS,o)}
+    else if(r.status===404){ // ยังไม่มีคลัง หรือหน้าเว็บยังไม่อัปเดตหลังเพิ่มรายการแรก → ถาม GitHub ตรงๆ
+      try{fresh=GH?await decObjK(KS,await gh(`/repos/${GH.repo}/contents/${KB_FILE}`,{headers:{Accept:'application/vnd.github.raw'}})):{items:[],updatedAt:''}}catch(e){if(e.status===404)fresh={items:[],updatedAt:''};else throw e}}}catch(e){console.warn('kb idx',e)}
+  // หน้าเว็บอาจยังไม่อัปเดต 1–2 นาทีหลังบันทึก → ใช้ฉบับที่ใหม่กว่า
+  KB=fresh&&cached?((cached.updatedAt||'')>(fresh.updatedAt||'')?cached:fresh):(fresh||cached||{items:[]});
+  KB.items=KB.items||[];if(fresh&&KB===fresh&&fresh.updatedAt)kbCacheIdx();
+  await kbOffRefresh();return KB;
+}
+async function kbCacheIdx(){try{ls.set(KB_IDX,JSON.stringify(await encObjK(KS,KB)))}catch(_){}}
+async function kbUploadBlob(data){const b=await gh(`/repos/${GH.repo}/git/blobs`,{method:'POST',body:JSON.stringify({content:b64e(data),encoding:'base64'})});return b.sha}
+async function kbCommit(mutate,files,msg){ // แก้สารบัญ + เพิ่ม/ลบไฟล์ ใน commit เดียว (ไม่มีสถานะครึ่งๆ กลางๆ)
+  const R0=GH.repo,rp=await gh('/repos/'+R0),br=rp.default_branch||'main';
+  for(let a=0;a<3;a++){
+    const head=(await gh(`/repos/${R0}/git/ref/heads/${br}`)).object.sha,c=await gh(`/repos/${R0}/git/commits/${head}`);
+    let cur={items:[]};try{cur=await decObjK(KS,await gh(`/repos/${R0}/contents/${KB_FILE}?ref=${head}`,{headers:{Accept:'application/vnd.github.raw'}}))}catch(e){if(e.status!==404)throw e}
+    cur.items=cur.items||[];const extra=await mutate(cur)||{};cur.updatedAt=new Date().toISOString();cur.updatedBy=ME;
+    const tree=[...(files.adds||[]).map(f=>({path:f.path,mode:'100644',type:'blob',sha:f.sha})),...[...(files.dels||[]),...(extra.dels||[])].map(p=>({path:p,mode:'100644',type:'blob',sha:null})),
+      {path:KB_FILE,mode:'100644',type:'blob',content:JSON.stringify(await encObjK(KS,cur))}];
+    const nt=await gh(`/repos/${R0}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:c.tree.sha,tree})});
+    const nc=await gh(`/repos/${R0}/git/commits`,{method:'POST',body:JSON.stringify({message:msg,tree:nt.sha,parents:[head]})});
+    try{await gh(`/repos/${R0}/git/refs/heads/${br}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});KB=cur;await kbCacheIdx();return cur}
+    catch(e){if(e.status!==422)throw e} // มีคนบันทึกพร้อมกัน → อ่านใหม่แล้วลองอีกครั้ง
+  }
+  throw 'มีคนแก้คลังความรู้พร้อมกัน กรุณาลองใหม่';
+}
+/* ----- โหลดไฟล์: เครื่อง → หน้าเว็บ → GitHub (ไฟล์เพิ่งอัปโหลด หน้าเว็บยังไม่อัปเดต) ----- */
+async function kbFetch(it,prog){
+  try{const b=await idbGet(it.path);if(b)return b}catch(_){}
+  const read=async r=>{const tot=+r.headers.get('content-length')||it.esize||0;if(!r.body||!prog)return r.arrayBuffer();
+    const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;prog(n,tot)}
+    const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out.buffer};
+  try{const r=await fetch(it.path,{cache:'no-store'});if(r.ok)return await read(r)}catch(_){}
+  if(GH){try{const r=await fetch(`https://api.github.com/repos/${GH.repo.toLowerCase()}/contents/${it.path}`,{cache:'no-store',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github.raw'}});if(r.ok)return await read(r)}catch(_){}}
+  throw new Error(navigator.onLine===false?'ไม่มีอินเทอร์เน็ต และไฟล์นี้ยังไม่ได้เก็บไว้ในเครื่อง':'โหลดไฟล์ไม่ได้ ลองใหม่อีกครั้ง');
+}
+/* ----- หน้าคลังความรู้ ----- */
+const kbMainTypes=()=>{if(kbMT)return kbMT;const s=new Set();for(const fk of new Set([...MIDX.keys(),...DIDX.keys()])){const t=reqMainType(fk);if(t)s.add(t)}return kbMT=[...s].sort((a,b)=>a.localeCompare(b))};
+async function renderKB(){
+  if(!kbOn()){$('kbList').innerHTML=`<div class="rqempty"><div class="ic">🔒</div><b>${USERS&&canPlan()?'บัญชีนี้ยังไม่ได้รับกุญแจ Supervisor':'เฉพาะ Supervisor ขึ้นไป'}</b><span>คลังความรู้ล็อกด้วยกุญแจ Supervisor — ให้ Aether กด “ตั้งรหัสใหม่” ให้ หรือเข้าสู่ระบบใหม่</span></div>`;$('kbAdd').hidden=true;$('kbInfo').textContent='';$('kbCats').innerHTML='';return}
+  $('kbAdd').hidden=!GH;
+  if(!KB){$('kbList').innerHTML='<div class="rqempty"><b>กำลังโหลดคลังความรู้…</b></div>';await kbLoad()}
+  const items=KB.items,q=kbQ.trim().toLowerCase(),cats=[...new Set(items.map(i=>i.cat||'ไม่ระบุหมวด'))].sort((a,b)=>a.localeCompare(b));
+  if(kbCat&&!cats.includes(kbCat))kbCat='';
+  const hit=it=>!q||[it.title,it.desc,it.cat,it.name,(it.types||[]).join(' '),(it.codes||[]).join(' '),it.kind==='note'?it.body:''].join(' ').toLowerCase().includes(q);
+  const L=items.filter(it=>(!kbCat||(it.cat||'ไม่ระบุหมวด')===kbCat)&&hit(it)).sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+  $('kbCats').innerHTML=[['','ทั้งหมด',items.length],...cats.map(c=>[c,c,items.filter(i=>(i.cat||'ไม่ระบุหมวด')===c).length])].map(([k,t,n])=>`<button type="button" data-c="${esc(k)}" aria-pressed="${kbCat===k}">${esc(t)} <b>${n}</b></button>`).join('');
+  $('kbCats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{kbCat=b.dataset.c;renderKB()});
+  const off=items.filter(i=>kbOffKeys.has(i.path));
+  $('kbInfo').innerHTML=`${items.length} รายการ · ไฟล์รวม ${kbSize(items.reduce((a,i)=>a+(i.size||0),0))}${off.length?` · <span class="kbon">เก็บในเครื่อง ${off.length} ไฟล์ (${kbSize(off.reduce((a,i)=>a+(i.esize||i.size||0),0))})</span> <button type="button" class="lnk" id="kbOffClr">ลบไฟล์ในเครื่องทั้งหมด</button>`:''}${navigator.onLine===false?' · <b class="kboffl">ออฟไลน์</b>':''}`;
+  const c=$('kbOffClr');if(c)c.onclick=async()=>{for(const i of off)await idbDel(i.path);await kbOffRefresh();renderKB()};
+  $('kbList').innerHTML=L.length?L.map(it=>{const t=KB_T[kbType(it)];return `<article class="kbit" tabindex="0" role="button" data-id="${esc(it.id)}" aria-label="เปิด ${esc(it.title)}">
+      <div class="kbic ${t.c}">${t.t}</div>
+      <div class="kbmain"><b>${esc(it.title)}</b>
+        <div class="small">${esc(it.cat||'ไม่ระบุหมวด')}${it.kind==='note'?'':` · ${kbSize(it.size||0)}`} · อัปเดต ${fmtD(Date.parse(it.at))}${it.by?` โดย ${esc(it.by)}`:''}</div>
+        ${it.desc?`<div class="kbdesc">${esc(it.desc)}</div>`:''}
+        ${(it.types||[]).length||(it.codes||[]).length?`<div class="kbtags">${(it.types||[]).map(x=>`<span>${esc(x)}</span>`).join('')}${(it.codes||[]).map(x=>`<span class="mono">${esc(x)}</span>`).join('')}</div>`:''}</div>
+      <div class="kbst">${it.kind!=='note'&&kbOffKeys.has(it.path)?'<span class="kbon">✓ ในเครื่อง</span>':''}</div></article>`}).join('')
+    :`<div class="rqempty"><div class="ic">📚</div><b>${items.length?'ไม่พบรายการที่ค้นหา':'ยังไม่มีความรู้ในคลัง'}</b><span>${items.length?'ลองคำค้นอื่น หรือเลือกหมวด “ทั้งหมด”':GH?'กด “＋ เพิ่มความรู้” เพื่อเพิ่มคู่มือหรือบทความแรก':''}</span></div>`;
+  $('kbList').querySelectorAll('.kbit').forEach(a=>{a.onclick=()=>kbOpen(a.dataset.id);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();kbOpen(a.dataset.id)}}});
+}
+{let t;$('kbQ').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{kbQ=$('kbQ').value;renderKB()},150)})}
+addEventListener('online',()=>{if(!$('v-kb').hidden)renderKB()});addEventListener('offline',()=>{if(!$('v-kb').hidden)renderKB()});
+/* ----- ตัวอ่าน ----- */
+async function ensurePdfjs(){
+  if(!window.pdfjsLib)await withTimeout(loadScript(PDFJS+'build/pdf.min.js'),30000);
+  if(!ensurePdfjs.w){ensurePdfjs.w=await withTimeout(sriFetchURL([PDFJS+'build/pdf.worker.min.js','https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'],'pdf.worker.min.js'),45000);pdfjsLib.GlobalWorkerOptions.workerSrc=ensurePdfjs.w}
+}
+function kbClose(){if($('kbV').hidden)return;$('kbV').hidden=true;document.body.style.overflow='';
+  if(KBV){if(KBV.obs)KBV.obs.disconnect();if(KBV.url)URL.revokeObjectURL(KBV.url);if(KBV.pdf)KBV.pdf.destroy();}KBV=null;$('kbVB').innerHTML=''}
+async function kbOpen(id){
+  const it=KB&&KB.items.find(x=>x.id===id);if(!it)return;kbClose();
+  KBV={it,zoom:1};const B=$('kbVB'),ty=kbType(it);
+  $('kbVT').textContent=it.title;$('kbVS').textContent=[it.cat,it.kind==='note'?'บทความ':`${it.name} · ${kbSize(it.size||0)}`].filter(Boolean).join(' · ');
+  $('kbZoom').hidden=!(ty==='pdf'||ty==='img');$('kbOff').hidden=it.kind==='note';$('kbDl').hidden=it.kind==='note';$('kbEd').hidden=!GH;kbOffBtn();
+  $('kbV').hidden=false;document.body.style.overflow='hidden';$('kbVClose').focus({preventScroll:true});
+  if(it.kind==='note'){B.innerHTML=`<article class="kbnote">${kbNoteHTML(it.body||'')}</article>`;return}
+  B.innerHTML='<div class="kbload"><div class="bar"><i id="kbBar"></i></div><span id="kbLoadT">กำลังโหลดไฟล์…</span></div>';
+  try{
+    const enc=await kbFetch(it,(n,t)=>{const b=$('kbBar');if(b&&t)b.style.width=Math.min(100,n/t*100)+'%';const x=$('kbLoadT');if(x)x.textContent=`กำลังโหลดไฟล์… ${kbSize(n)}${t?' / '+kbSize(t):''}`});
+    if(!KBV||KBV.it!==it)return;KBV.enc=enc;$('kbLoadT').textContent='กำลังถอดรหัส…';
+    const bytes=await kbDecrypt(enc,it.cek);if(!KBV||KBV.it!==it)return;KBV.bytes=bytes;
+    if(ty==='pdf')await kbPdf(bytes,B);
+    else if(ty==='img'){KBV.url=URL.createObjectURL(new Blob([bytes],{type:it.mime||'image/jpeg'}));B.innerHTML=`<div class="kbimg"><img src="${KBV.url}" alt="${esc(it.title)}"></div>`;kbZoomApply()}
+    else if(ty==='vid'){KBV.url=URL.createObjectURL(new Blob([bytes],{type:it.mime||'video/mp4'}));B.innerHTML=`<video class="kbvid" controls playsinline src="${KBV.url}"></video>`}
+    else if(ty==='xls')kbXls(bytes,B);
+    else B.innerHTML=`<div class="rqempty"><div class="ic">📄</div><b>${esc(it.name)}</b><span>ไฟล์ชนิดนี้เปิดในแอปไม่ได้ — กด “ดาวน์โหลด” เพื่อเปิดด้วยแอปในเครื่อง</span><button type="button" class="cta" id="kbDl2">ดาวน์โหลด / เปิดไฟล์</button></div>`;
+    const d2=$('kbDl2');if(d2)d2.onclick=kbDownload;
+  }catch(e){console.error(e);if(KBV&&KBV.it===it)B.innerHTML=`<div class="rqempty"><div class="ic">⚠️</div><b>เปิดไฟล์ไม่ได้</b><span>${esc(e.message||String(e))}</span></div>`}
+}
+async function kbPdf(bytes,B){
+  B.querySelector('#kbLoadT').textContent='กำลังเตรียมตัวอ่าน PDF…';await ensurePdfjs();
+  const pdf=await pdfjsLib.getDocument({data:bytes.slice(),isEvalSupported:false,cMapUrl:PDFJS+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS+'standard_fonts/'}).promise;
+  if(!KBV)return pdf.destroy();KBV.pdf=pdf;const v1=(await pdf.getPage(1)).getViewport({scale:1});
+  B.innerHTML=`<div class="kbpginfo" id="kbPgI">หน้า 1 / ${pdf.numPages}</div><div class="kbpages" id="kbPages">${Array.from({length:pdf.numPages},(_,i)=>`<div class="kbpg" data-n="${i+1}" style="aspect-ratio:${v1.width}/${v1.height}"></div>`).join('')}</div>`;
+  kbZoomApply();
+  const obs=new IntersectionObserver(es=>{for(const e of es){const d=e.target;if(e.isIntersecting)kbRenderPage(d);else if(d.dataset.r){d.innerHTML='';delete d.dataset.r}}},{root:B,rootMargin:'1200px 0px'});
+  KBV.obs=obs;B.querySelectorAll('.kbpg').forEach(d=>obs.observe(d));
+  B.onscroll=()=>{const ps=B.querySelectorAll('.kbpg'),top=B.getBoundingClientRect().top+60;let n=1;for(const p of ps){if(p.getBoundingClientRect().top<=top)n=+p.dataset.n;else break}const i=$('kbPgI');if(i)i.textContent=`หน้า ${n} / ${pdf.numPages}`};
+}
+async function kbRenderPage(d){
+  if(!KBV||!KBV.pdf||d.dataset.r)return;d.dataset.r='1';const z=KBV.zoom;
+  try{const pg=await KBV.pdf.getPage(+d.dataset.n),v=pg.getViewport({scale:1}),w=d.clientWidth||600,dpr=Math.min(2,window.devicePixelRatio||1),sc=Math.min(w*dpr/v.width,Math.sqrt(16e6/(v.width*v.height))),vp=pg.getViewport({scale:sc});
+    if(!KBV||KBV.zoom!==z||!d.dataset.r)return;
+    d.style.aspectRatio=`${v.width}/${v.height}`;const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;if(!d.dataset.r||!KBV||KBV.zoom!==z)return;d.innerHTML='';d.appendChild(c)}
+  catch(e){d.innerHTML=`<span class="small">แสดงหน้านี้ไม่ได้</span>`}
+}
+function kbZoomApply(){if(!KBV)return;$('kbZv').textContent=Math.round(KBV.zoom*100)+'%';const P=$('kbPages');
+  if(P){P.style.setProperty('--kbw',(KBV.zoom*100)+'%');P.querySelectorAll('.kbpg').forEach(d=>{d.innerHTML='';delete d.dataset.r});if(KBV.obs){KBV.obs.disconnect();P.querySelectorAll('.kbpg').forEach(d=>KBV.obs.observe(d))}}
+  const I=$('kbVB').querySelector('.kbimg img');if(I)I.style.width=(KBV.zoom*100)+'%'}
+$('kbZi').onclick=()=>{if(KBV){KBV.zoom=Math.min(4,+(KBV.zoom*1.25).toFixed(2));kbZoomApply()}};
+$('kbZo').onclick=()=>{if(KBV){KBV.zoom=Math.max(.5,+(KBV.zoom/1.25).toFixed(2));kbZoomApply()}};
+$('kbZf').onclick=()=>{if(KBV){KBV.zoom=1;kbZoomApply()}};
+function kbXls(bytes,B){
+  if(typeof XLSX==='undefined'){B.innerHTML='<div class="rqempty"><b>ยังโหลดตัวอ่าน Excel ไม่ได้</b><span>กด “ดาวน์โหลด” เพื่อเปิดด้วยแอปในเครื่อง</span></div>';return}
+  const wb=XLSX.read(bytes,{type:'array'});
+  B.innerHTML=`<div class="kbxls">${wb.SheetNames.length>1?`<div class="rqcf">${wb.SheetNames.map((n,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===0}">${esc(n)}</button>`).join('')}</div>`:''}<div class="tbl" id="kbXT"></div></div>`;
+  const show=i=>{const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[i]],{header:1,defval:''}).slice(0,3000);
+    $('kbXT').innerHTML=rows.length?`<table class="mt kbxt"><tbody>${rows.map((r,j)=>`<tr>${r.map(c=>j===0?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<div class="small">ชีตนี้ว่าง</div>';
+    B.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i))};
+  B.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>show(+b.dataset.s));show(0);
+}
+function kbNoteHTML(t){ // บทความ: # หัวข้อ · - รายการ · ลิงก์ http(s) กดได้
+  const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  const out=[];let ul=null;
+  for(const raw of String(t).split(/\r?\n/)){const l=raw.trimEnd();
+    if(/^\s*[-*•]\s+/.test(l)){if(!ul){ul=[];out.push(ul)}ul.push(`<li>${inl(l.replace(/^\s*[-*•]\s+/,''))}</li>`);continue}ul=null;
+    if(/^#{1,3}\s+/.test(l))out.push(`<h3>${inl(l.replace(/^#{1,3}\s+/,''))}</h3>`);else if(l.trim())out.push(`<p>${inl(l)}</p>`)}
+  return out.map(x=>Array.isArray(x)?`<ul>${x.join('')}</ul>`:x).join('')||'<p class="small">(ว่าง)</p>'}
+async function kbDownload(){if(!KBV||!KBV.bytes)return;const it=KBV.it,u=URL.createObjectURL(new Blob([KBV.bytes],{type:it.mime||'application/octet-stream'})),a=document.createElement('a');
+  a.href=u;a.download=it.name||'file';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function kbOffBtn(){const b=$('kbOff');if(!KBV||!b)return;const on=kbOffKeys.has(KBV.it.path);b.textContent=on?'✓ เก็บในเครื่องแล้ว':'⬇ เก็บไว้อ่านออฟไลน์';b.setAttribute('aria-pressed',on)}
+$('kbOff').onclick=async()=>{if(!KBV)return;const it=KBV.it,b=$('kbOff');
+  try{if(kbOffKeys.has(it.path)){await idbDel(it.path)}else{b.textContent='กำลังเก็บ…';const enc=KBV.enc||await kbFetch(it);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});await idbPut(it.path,enc)}
+    await kbOffRefresh();kbOffBtn();renderKB()}catch(e){b.textContent='เก็บไม่ได้ (พื้นที่ในเครื่องไม่พอ?)'}};
+$('kbDl').onclick=kbDownload;$('kbVClose').onclick=kbClose;
+$('kbEd').onclick=()=>{const it=KBV&&KBV.it;kbClose();if(it)kbForm(it)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('kbF').hidden)kbFormClose();else kbClose()}});
+/* ----- เพิ่ม / แก้ไข / ลบ ----- */
+function kbFormClose(){$('kbF').hidden=true;document.body.style.overflow=''}
+function kbForm(it){
+  kbEdit=it||null;kbFileSel=null;const note=it?it.kind==='note':false;
+  $('kbFT').textContent=it?'แก้ไขความรู้':'เพิ่มความรู้';$('kbKindF').checked=!note;$('kbKindN').checked=note;$('kbKindF').disabled=$('kbKindN').disabled=!!it;
+  $('kbTitle').value=it?it.title:'';$('kbCatI').value=it?it.cat||'':kbCat||'';$('kbDesc').value=it?it.desc||'':'';$('kbBody').value=it&&note?it.body||'':'';
+  $('kbCodes').value=it?(it.codes||[]).join(', '):'';$('kbFile').value='';$('kbFileI').textContent=it&&!note?`ไฟล์เดิม: ${it.name} (${kbSize(it.size||0)}) — เลือกไฟล์ใหม่ถ้าต้องการแทนที่`:'';
+  $('kbCatList').innerHTML=[...new Set((KB?KB.items:[]).map(i=>i.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
+  kbTypesSel=new Set(it?it.types||[]:[]);kbTypesRender();$('kbDel').hidden=!it;delete $('kbDel').dataset.sure;$('kbDel').textContent='ลบรายการนี้';
+  $('kbProg').hidden=true;say('kbFStatus','');kbKindSync();$('kbF').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('kbTitle').focus(),30);
+}
+let kbTypesSel=new Set();
+function kbTypesRender(){const q=($('kbTypeQ').value||'').toLowerCase(),all=kbMainTypes();
+  $('kbTypes').innerHTML=all.filter(t=>!q||t.toLowerCase().includes(q)||kbTypesSel.has(t)).map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${kbTypesSel.has(t)}">${esc(t)}</button>`).join('')||'<span class="small">ไม่พบ Main Type</span>';
+  $('kbTypes').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;kbTypesSel.has(t)?kbTypesSel.delete(t):kbTypesSel.add(t);b.setAttribute('aria-pressed',kbTypesSel.has(t));$('kbTypeN').textContent=kbTypesSel.size?`เลือก ${kbTypesSel.size}`:''});
+  $('kbTypeN').textContent=kbTypesSel.size?`เลือก ${kbTypesSel.size}`:''}
+$('kbTypeQ').addEventListener('input',kbTypesRender);
+function kbKindSync(){const n=$('kbKindN').checked;$('kbFileBox').hidden=n;$('kbBodyBox').hidden=!n}
+['kbKindF','kbKindN'].forEach(id=>$(id).addEventListener('change',kbKindSync));
+$('kbFile').addEventListener('change',()=>{const f=$('kbFile').files[0];kbFileSel=f||null;if(!f){$('kbFileI').textContent='';return}
+  $('kbFileI').innerHTML=`${esc(f.name)} · ${kbSize(f.size)}${f.size>KB_MAX?` <b class="bad">ใหญ่เกิน ${kbSize(KB_MAX)} — ลดขนาดหรือแบ่งไฟล์ก่อน</b>`:f.size>KB_BIG?' <span class="warn">ไฟล์ใหญ่ อัปโหลดและเปิดบนมือถือจะช้า</span>':''}`;
+  if(!$('kbTitle').value.trim())$('kbTitle').value=f.name.replace(/\.[^.]+$/,'')});
+$('kbAdd').onclick=()=>kbForm(null);$('kbFX').onclick=kbFormClose;$('kbF').addEventListener('click',e=>{if(e.target.id==='kbF')kbFormClose()});
+$('kbSave').onclick=async()=>{
+  const title=$('kbTitle').value.trim(),note=$('kbKindN').checked,f=kbFileSel,st=(m,c)=>say('kbFStatus',m,c||'');
+  if(!title){st('ใส่ชื่อก่อน','err');return}if(!GH||!KS){st('บัญชีนี้บันทึกไม่ได้ (ต้องมีกุญแจ Supervisor)','err');return}
+  if(!note&&!kbEdit&&!f){st('เลือกไฟล์ก่อน','err');return}
+  if(f&&KB&&KB.items.reduce((a,i)=>a+(i.id===(kbEdit&&kbEdit.id)?0:i.esize||i.size||0),0)+f.size>KB_TOTAL){st(`พื้นที่คลังความรู้ใกล้เต็ม (GitHub Pages รับได้ราว 1 GB ต่อเว็บ) — ลบไฟล์เก่าที่ไม่ใช้ หรือลดขนาดไฟล์ก่อน`,'err');return}if(f&&f.size>KB_MAX){st(`ไฟล์ใหญ่เกิน ${kbSize(KB_MAX)}`,'err');return}
+  const meta={title,cat:$('kbCatI').value.trim(),desc:$('kbDesc').value.trim(),types:[...kbTypesSel],codes:$('kbCodes').value.split(/[,\s]+/).map(s=>norm(s)).filter(Boolean)};
+  const id=kbEdit?kbEdit.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  $('kbSave').disabled=true;$('kbProg').hidden=false;$('kbProgI').style.width='5%';
+  try{
+    let fileF=null,adds=[];
+    if(f){st('กำลังอ่านและเข้ารหัสไฟล์…');const e=await kbEncrypt(new Uint8Array(await f.arrayBuffer()));$('kbProgI').style.width='30%';
+      const ver=(kbEdit&&kbEdit.ver||0)+1,path=`kb/${id}-${ver}.bin`;st(`กำลังอัปโหลด ${kbSize(e.data.length)}… (ไฟล์ใหญ่อาจใช้เวลาหลายนาที อย่าปิดหน้านี้)`);
+      const sha=await kbUploadBlob(e.data);adds=[{path,sha}];$('kbProgI').style.width='85%';
+      fileF={kind:'file',name:f.name,mime:f.type||'',size:f.size,esize:e.data.length,path,cek:e.cek,ver}}
+    st('กำลังบันทึกสารบัญ…');const oldPath=kbEdit&&kbEdit.path;
+    await kbCommit(async idx=>{const i=idx.items.findIndex(x=>x.id===id),base=i>=0?idx.items[i]:{id,kind:note?'note':'file'};
+      const it={...base,...meta,...(fileF||{}),...(note?{kind:'note',body:$('kbBody').value}:{}),at:new Date().toISOString(),by:ME};
+      if(i>=0)idx.items[i]=it;else idx.items.push(it);return {dels:fileF&&i>=0&&base.path&&base.path!==fileF.path?[base.path]:[]}},{adds},`${kbEdit?'แก้ไข':'เพิ่ม'}คลังความรู้: ${title} โดย ${ME}`);
+    if(fileF&&oldPath&&oldPath!==fileF.path)try{await idbDel(oldPath)}catch(_){}
+    $('kbProgI').style.width='100%';await kbOffRefresh();kbFormClose();renderKB();say('kbStatus',`✓ บันทึก “${title}” แล้ว (Supervisor คนอื่นเห็นภายใน 1–2 นาที)`,'good');
+  }catch(e){console.error(e);st(typeof e==='string'?e:ghErr(e),'err')}finally{$('kbSave').disabled=false}
+};
+$('kbDel').onclick=async()=>{const b=$('kbDel'),it=kbEdit;if(!it)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อยืนยันการลบ';return}
+  b.disabled=true;try{await kbCommit(async idx=>{idx.items=idx.items.filter(x=>x.id!==it.id);return {dels:it.path?[it.path]:[]}},{},`ลบคลังความรู้: ${it.title} โดย ${ME}`);
+    if(it.path)try{await idbDel(it.path)}catch(_){}await kbOffRefresh();kbFormClose();renderKB();say('kbStatus',`ลบ “${it.title}” แล้ว`,'good')}
+  catch(e){say('kbFStatus',typeof e==='string'?e:ghErr(e),'err')}finally{b.disabled=false}};
+/* ----- คู่มือที่เกี่ยวข้องบนการ์ดเครื่องจักร ----- */
+async function kbCardFill(fk,code){
+  const box=$('kbRel');if(!box||!kbOn())return;await kbLoad();if(!KB||$('kbRel')!==box)return;
+  const mt=reqMainType(fk),c=norm(code),L=KB.items.filter(it=>(mt&&(it.types||[]).includes(mt))||(it.codes||[]).some(x=>x===c||fkey(x)===fk));
+  if(!L.length){box.hidden=true;return}
+  box.innerHTML=`<span class="kbrl">📚 คู่มือที่เกี่ยวข้อง</span>${L.slice(0,8).map(it=>`<button type="button" class="kbchip" data-id="${esc(it.id)}"><span class="kbic sm ${KB_T[kbType(it)].c}">${KB_T[kbType(it)].t}</span>${esc(it.title)}</button>`).join('')}${L.length>8?`<span class="small">+${L.length-8}</span>`:''}`;
+  box.hidden=false;box.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>kbOpen(b.dataset.id));
+}
+
 function useSysToken(){if(SYS&&!(GH&&GH.manual))GH={token:SYS.token,repo:SYS.repo,login:ME,sys:true}}
 async function startApp(){
   $('gate').hidden=true;$('app').hidden=false;
@@ -3380,6 +3696,7 @@ async function splitRotate(){
   if(mT===SYS.token||RQ&&mT===RQ.token){err('ต้องเป็น token ใหม่ที่ไม่เคยใช้');return}
   $('spRot').disabled=true;say('spStatus','กำลังตรวจ token…');
   try{const c=await splitCheck(mT,SYS.repo);if(!c.ok||!c.push)throw 'token ใหม่เขียน repo หลักไม่ได้ — ตรวจว่าเลือก repo นี้และตั้ง Contents เป็น Read and write';
+    let kbPlain=null;try{kbPlain=await decObjK(KS,await gh(`/repos/${SYS.repo}/contents/${KB_FILE}`,{headers:{Accept:'application/vnd.github.raw'}}))}catch(e){if(e.status!==404)throw 'เปิดสารบัญคลังความรู้ไม่ได้ — ยังไม่ได้หมุนกุญแจ ลองใหม่อีกครั้ง'}
     say('spStatus','กำลังสร้างกุญแจใหม่และส่งให้ผู้ที่ยังมีสิทธิ์…');
     const ksRaw=crypto.getRandomValues(new Uint8Array(32)),ks=await ksImport(ksRaw),sysKP=await kpNew();let n=0;
     await mutateUsers(async U=>{
@@ -3388,6 +3705,8 @@ async function splitRotate(){
       U.spk=sysKP.pub;U.ssk=await aesEnc(ks,sysKP.pkcs8);U.split={...(U.split||{}),rot:new Date().toISOString(),rotBy:ME};
     },'หมุนกุญแจ Supervisor');
     KS=ks;sessPatch({ks:b64e(ksRaw)});await computeRoles();GH={token:SYS.token,repo:SYS.repo,login:ME,sys:true};
+    if(kbPlain){say('spStatus','กำลังเข้ารหัสสารบัญคลังความรู้ด้วยกุญแจใหม่…','');let ok=0;
+      for(let a=0;a<3&&!ok;a++){try{await ghPut(KB_FILE,JSON.stringify(await encObjK(ks,kbPlain)),'หมุนกุญแจ Supervisor · คลังความรู้');ok=1}catch(e){if(a===2)throw e}}KB=kbPlain;kbCacheIdx()}
     if(USERS.split&&USERS.split.dl){say('spStatus','กำลังเข้ารหัสไฟล์ฉบับเต็มด้วยกุญแจใหม่…','');await ensureFull();await writeSupFiles(ks,'หมุนกุญแจ Supervisor')}
     await renderUsers();
     say('spStatus',`✓ หมุนกุญแจแล้ว ส่งกุญแจใหม่ให้ ${n} คน — ไปที่ GitHub แล้ว Revoke token หลักตัวก่อนทันที (คนอื่นที่เปิดแอปค้างไว้จะถูกให้ล็อกอินใหม่ 1 ครั้ง)`,'good');
@@ -3517,6 +3836,7 @@ $('syssave').onclick=async()=>{
 };
 
 /* ---------- start ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{
   try{const g=ss.get(GKEY);if(g)GH=JSON.parse(g)}catch(e){}
   USERS=await fetchUsers();
