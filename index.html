@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fMJTlClE68U0eu8UB1mwTDG4WRTf3mDEx/WaSdmjAjs=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lgqDX5JNjEZJZO5CpLe3MfKXbgHYxISqdy3HqYMXYXM=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:0;padding-bottom:0}body{margin:0;font-size:14px}img{max-width:100%}html,body{min-height:100%}</style>
@@ -547,7 +547,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
 .kbrel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;margin:0 0 4px;border:1px dashed var(--line);border-radius:12px}
 .kbrl{font-weight:700;font-size:14px;margin-right:2px}.kbchip{font:inherit;font-size:13px;font-weight:600;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer;display:inline-flex;align-items:center;max-width:100%;text-align:left}
 .kbchip:hover{border-color:var(--accent)}
-.kbv{position:fixed;inset:0;z-index:80;background:var(--bg,#f4f5f8);display:flex;flex-direction:column}
+.kbv{position:fixed;inset:0;z-index:80;background:var(--bg,#f4f5f8);display:flex;flex-direction:column;touch-action:pan-x pan-y}
 .kbvh{display:flex;align-items:center;gap:10px;padding:10px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(100deg,var(--navy),var(--navy-2));color:#fff}
 .kbvx{background:rgba(255,255,255,.14);border:0;color:#fff;font:inherit;font-weight:700;font-size:16px;padding:8px 12px;border-radius:10px;cursor:pointer;flex:none}
 .kbvt{min-width:0;flex:1;display:flex;flex-direction:column}.kbvt b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kbvt .small{color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -555,11 +555,11 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
 .kbva{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
 .kbva .btn[aria-pressed=true]{color:var(--ok);border-color:var(--ok)}
 .kbvb{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;position:relative}
-.kbpages{--kbw:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 8px 40px}
-.kbpg{width:min(var(--kbw),calc(900px * var(--kbw) / 100%));width:calc(min(100%,900px) * var(--kbw) / 100%);max-width:none;background:#fff;box-shadow:0 2px 10px -4px rgba(0,0,0,.35);flex:none}
+.kbpages{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 8px 60px;width:max-content;min-width:100%;box-sizing:border-box;transform-origin:0 0}
+.kbpg{width:var(--kbpw,100%);background:#fff;box-shadow:0 2px 10px -4px rgba(0,0,0,.35);flex:none}
 .kbpg canvas{width:100%;height:auto;display:block}
-.kbpginfo{position:sticky;top:8px;z-index:2;margin:8px auto 0;width:max-content;background:rgba(10,16,32,.7);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
-.kbimg{padding:12px;text-align:center}.kbimg img{width:100%;max-width:none;height:auto}
+.kbpginfo{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;background:rgba(10,16,32,.72);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px;pointer-events:none}
+.kbimg{padding:12px;text-align:center;width:max-content;min-width:100%;box-sizing:border-box;transform-origin:0 0}.kbimg img{max-width:none;height:auto;display:inline-block}
 .kbvid{display:block;width:100%;max-height:100%;background:#000}
 .kbnote{max-width:760px;margin:0 auto;padding:18px 18px 60px;font-size:16px;line-height:1.7;background:var(--surface);min-height:100%}.kbnote h3{margin:18px 0 6px}.kbnote ul{padding-left:22px}
 .kbxls{padding:12px}.kbxt th,.kbxt td{white-space:nowrap}
@@ -948,6 +948,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   </div>
   <div class="kbva"><button type="button" class="btn ghost sm" id="kbOff" aria-pressed="false">⬇ เก็บไว้อ่านออฟไลน์</button><button type="button" class="btn ghost sm" id="kbDl">ดาวน์โหลด</button><button type="button" class="btn ghost sm" id="kbEd">แก้ไข</button></div>
   <div class="kbvb" id="kbVB"></div>
+  <div class="kbpginfo" id="kbPgI" hidden></div>
 </div>
 <div class="modal" id="kbF" hidden role="dialog" aria-modal="true" aria-labelledby="kbFT">
   <div class="mcard wide kbfc">
@@ -2616,7 +2617,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=63;
+const APP_VER=64;
 {const hd=document.querySelector('header.top'),set=()=>document.documentElement.style.setProperty('--hdr',(window.innerWidth>760?hd.offsetHeight:0)+'px');
   if(window.ResizeObserver)new ResizeObserver(set).observe(hd);addEventListener('resize',set);set()}; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
@@ -3273,7 +3274,7 @@ async function ensurePdfjs(){
   if(!window.pdfjsLib)await withTimeout(loadScript(PDFJS+'build/pdf.min.js'),30000);
   if(!ensurePdfjs.w){ensurePdfjs.w=await withTimeout(sriFetchURL([PDFJS+'build/pdf.worker.min.js','https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'],'pdf.worker.min.js'),45000);pdfjsLib.GlobalWorkerOptions.workerSrc=ensurePdfjs.w}
 }
-function kbClose(){if($('kbV').hidden)return;$('kbV').hidden=true;document.body.style.overflow='';
+function kbClose(){if($('kbV').hidden)return;$('kbV').hidden=true;$('kbPgI').hidden=true;document.body.style.overflow='';
   if(KBV){if(KBV.obs)KBV.obs.disconnect();if(KBV.url)URL.revokeObjectURL(KBV.url);if(KBV.pdf)KBV.pdf.destroy();}KBV=null;$('kbVB').innerHTML=''}
 async function kbOpen(id){
   const it=KB&&KB.items.find(x=>x.id===id);if(!it)return;kbClose();
@@ -3299,26 +3300,72 @@ async function kbPdf(bytes,B){
   B.querySelector('#kbLoadT').textContent='กำลังเตรียมตัวอ่าน PDF…';await ensurePdfjs();
   const pdf=await pdfjsLib.getDocument({data:bytes.slice(),isEvalSupported:false,cMapUrl:PDFJS+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS+'standard_fonts/'}).promise;
   if(!KBV)return pdf.destroy();KBV.pdf=pdf;const v1=(await pdf.getPage(1)).getViewport({scale:1});
-  B.innerHTML=`<div class="kbpginfo" id="kbPgI">หน้า 1 / ${pdf.numPages}</div><div class="kbpages" id="kbPages">${Array.from({length:pdf.numPages},(_,i)=>`<div class="kbpg" data-n="${i+1}" style="aspect-ratio:${v1.width}/${v1.height}"></div>`).join('')}</div>`;
-  kbZoomApply();
-  const obs=new IntersectionObserver(es=>{for(const e of es){const d=e.target;if(e.isIntersecting)kbRenderPage(d);else if(d.dataset.r){d.innerHTML='';delete d.dataset.r}}},{root:B,rootMargin:'1200px 0px'});
+  const I=$('kbPgI');I.textContent=`หน้า 1 / ${pdf.numPages}`;I.hidden=false;
+  B.innerHTML=`<div class="kbpages" id="kbPages">${Array.from({length:pdf.numPages},(_,i)=>`<div class="kbpg" data-n="${i+1}" style="aspect-ratio:${v1.width}/${v1.height}"></div>`).join('')}</div>`;
+  kbLayout();
+  const obs=new IntersectionObserver(es=>{for(const e of es){const d=e.target;d.dataset.vis=e.isIntersecting?'1':'';if(e.isIntersecting)kbRenderPage(d);else if(d.dataset.r||d.firstChild){d.innerHTML='';delete d.dataset.r}}},{root:B,rootMargin:'900px 600px'});
   KBV.obs=obs;B.querySelectorAll('.kbpg').forEach(d=>obs.observe(d));
-  B.onscroll=()=>{const ps=B.querySelectorAll('.kbpg'),top=B.getBoundingClientRect().top+60;let n=1;for(const p of ps){if(p.getBoundingClientRect().top<=top)n=+p.dataset.n;else break}const i=$('kbPgI');if(i)i.textContent=`หน้า ${n} / ${pdf.numPages}`};
+  B.onscroll=()=>{const ps=B.querySelectorAll('.kbpg'),top=B.getBoundingClientRect().top+B.clientHeight*.4;let n=1;for(const p of ps){if(p.getBoundingClientRect().top<=top)n=+p.dataset.n;else break}const i=$('kbPgI');if(i)i.textContent=`หน้า ${n} / ${pdf.numPages}`};
 }
 async function kbRenderPage(d){
   if(!KBV||!KBV.pdf||d.dataset.r)return;d.dataset.r='1';const z=KBV.zoom;
-  try{const pg=await KBV.pdf.getPage(+d.dataset.n),v=pg.getViewport({scale:1}),w=d.clientWidth||600,dpr=Math.min(2,window.devicePixelRatio||1),sc=Math.min(w*dpr/v.width,Math.sqrt(16e6/(v.width*v.height))),vp=pg.getViewport({scale:sc});
+  try{const pg=await KBV.pdf.getPage(+d.dataset.n),v=pg.getViewport({scale:1}),w=d.clientWidth||600,dpr=Math.min(3,window.devicePixelRatio||1),sc=Math.min(w*dpr/v.width,Math.sqrt(12e6/(v.width*v.height))),vp=pg.getViewport({scale:sc});
     if(!KBV||KBV.zoom!==z||!d.dataset.r)return;
     d.style.aspectRatio=`${v.width}/${v.height}`;const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
-    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;if(!d.dataset.r||!KBV||KBV.zoom!==z)return;d.innerHTML='';d.appendChild(c)}
+    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;if(!d.dataset.r||!KBV||KBV.zoom!==z)return;d.replaceChildren(c)}
   catch(e){d.innerHTML=`<span class="small">แสดงหน้านี้ไม่ได้</span>`}
 }
-function kbZoomApply(){if(!KBV)return;$('kbZv').textContent=Math.round(KBV.zoom*100)+'%';const P=$('kbPages');
-  if(P){P.style.setProperty('--kbw',(KBV.zoom*100)+'%');P.querySelectorAll('.kbpg').forEach(d=>{d.innerHTML='';delete d.dataset.r});if(KBV.obs){KBV.obs.disconnect();P.querySelectorAll('.kbpg').forEach(d=>KBV.obs.observe(d))}}
-  const I=$('kbVB').querySelector('.kbimg img');if(I)I.style.width=(KBV.zoom*100)+'%'}
-$('kbZi').onclick=()=>{if(KBV){KBV.zoom=Math.min(4,+(KBV.zoom*1.25).toFixed(2));kbZoomApply()}};
-$('kbZo').onclick=()=>{if(KBV){KBV.zoom=Math.max(.5,+(KBV.zoom/1.25).toFixed(2));kbZoomApply()}};
-$('kbZf').onclick=()=>{if(KBV){KBV.zoom=1;kbZoomApply()}};
+/* ----- ซูม: ปุ่ม / Ctrl+สกอเมาส์ / ถ่างนิ้ว / แตะ 2 ครั้ง → ซูมของแอปเอง แล้ววาดใหม่ที่ความละเอียดใหม่ (ไม่ใช่ขยายภาพเดิมจนแตก) ----- */
+const KB_ZMIN=.5,KB_ZMAX=5;
+const kbZoomable=()=>!!(KBV&&($('kbPages')||$('kbVB').querySelector('.kbimg img')));
+const kbZT=()=>$('kbPages')||$('kbVB').querySelector('.kbimg');
+function kbLayout(){if(!KBV)return;const B=$('kbVB'),P=$('kbPages'),I=B.querySelector('.kbimg img');$('kbZv').textContent=Math.round(KBV.zoom*100)+'%';
+  if(P)P.style.setProperty('--kbpw',Math.round(Math.max(200,Math.min(B.clientWidth-16,900))*KBV.zoom)+'px');
+  if(I)I.style.width=Math.round(Math.max(100,B.clientWidth-24)*KBV.zoom)+'px'}
+let kbRrT=0;
+function kbRerender(now){clearTimeout(kbRrT);kbRrT=setTimeout(()=>{if(!KBV||!KBV.pdf)return;const P=$('kbPages');if(!P)return;
+  P.querySelectorAll('.kbpg').forEach(d=>{if(d.dataset.vis){delete d.dataset.r;kbRenderPage(d)}})},now?0:220)}
+function kbSetZoom(z,ax,ay){ // ax,ay = จุดที่ซูมเข้าหา (พิกัดในกรอบอ่าน) ให้จุดนั้นอยู่กับที่
+  if(!KBV)return;const B=$('kbVB');z=Math.max(KB_ZMIN,Math.min(KB_ZMAX,+z.toFixed(3)));const o=KBV.zoom;if(Math.abs(z-o)<.002)return;
+  if(ax==null){ax=B.clientWidth/2;ay=B.clientHeight/2}
+  const T=kbZT(),ox=T?T.offsetLeft:0,oy=T?T.offsetTop:0,cx=B.scrollLeft+ax-ox,cy=B.scrollTop+ay-oy;
+  KBV.zoom=z;kbLayout();const r=z/o;B.scrollLeft=cx*r+ox-ax;B.scrollTop=cy*r+oy-ay;kbRerender();
+}
+const kbZoomApply=()=>{kbLayout();kbRerender(1)};
+$('kbZi').onclick=()=>kbSetZoom(KBV?KBV.zoom*1.25:1);
+$('kbZo').onclick=()=>kbSetZoom(KBV?KBV.zoom/1.25:1);
+$('kbZf').onclick=()=>{if(KBV){kbSetZoom(1);$('kbVB').scrollLeft=0}};
+{const B=$('kbVB'),V=$('kbV');
+  // Ctrl + สกอเมาส์ / ถ่างทัชแพด (เบราว์เซอร์ส่งมาเป็น ctrl+wheel)
+  V.addEventListener('wheel',e=>{if((!e.ctrlKey&&!e.metaKey)||!kbZoomable())return;e.preventDefault();
+    const r=B.getBoundingClientRect(),dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1);
+    kbSetZoom(KBV.zoom*Math.exp(-Math.max(-60,Math.min(60,dy))*.004),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  // ถ่างนิ้วบนมือถือ: ระหว่างถ่างใช้ภาพเดิมขยายชั่วคราว ปล่อยนิ้วแล้ววาดใหม่ให้คม
+  let pin=null,tap=null;
+  const ctr=(a,b)=>{const r=B.getBoundingClientRect();return {x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top}};
+  B.addEventListener('touchstart',e=>{
+    if(e.touches.length===2&&kbZoomable()){e.preventDefault();const [a,b]=e.touches,c=ctr(a,b),T=kbZT();
+      pin={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,x:c.x,y:c.y,s:1,T};
+      T.style.transformOrigin=`${B.scrollLeft+c.x-T.offsetLeft}px ${B.scrollTop+c.y-T.offsetTop}px`;T.style.willChange='transform'}
+  },{passive:false});
+  B.addEventListener('touchmove',e=>{if(!pin||e.touches.length<2)return;e.preventDefault();const [a,b]=e.touches;
+    pin.s=Math.max(KB_ZMIN/KBV.zoom,Math.min(KB_ZMAX/KBV.zoom,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pin.d));pin.T.style.transform=`scale(${pin.s})`},{passive:false});
+  const pinEnd=()=>{if(!pin)return;const p=pin;pin=null;p.T.style.transform='';p.T.style.willChange='';p.T.style.transformOrigin='';if(KBV)kbSetZoom(KBV.zoom*p.s,p.x,p.y)};
+  B.addEventListener('touchend',e=>{
+    if(pin){if(e.touches.length<2)pinEnd();tap=null;return}
+    if(e.touches.length||e.changedTouches.length!==1||!kbZoomable())return; // แตะ 2 ครั้ง = ซูม 2 เท่า / กลับพอดีจอ
+    const t=e.changedTouches[0],r=B.getBoundingClientRect(),now=Date.now(),x=t.clientX-r.left,y=t.clientY-r.top;
+    if(tap&&now-tap.t<320&&Math.hypot(x-tap.x,y-tap.y)<30){e.preventDefault();tap=null;kbSetZoom(KBV.zoom<1.6?2.2:1,x,y)}else tap={t:now,x,y}},{passive:false});
+  B.addEventListener('touchcancel',pinEnd);
+  B.addEventListener('dblclick',e=>{if(!kbZoomable())return;const r=B.getBoundingClientRect();kbSetZoom(KBV.zoom<1.6?2.2:1,e.clientX-r.left,e.clientY-r.top)});
+  // Safari (iPhone/iPad): กันไม่ให้ระบบซูมทั้งหน้าเองตอนเปิดตัวอ่าน
+  for(const ev of ['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>{if(!V.hidden)e.preventDefault()},{passive:false});
+  // Ctrl + / Ctrl - / Ctrl 0
+  document.addEventListener('keydown',e=>{if(V.hidden||!(e.ctrlKey||e.metaKey)||!kbZoomable())return;
+    if(e.key==='+'||e.key==='='){e.preventDefault();kbSetZoom(KBV.zoom*1.25)}else if(e.key==='-'||e.key==='_'){e.preventDefault();kbSetZoom(KBV.zoom/1.25)}else if(e.key==='0'){e.preventDefault();kbSetZoom(1)}});
+  // หมุนจอ / เปลี่ยนขนาดหน้าต่าง / ซูมเบราว์เซอร์จากเมนู → วาดใหม่ให้พอดีความละเอียดจอ
+  let rz=0;addEventListener('resize',()=>{if(V.hidden)return;clearTimeout(rz);rz=setTimeout(()=>{kbLayout();kbRerender(1)},200)});
+}
 function kbXls(bytes,B){
   if(typeof XLSX==='undefined'){B.innerHTML='<div class="rqempty"><b>ยังโหลดตัวอ่าน Excel ไม่ได้</b><span>กด “ดาวน์โหลด” เพื่อเปิดด้วยแอปในเครื่อง</span></div>';return}
   const wb=XLSX.read(bytes,{type:'array'});
