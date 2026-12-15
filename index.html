@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lgqDX5JNjEZJZO5CpLe3MfKXbgHYxISqdy3HqYMXYXM=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vE9PKJUi7BKmFdEsBYCZKO1lzV9YssqkXP/pXxS9muQ=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:0;padding-bottom:0}body{margin:0;font-size:14px}img{max-width:100%}html,body{min-height:100%}</style>
@@ -2617,7 +2617,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=64;
+const APP_VER=65;
 {const hd=document.querySelector('header.top'),set=()=>document.documentElement.style.setProperty('--hdr',(window.innerWidth>760?hd.offsetHeight:0)+'px');
   if(window.ResizeObserver)new ResizeObserver(set).observe(hd);addEventListener('resize',set);set()}; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
@@ -3179,7 +3179,7 @@ function applyRoleUI(){
 /* ---------- คลังความรู้ (เฉพาะ Supervisor ขึ้นไป) ----------
    ไฟล์แต่ละไฟล์เข้ารหัสด้วยกุญแจสุ่มของตัวเอง (kb/<id>-<ver>.bin) · สารบัญ kb.s.enc.json (ชื่อ หมวด กุญแจไฟล์) ล็อกด้วยกุญแจ Supervisor
    หมุนกุญแจ Supervisor → เข้ารหัสสารบัญใหม่อย่างเดียว ไฟล์ไม่ต้องอัปโหลดใหม่ */
-const KB_FILE='kb.s.enc.json',KB_TOTAL=850*1024*1024,KB_MAX=45*1024*1024,KB_BIG=20*1024*1024,KB_IDX='kb-idx';
+const KB_FILE='kb.s.enc.json',KB_TOTAL=850*1024*1024,KB_MAX=90*1024*1024,KB_BIG=25*1024*1024,KB_PART=12*1024*1024,KB_IDX='kb-idx';
 const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
 let KB=null,kbQ='',kbCat='',KBV=null,kbEdit=null,kbFileSel=null,kbMT=null,kbOffKeys=new Set();
 const kbOn=()=>!!(USERS&&KS&&splitOn()&&canPlan());
@@ -3216,7 +3216,11 @@ async function kbLoad(force){
   await kbOffRefresh();return KB;
 }
 async function kbCacheIdx(){try{ls.set(KB_IDX,JSON.stringify(await encObjK(KS,KB)))}catch(_){}}
-async function kbUploadBlob(data){const b=await gh(`/repos/${GH.repo}/git/blobs`,{method:'POST',body:JSON.stringify({content:b64e(data),encoding:'base64'})});return b.sha}
+async function kbUploadBlob(data){
+  for(let a=0;;a++){try{const b=await gh(`/repos/${GH.repo}/git/blobs`,{method:'POST',body:JSON.stringify({content:b64e(data),encoding:'base64'})});return b.sha}
+    catch(e){if(a>=2||e.status===403||e.status===404||e.rl)throw e;await new Promise(r=>setTimeout(r,1500*(a+1)))}}}
+// ไฟล์ใหญ่เก็บเป็นหลายส่วน: kb/<id>-<ver>.p0.bin, .p1.bin … (it.path ยังใช้เป็นชื่ออ้างอิงตอนเก็บในเครื่อง)
+const kbPaths=it=>it.parts?Array.from({length:it.parts},(_,i)=>it.path.replace(/\.bin$/,`.p${i}.bin`)):it.path?[it.path]:[];
 async function kbCommit(mutate,files,msg){ // แก้สารบัญ + เพิ่ม/ลบไฟล์ ใน commit เดียว (ไม่มีสถานะครึ่งๆ กลางๆ)
   const R0=GH.repo,rp=await gh('/repos/'+R0),br=rp.default_branch||'main';
   for(let a=0;a<3;a++){
@@ -3235,11 +3239,17 @@ async function kbCommit(mutate,files,msg){ // แก้สารบัญ + เ�
 /* ----- โหลดไฟล์: เครื่อง → หน้าเว็บ → GitHub (ไฟล์เพิ่งอัปโหลด หน้าเว็บยังไม่อัปเดต) ----- */
 async function kbFetch(it,prog){
   try{const b=await idbGet(it.path);if(b)return b}catch(_){}
-  const read=async r=>{const tot=+r.headers.get('content-length')||it.esize||0;if(!r.body||!prog)return r.arrayBuffer();
+  if(it.parts){const ps=kbPaths(it),out=new Uint8Array(it.esize);let o=0;
+    for(const p of ps){const base=o,b=new Uint8Array(await kbFetch1(p,it.esize,prog&&((n)=>prog(base+n,it.esize))));out.set(b,o);o+=b.length}
+    if(o!==it.esize)throw new Error('ไฟล์ไม่ครบ ลองใหม่อีกครั้ง');return out.buffer}
+  return kbFetch1(it.path,it.esize,prog);
+}
+async function kbFetch1(path,esize,prog){
+  const read=async r=>{const tot=+r.headers.get('content-length')||esize||0;if(!r.body||!prog)return r.arrayBuffer();
     const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;prog(n,tot)}
     const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out.buffer};
-  try{const r=await fetch(it.path,{cache:'no-store'});if(r.ok)return await read(r)}catch(_){}
-  if(GH){try{const r=await fetch(`https://api.github.com/repos/${GH.repo.toLowerCase()}/contents/${it.path}`,{cache:'no-store',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github.raw'}});if(r.ok)return await read(r)}catch(_){}}
+  try{const r=await fetch(path,{cache:'no-store'});if(r.ok)return await read(r)}catch(_){}
+  if(GH){try{const r=await fetch(`https://api.github.com/repos/${GH.repo.toLowerCase()}/contents/${path}`,{cache:'no-store',headers:{Authorization:'Bearer '+GH.token,Accept:'application/vnd.github.raw'}});if(r.ok)return await read(r)}catch(_){}}
   throw new Error(navigator.onLine===false?'ไม่มีอินเทอร์เน็ต และไฟล์นี้ยังไม่ได้เก็บไว้ในเครื่อง':'โหลดไฟล์ไม่ได้ ลองใหม่อีกครั้ง');
 }
 /* ----- หน้าคลังความรู้ ----- */
@@ -3411,7 +3421,7 @@ $('kbTypeQ').addEventListener('input',kbTypesRender);
 function kbKindSync(){const n=$('kbKindN').checked;$('kbFileBox').hidden=n;$('kbBodyBox').hidden=!n}
 ['kbKindF','kbKindN'].forEach(id=>$(id).addEventListener('change',kbKindSync));
 $('kbFile').addEventListener('change',()=>{const f=$('kbFile').files[0];kbFileSel=f||null;if(!f){$('kbFileI').textContent='';return}
-  $('kbFileI').innerHTML=`${esc(f.name)} · ${kbSize(f.size)}${f.size>KB_MAX?` <b class="bad">ใหญ่เกิน ${kbSize(KB_MAX)} — ลดขนาดหรือแบ่งไฟล์ก่อน</b>`:f.size>KB_BIG?' <span class="warn">ไฟล์ใหญ่ อัปโหลดและเปิดบนมือถือจะช้า</span>':''}`;
+  $('kbFileI').innerHTML=`${esc(f.name)} · ${kbSize(f.size)}${f.size>KB_MAX?` <b class="bad">ใหญ่เกิน ${kbSize(KB_MAX)} — ลดขนาดหรือแบ่งไฟล์ก่อน</b>`:f.size>KB_BIG?' <span class="warn">ไฟล์ใหญ่ อัปโหลดและเปิดบนมือถือจะช้า</span>':''}${/\.(pptx?|docx?|rtf)$/i.test(f.name)?'<br><span class="warn">ไฟล์ PowerPoint / Word เปิดอ่านในแอปไม่ได้ ต้องกดดาวน์โหลดไปเปิด — ถ้าอยากอ่านในแอป แนะนำ “บันทึกเป็น PDF” ก่อนแล้วค่อยอัปโหลด (ไฟล์มักเล็กลงด้วย)</span>':''}`;
   if(!$('kbTitle').value.trim())$('kbTitle').value=f.name.replace(/\.[^.]+$/,'')});
 $('kbAdd').onclick=()=>kbForm(null);$('kbFX').onclick=kbFormClose;$('kbF').addEventListener('click',e=>{if(e.target.id==='kbF')kbFormClose()});
 $('kbSave').onclick=async()=>{
@@ -3426,18 +3436,20 @@ $('kbSave').onclick=async()=>{
     let fileF=null,adds=[];
     if(f){st('กำลังอ่านและเข้ารหัสไฟล์…');const e=await kbEncrypt(new Uint8Array(await f.arrayBuffer()));$('kbProgI').style.width='30%';
       const ver=(kbEdit&&kbEdit.ver||0)+1,path=`kb/${id}-${ver}.bin`;st(`กำลังอัปโหลด ${kbSize(e.data.length)}… (ไฟล์ใหญ่อาจใช้เวลาหลายนาที อย่าปิดหน้านี้)`);
-      const sha=await kbUploadBlob(e.data);adds=[{path,sha}];$('kbProgI').style.width='85%';
-      fileF={kind:'file',name:f.name,mime:f.type||'',size:f.size,esize:e.data.length,path,cek:e.cek,ver}}
+      const n=Math.ceil(e.data.length/KB_PART),parts=n>1?n:0;fileF={kind:'file',name:f.name,mime:f.type||'',size:f.size,esize:e.data.length,path,cek:e.cek,ver,parts};
+      const ps=kbPaths(fileF);
+      for(let i=0;i<ps.length;i++){if(ps.length>1)st(`กำลังอัปโหลด ส่วนที่ ${i+1}/${ps.length} (รวม ${kbSize(e.data.length)}) — อย่าปิดหน้านี้`);
+        adds.push({path:ps[i],sha:await kbUploadBlob(e.data.subarray(i*KB_PART,(i+1)*KB_PART))});$('kbProgI').style.width=(30+55*(i+1)/ps.length)+'%'}}
     st('กำลังบันทึกสารบัญ…');const oldPath=kbEdit&&kbEdit.path;
     await kbCommit(async idx=>{const i=idx.items.findIndex(x=>x.id===id),base=i>=0?idx.items[i]:{id,kind:note?'note':'file'};
       const it={...base,...meta,...(fileF||{}),...(note?{kind:'note',body:$('kbBody').value}:{}),at:new Date().toISOString(),by:ME};
-      if(i>=0)idx.items[i]=it;else idx.items.push(it);return {dels:fileF&&i>=0&&base.path&&base.path!==fileF.path?[base.path]:[]}},{adds},`${kbEdit?'แก้ไข':'เพิ่ม'}คลังความรู้: ${title} โดย ${ME}`);
+      if(i>=0)idx.items[i]=it;else idx.items.push(it);return {dels:fileF&&i>=0&&base.path&&base.path!==fileF.path?kbPaths(base):[]}},{adds},`${kbEdit?'แก้ไข':'เพิ่ม'}คลังความรู้: ${title} โดย ${ME}`);
     if(fileF&&oldPath&&oldPath!==fileF.path)try{await idbDel(oldPath)}catch(_){}
     $('kbProgI').style.width='100%';await kbOffRefresh();kbFormClose();renderKB();say('kbStatus',`✓ บันทึก “${title}” แล้ว (Supervisor คนอื่นเห็นภายใน 1–2 นาที)`,'good');
-  }catch(e){console.error(e);st(typeof e==='string'?e:ghErr(e),'err')}finally{$('kbSave').disabled=false}
+  }catch(e){console.error(e);st(typeof e==='string'?e:e.status===401?'GitHub ปฏิเสธการอัปโหลด (เน็ตสะดุดหรือคำขอใหญ่เกิน) — กดบันทึกอีกครั้ง ถ้ายังไม่ได้ให้ Aether ตรวจ token ระบบ':ghErr(e),'err')}finally{$('kbSave').disabled=false}
 };
 $('kbDel').onclick=async()=>{const b=$('kbDel'),it=kbEdit;if(!it)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อยืนยันการลบ';return}
-  b.disabled=true;try{await kbCommit(async idx=>{idx.items=idx.items.filter(x=>x.id!==it.id);return {dels:it.path?[it.path]:[]}},{},`ลบคลังความรู้: ${it.title} โดย ${ME}`);
+  b.disabled=true;try{await kbCommit(async idx=>{idx.items=idx.items.filter(x=>x.id!==it.id);return {dels:kbPaths(it)}},{},`ลบคลังความรู้: ${it.title} โดย ${ME}`);
     if(it.path)try{await idbDel(it.path)}catch(_){}await kbOffRefresh();kbFormClose();renderKB();say('kbStatus',`ลบ “${it.title}” แล้ว`,'good')}
   catch(e){say('kbFStatus',typeof e==='string'?e:ghErr(e),'err')}finally{b.disabled=false}};
 /* ----- คู่มือที่เกี่ยวข้องบนการ์ดเครื่องจักร ----- */
