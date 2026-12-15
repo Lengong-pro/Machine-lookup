@@ -134,33 +134,6 @@
     "ct": "Vox4pTzktnZcOLw4aRYl2A6T7fh5ca9m/Bvy6bZvCcJ9YoFav61oSCtf+LepEORO"
    }
   },
-  "iFkX58FRAHn97q0LaFpUg16qP/Zbc2yqpyl0n+4Ng6Y=": {
-   "salt": "wgZmBdf4Qn3nJEWvSykAgA==",
-   "iter": 600000,
-   "iv": "tum5F447Q56Gg7Yz",
-   "ct": "YR9jvD9uMC/429reOegHmGC7ruOKCtbkVkSqAIGtodCz2K7mFsZhYiMXxsW99Ja1",
-   "wv": 1,
-   "n": {
-    "iv": "g1CDXehItNYkVaio",
-    "ct": "T3kr8ndGRIWbVpe4TGj8V24OIbbqveiYZrI="
-   },
-   "r": {
-    "iv": "1SScLejfrE9c0XYO",
-    "ct": "Ht2un6tY8Sjb8fA02Stfd+/Fu+iLQLnMBno="
-   },
-   "at": "2026-12-14T02:29:25.249Z",
-   "by": "Navathat.p",
-   "pk": "BJQ5CtOqyUcNKsZ8Usv2SkyYJy3NtdjXq8qY8cW7fnhDFFURs99sKxr9BNFEWOfgbjg+ncyixwzUHKBTl51cYH4=",
-   "sk": {
-    "iv": "MDXFen2qUG2cBrXW",
-    "ct": "Mn40oKPPBg81tnC/4GIHmA0GZMHd2Ui6rp7pOLLso1zCVbwAhlnRYz3RNWqeW11YbjcuyIttw5hws9XXFsyYGAXemnmgY+sD+qRFu3tGupczTrtSsJMxuEst7FH09/tsDLGuqnIfk54025EKg/a0Xcu7s3b/D9oEhpUpXoU1jLDAOdZcQnanuvCGSuVPJTHaqPemnKuvCg/HSg=="
-   },
-   "kg": {
-    "e": "BCaSYoj+gO7xxjglYQWiQpjd69I/HGziA/nJeuRhQOEAFhF1IcpdMDhUunxoUilcy+lcPkLU8nOz/0NrvPlkoLM=",
-    "iv": "pUW6zhdPETImzqNW",
-    "ct": "cXA6RQmelHO5I+NXB7It88HNiY/z+MhNXhzYMrLDy7tb64tAfwrCM50vLIi7fUr3"
-   }
-  },
   "71TKJ0DdM/aZgrYABN4Hawr/JqMovgAv1Own2eYBQvM=": {
    "salt": "Jf9GsnXCZtp8mBBUiWqSug==",
    "iter": 600000,
