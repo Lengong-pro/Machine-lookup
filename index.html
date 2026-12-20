@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l7Zqce2JEqFlLVZZFabYWPlWsE3wEd3ENVVxSfmFUVE=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-12A4DybdRF4X2TVZSREwVPaf5Abf+rXxhnuxcgrroNM=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:0;padding-bottom:0}body{margin:0;font-size:14px}img{max-width:100%}html,body{min-height:100%}</style>
@@ -1983,13 +1983,13 @@ function reqBadge(){
   const n=REQ.filter(r=>r.status==='pending').length,t=$('t-req');
   if(t){t.hidden=!reqSup();t.querySelector('.nb').textContent=n?String(n):'';}
   const mb=$('myReqBtn');if(mb){mb.hidden=!reqOn()||reqSup();const mine=REQ.filter(r=>r.user===ME&&r.status==='pending').length;mb.querySelector('b').textContent=mine?` (${mine} รอ)`:''}
-  if(reqSup()){const ids=new Set(REQ.filter(r=>r.status==='pending').map(r=>r.id));
+  if(reqSup()&&reqLoaded){const ids=new Set(REQ.filter(r=>r.status==='pending').map(r=>r.id));
     if(reqSeen){const fresh=[...ids].filter(i=>!reqSeen.has(i));if(fresh.length)reqToast(`มีคำร้องขอเปิด DM ใหม่ ${fresh.length} รายการ`)}
     reqSeen=ids}
 }
 function reqToast(msg){const b=$('reqToast');b.querySelector('span').textContent=msg;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,12000)}
 function reqStart(){ // เรียกหลังเข้าสู่ระบบ
-  clearInterval(reqTimer);reqHead='';reqLoaded=false;reqUsersC=null;reqBranchOk=false;reqRootT=null;REQ=[];if(!reqOn()){reqBadge();return}
+  clearInterval(reqTimer);reqHead='';reqLoaded=false;reqUsersC=null;reqBranchOk=false;reqRootT=null;REQ=[];reqBadge();if(!reqOn())return;
   reqLoad();if(reqSup())reqTimer=setInterval(()=>{if(!document.hidden)reqLoad()},60000); // ผู้ใช้ทั่วไป: โหลดเมื่อเปิดดูคำร้องของตัวเอง
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reqOn()&&(reqSup()||Date.now()-reqLastLoad>5*60000))reqLoad()});
@@ -2769,7 +2769,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=66;
+const APP_VER=67;
 {const hd=document.querySelector('header.top'),set=()=>document.documentElement.style.setProperty('--hdr',(window.innerWidth>760?hd.offsetHeight:0)+'px');
   if(window.ResizeObserver)new ResizeObserver(set).observe(hd);addEventListener('resize',set);set()}; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
@@ -3323,7 +3323,7 @@ async function restoreSession(){
     DKEY=await importDKey(b64d(v.k));ME=v.u;KS=v.ks?await ksImport(b64d(v.ks)):null;if(st===ss)sessPatch({la:Date.now()});PW_WEAK=v.w?'':null;return true}catch(e){return false}
 }
 function applyRoleUI(){
-  const nav=canAdmin();$('nav').hidden=!nav;$('t-kb').hidden=!(USERS&&canPlan());document.body.classList.toggle('nav-on',nav);
+  const nav=canAdmin();$('nav').hidden=!nav;$('t-kb').hidden=!(USERS&&canPlan());$('t-req').hidden=!reqSup();document.body.classList.toggle('nav-on',nav);
   $('ubox').hidden=!USERS;
   if(USERS){$('uname').textContent=ME;$('uname2').textContent=ME;$('uav').textContent=(ME||'?').slice(0,1);
     const r=$('urole');r.textContent=roleLabel(ROLE,ME);r.className='role '+ROLE+(isTestAcc(ME)?' test':'')}
