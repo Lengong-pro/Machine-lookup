@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dhBp7lv351b9N3xj3NIuKngAJ4Drp4BgwExrDfk1qAE=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://*.firebasedatabase.app https://*.firebaseio.com https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eKX6eIKZpTYh7lVSiE0rGUevTrkJCtoh0nI53/PSLpo=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://*.firebasedatabase.app https://*.firebaseio.com https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:0;padding-bottom:0}body{margin:0;font-size:14px}img{max-width:100%}html,body{min-height:100%}</style>
@@ -163,6 +163,23 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .pwhint{font-size:12.5px;min-height:1.2em;margin-top:-4px}.pwhint.ok{color:#15803d}.pwhint.bad{color:#b91c1c}
 .pwforce{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#d97706 12%,var(--surface));border:1px solid color-mix(in srgb,#d97706 35%,transparent);font-size:13.5px;line-height:1.5}
 .role.shift{background:color-mix(in srgb,#7c3aed 16%,transparent);color:#6d28d9}
+/* ----- ดูในมุมมองสิทธิ์อื่น (Aether) ----- */
+.usim{padding:6px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:6px;display:flex;flex-direction:column;gap:6px}
+.usim-l{display:flex;flex-direction:column;gap:2px}
+.umenu .usim-l button{padding:7px 10px;border-radius:9px;font-size:14px;gap:8px}
+.umenu .usim-l button[aria-pressed=true]{background:color-mix(in srgb,#7c3aed 12%,transparent);color:#6d28d9;font-weight:700}
+.usim-l button .ck{margin-left:auto;font-size:13px}
+.simnote{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#6d28d9}
+.simbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+  max-width:calc(100vw - 20px);background:#4c1d95;color:#fff;border-radius:999px;padding:7px 8px 7px 14px;box-shadow:0 14px 34px -12px rgba(40,10,90,.65);font-size:14px}
+.simbar[hidden]{display:none}
+.simbar .ic{width:18px;height:18px;flex:none}
+.simbar select{font:inherit;font-weight:700;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px}
+.simbar select option{color:#111}
+.simbar .simro{opacity:.8;font-size:12.5px}
+.simbar button{white-space:nowrap;background:#fff;color:#4c1d95;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700}
+body.sim-on .top{box-shadow:inset 0 -3px 0 #7c3aed}
+@media (max-width:760px){.simbar{bottom:calc(78px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap;padding:6px 6px 6px 12px;gap:6px}.simbar .simro,.simbar .simt{display:none}.simbar button,.simbar select{white-space:nowrap}body:not(.nav-on) .simbar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 .umenu button{width:100%;justify-content:flex-start;background:none;color:var(--fg);font-weight:500;padding:9px 10px}
 .umenu button:hover{background:var(--surface-2)}
 .wrap{max-width:640px;margin:0 auto;padding-block:18px 110px;
@@ -748,6 +765,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 14.4c2.6-.2 4.4 1.6 4.8 4.6"/></symbol>
   <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 13.5h7M8.5 17h4"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/></symbol>
   <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
@@ -802,6 +820,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
       <button type="button" class="ubtn" id="umenuBtn" aria-haspopup="true" aria-expanded="false"><span class="av" id="uav"></span><span class="nm" id="uname"></span></button>
       <div class="umenu" id="umenu" hidden>
         <div class="who"><b id="uname2"></b><span class="role" id="urole"></span><span class="small" id="uver" style="display:block;margin-top:4px;opacity:.7"></span></div>
+        <div class="usim" id="usim" hidden><span class="small">ดูในมุมมองของ</span><div class="usim-l" id="usimL"></div></div>
         <button type="button" id="uchpw"><svg class="ic"><use href="#i-key"/></svg>เปลี่ยนรหัสผ่าน</button>
         <button type="button" id="ulogout"><svg class="ic"><use href="#i-logout"/></svg>ออกจากระบบ</button>
       </div>
@@ -809,6 +828,9 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   </div>
 </header>
 
+<div class="simbar" id="simBar" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>
+  <span class="simt">กำลังดูในมุมมอง</span><select id="simSel" aria-label="ดูในมุมมองของ"></select>
+  <span class="simro">ดูอย่างเดียว · บันทึกอะไรไม่ได้</span><button type="button" id="simOff">กลับเป็น Aether</button></div>
 <div class="wrap">
   <!-- ===== หน้าบ้าน ===== -->
   <section class="view" id="v-search">
@@ -1451,7 +1473,7 @@ let MULTI_KEEP=false,CUR_FK=null,CUR_G=null;
 function redact(src){ // ฉบับผู้ใช้ทั่วไป: เก็บเฉพาะคอลัมน์รหัส + หัวข้อที่ผู้ใช้ทั่วไปเห็นได้
   return {...src,sheets:src.sheets.map(sh=>{const ci=codeIdx(sh),keep=sh.headers.map((h,i)=>i===ci||isStatusH(h)||GEN_SHOW.some(re=>re.test(String(h).trim())));
     return {name:sh.name,headers:sh.headers.filter((_,i)=>keep[i]),rows:sh.rows.map(r=>r.filter((_,i)=>keep[i]))}})}}
-const supData=()=>!!(USERS&&KS&&splitOn());
+const supData=()=>!!(USERS&&KS&&splitOn()&&VIEWAS!=='user');
 const GEN_SHOW=[/^สถานะเครื่องจักร$/,/^main\s*type$/i,/^sub\s*area$/i,/^length[\s_]*belt/i,/^type[\s_]*belt$/i,/^kw[\s_]*mot[eo]r$/i,/^kw[\s_]*vfd$/i,/^(watt|ohm)[\s_]*r[\s_\-]*brake$/i];
 function showMachine(fk,quiet,guessFrom){ // ขั้นที่ 4–5: ดึงรายละเอียด + สถานะ DM แล้วแสดงผล
   if(!MULTI_KEEP)$('multi').innerHTML='';MULTI_KEEP=false; // เปิดจากที่อื่น → ปิดตารางหลายตำแหน่ง
@@ -3838,7 +3860,7 @@ async function skWrite(path,obj,sha,msg){
 const crewPath=t=>`crew/t${TEAMS.indexOf(t)+1}.s.enc.json`;
 let CREW={},crewTeam='',crewBoard=null,crewDay='',crewAllP=null;
 const crewOk=()=>!!(USERS&&canPlan()&&KS);
-const crewCanEdit=()=>crewOk()&&!!GH&&!isTestAcc(ME);
+const crewCanEdit=()=>crewOk()&&!!GH&&!isTestAcc(ME)&&!VIEWAS;
 async function crewLoad(t,force){
   if(!crewOk())return null;if(CREW[t]&&!force&&!CREW[t].err)return CREW[t];
   try{const x=await skRead(crewPath(t));CREW[t]={sha:x.sha,o:x.o}}catch(e){console.warn('crew',t,e);CREW[t]={err:e,o:null}}
@@ -3985,7 +4007,7 @@ function plStarter(){return [{id:'starter-multi-parts',name:'เปลี่ย�
     itemBlanks:[{name:'ชื่ออะไหล่',options:[]},{name:'ความยาว',options:[]},{name:'ประเภท',options:['FAB','PUL']},{name:'ฝั่ง',options:['D','ND']},{name:'จำนวน',options:['1','2']},{name:'แหล่งอะไหล่',options:[]}]}]}]}
 let PLOG=null,plTid='',plVals={},plItems=[{}],plTab='fill',plEdit=null,plEid='',plImp=false,plBusy=false;
 const plOk=()=>!!(USERS&&isAdmin()&&KS); // เฉพาะ Aether
-const plCanEdit=()=>plOk()&&!!GH&&!isTestAcc(ME);
+const plCanEdit=()=>plOk()&&!!GH&&!isTestAcc(ME)&&!VIEWAS;
 const plClone=o=>JSON.parse(JSON.stringify(o));
 const plEditDirty=()=>!!(plEdit&&PLOG&&JSON.stringify(plEdit)!==JSON.stringify(PLOG.o.templates));
 async function plogLoad(force){
@@ -4303,6 +4325,42 @@ window.addEventListener('hashchange',()=>{navMoreClose();navLater()});
 navObs=new MutationObserver(navLater);navObs.observe($('nav'),{subtree:true,attributes:true,attributeFilter:['hidden','aria-current'],childList:true,characterData:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(navLater);
 
+
+/* ---------- ดูในมุมมองสิทธิ์อื่น (เฉพาะ Aether) ----------
+   เปลี่ยนแค่สิ่งที่แอปแสดง (เมนู หน้า ข้อมูล) ให้เหมือนบัญชีสิทธิ์นั้น · ตัวจริงยังเป็น Aether
+   ระหว่างนี้บันทึกอะไรขึ้นระบบไม่ได้เลย (gh() ปฏิเสธทุกคำสั่งเขียน) · รีเฟรชหน้า = กลับเป็น Aether */
+const SIM_ROLES=[['','Aether (ตัวจริง)'],['supervisor','Supervisor'],['shift','Shift MN'],['user','ผู้ใช้งานทั่วไป']];
+function simUI(){
+  const ok=!!(USERS&&realAdmin()&&!BOOT);
+  $('usim').hidden=!ok;$('simBar').hidden=!VIEWAS;document.body.classList.toggle('sim-on',!!VIEWAS);
+  if(ok){$('usimL').innerHTML=SIM_ROLES.map(([r,t])=>`<button type="button" data-sim="${r}" aria-pressed="${r===VIEWAS}"><svg class="ic"><use href="#${r?'i-eye':'i-shield'}"/></svg>${t}${r===VIEWAS?'<span class="ck">✓</span>':''}</button>`).join('');
+    $('simSel').innerHTML=SIM_ROLES.map(([r,t])=>`<option value="${r}"${r===VIEWAS?' selected':''}>${r?t:'Aether'}</option>`).join('')}
+  const w=$('urole').parentNode;let n=w.querySelector('.simnote');if(VIEWAS){if(!n){n=document.createElement('span');n.className='simnote';w.insertBefore(n,$('uver'))}n.textContent='👁 กำลังดูเป็น '+(ROLE_TH[VIEWAS]||VIEWAS)}else if(n)n.remove();
+}
+let simBusy=false;
+async function simSet(r){
+  r=r||'';if(!USERS||!realAdmin()||BOOT||simBusy||r===VIEWAS)return;
+  if(typeof crewBoard!=='undefined'&&crewBoard&&crewBoard.isDirty()&&!confirm('บอร์ดจัดกำลังพลมีการแก้ไขที่ยังไม่บันทึก ถ้าเปลี่ยนมุมมอง การแก้ไขจะหายไป ทำต่อไหม'))return;
+  if(typeof plEditDirty==='function'&&plEditDirty()&&!confirm('แพทเทิร์นมีการแก้ไขที่ยังไม่บันทึก ถ้าเปลี่ยนมุมมอง การแก้ไขจะหายไป ทำต่อไหม'))return;
+  simBusy=true;closeMenu();
+  const dataChange=(VIEWAS==='user')!==(r==='user');
+  VIEWAS=r;ROLE=VIEWAS||REAL_ROLE;
+  try{
+    crewUnmount();crewTeam='';plEdit=null;
+    applyRoleUI();if(typeof navLater==='function')navLater();
+    if(dataChange){$('out').innerHTML='';await loadData();renderRecent()}
+    if(GH&&canAdmin())enterAdmin();
+    const want=VIEWAS==='user'?'#search':canPlan()?'#home':'#search';
+    if(location.hash!==want)location.hash=want;else route();
+    reqBadge&&reqBadge();
+    simToast(VIEWAS?`กำลังดูในมุมมอง ${ROLE_TH[VIEWAS]||VIEWAS} — ดูได้อย่างเดียว`:'กลับเป็น Aether แล้ว');
+  }finally{simBusy=false}
+}
+function simToast(t){const b=$('simBar');if(!VIEWAS){const x=document.createElement('div');x.className='simbar';x.textContent='✓ '+t;document.body.appendChild(x);setTimeout(()=>x.remove(),2200);return}b.animate&&b.animate([{transform:'translateX(-50%) scale(.96)'},{transform:'translateX(-50%) scale(1)'}],{duration:220})}
+$('usimL').addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(b){e.stopPropagation();simSet(b.dataset.sim)}});
+$('simSel').addEventListener('change',e=>simSet(e.target.value));
+$('simOff').addEventListener('click',()=>simSet(''));
+
 function reqSheet(rows){return {name:'ต้องเปิด DM',headers:['ลำดับ','ตำแหน่ง','พื้นที่','อาการ','ระดับที่ขอ','ประเภทคำร้อง','ประเภท','เลข DM เดิม','ระดับเดิม','อะไหล่','ผู้ส่ง','วันที่ส่ง','ผู้อนุมัติ','เวลาอนุมัติ','จำนวนรูป','โฟลเดอร์รูป'],
   rows:rows.map((r,i)=>[i+1,r.code,reqAr(r),r.sym,r.level,REQ_CAT[reqCatOf(r)].t,r.kind==='up'?'ปรับระดับ':'เปิดใหม่',r.doc,r.fromLv,r.part,r.user,reqWhen(r.ts),r.auto?`${r.by} (ส่งเอง)`:r.by,reqWhen(r.at),r.photos.length,reqFolder(i+1,r)])}}
 async function reqPhotoBytes(path){
@@ -4478,6 +4536,7 @@ function guessRepo(){
 async function gh(path,opt={}){
   path=path.replace(/^\/repos\/([^/]+\/[^/?]+)/,(m,x)=>'/repos/'+x.toLowerCase());
   const {cred,...o}=opt,C=cred||GH;if(!C)throw Object.assign(new Error('ไม่มี token'),{status:401});
+  if(VIEWAS&&o.method&&!/^(GET|HEAD)$/i.test(o.method))throw Object.assign(new Error('กำลังดูในมุมมองสิทธิ์อื่น ดูได้อย่างเดียว — กด “กลับเป็น Aether” ก่อนจึงจะบันทึกได้'),{status:0,sim:true});
   const r=await fetch('https://api.github.com'+path,{cache:'no-store',...o,headers:{Authorization:'Bearer '+C.token,Accept:'application/vnd.github+json','Content-Type':'application/json',...(o.headers||{})}});
   const j=await r.json().catch(()=>({}));
   const ex=r.headers.get('github-authentication-token-expiration');if(ex&&C===GH)GH_EXP=ex;
@@ -4684,7 +4743,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=70;
+const APP_VER=71;
 {const hd=document.querySelector('header.top'),set=()=>document.documentElement.style.setProperty('--hdr',(window.innerWidth>760?hd.offsetHeight:0)+'px');
   if(window.ResizeObserver)new ResizeObserver(set).observe(hd);addEventListener('resize',set);set()}; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
@@ -5157,6 +5216,8 @@ const ROLE_TH={user:'ผู้ใช้งานทั่วไป',supervisor:'
 const ROLE_RANK={admin:0,shift:1,supervisor:2,user:3};
 const roleLabel=(role,name)=>(ROLE_TH[role]||role)+(isTestAcc(name)?' (Test)':'');
 let USERS=null,DKEY=null,ME=null,ROLE='user',SYS=null,BOOT=false,PW_WEAK=null,PW_LOGIN='';
+let VIEWAS='',REAL_ROLE='user'; // Aether ดูแอปในมุมมองสิทธิ์อื่น (แค่ดู) — ตัวจริงยังเป็น Aether
+const realAdmin=()=>!USERS||BOOT||REAL_ROLE==='admin';
 /* ชุดความปลอดภัย 2: แยก token
    - token หลัก (เขียน repo หลัก) เข้ารหัสด้วย "กุญแจ Supervisor" (KS) ที่ส่งให้เฉพาะ Supervisor ขึ้นไป ผ่านคู่กุญแจ ECDH ของแต่ละคน
    - token คำร้อง (เขียนได้เฉพาะ repo คำร้องแบบ private) ทุกคนได้ เพื่อส่งคำร้อง DM / ขอเปลี่ยนรหัสผ่าน */
@@ -5206,10 +5267,11 @@ async function fetchUsers(){
 }
 async function roleOf(e){if(!e||!e.r)return 'user';const r=await decStr(e.r);return ROLE_TH[r]?r:'user'}
 async function computeRoles(){ // สิทธิ์ของฉัน, โหมดเริ่มต้น (ยังไม่มี Admin), token ระบบ
-  if(!USERS){ROLE='admin';BOOT=false;SYS=null;return}
+  if(!USERS){ROLE=REAL_ROLE='admin';VIEWAS='';BOOT=false;SYS=null;return}
   let admins=0;for(const e of Object.values(USERS.users))if(await roleOf(e)==='admin')admins++;
   BOOT=admins===0;
-  ROLE=await roleOf(USERS.users[await uhash(ME)]);
+  ROLE=REAL_ROLE=await roleOf(USERS.users[await uhash(ME)]);
+  if(VIEWAS&&REAL_ROLE==='admin'&&!BOOT)ROLE=VIEWAS;else VIEWAS='';
   SYS=null;
   if(USERS.sys2){if(KS)try{SYS=await ksDec(USERS.sys2)}catch(_){}}
   else if(USERS.sys){const s=await decStr(USERS.sys);if(s)try{SYS=JSON.parse(s)}catch(_){}}
@@ -5241,7 +5303,8 @@ function applyRoleUI(){
   const nav=canAdmin();$('nav').hidden=!nav;$('t-kb').hidden=!(USERS&&isAdmin());$('t-req').hidden=!reqSup();$('t-home').hidden=!(USERS&&canPlan());$('t-crew').hidden=!(USERS&&canPlan());$('t-plog').hidden=!(USERS&&isAdmin());document.body.classList.toggle('nav-on',nav);
   $('ubox').hidden=!USERS;
   if(USERS){$('uname').textContent=ME;$('uname2').textContent=ME;$('uav').textContent=(ME||'?').slice(0,1);
-    const r=$('urole');r.textContent=roleLabel(ROLE,ME);r.className='role '+ROLE+(isTestAcc(ME)?' test':'')}
+    const r=$('urole');r.textContent=roleLabel(REAL_ROLE,ME);r.className='role '+REAL_ROLE+(isTestAcc(ME)?' test':'')}
+  simUI();
 }
 /* ---------- คลังความรู้ (เฉพาะ Aether) ----------
    ไฟล์แต่ละไฟล์เข้ารหัสด้วยกุญแจสุ่มของตัวเอง (kb/<id>-<ver>.bin) · สารบัญ kb.s.enc.json (ชื่อ หมวด กุญแจไฟล์) ล็อกด้วยกุญแจ Supervisor
@@ -5285,7 +5348,7 @@ async function kbLoad(force){
 }
 /* บัญชีที่ไม่ใช่ Aether: ลบสำเนาคลังความรู้/Pattern log ที่เคยเก็บไว้ในเครื่องนี้ (ไฟล์ออฟไลน์ · สารบัญ · แคชของ service worker) */
 async function kbPurgeLocal(){
-  if(!USERS||!ME||isAdmin())return;
+  if(!USERS||!ME||realAdmin())return;
   let n=0;
   try{if(ls.get(KB_IDX)){ls.del(KB_IDX);n++}}catch(_){}
   try{const ks=await idbKeys();if(ks&&ks.length){await idbOp('readwrite',st=>st.clear());n+=ks.length}}catch(_){}
