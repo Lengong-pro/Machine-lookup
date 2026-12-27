@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jb1IHxcYE1L1jiQdHFD+M1ueU8wEeBeabJCjBRSAGFk=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://*.firebasedatabase.app https://*.firebaseio.com https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w25rJQaKbSNNNDH2nxFyRHQjuiHM5riGof4J0dnIT3s=' https://cdn.jsdelivr.net/npm/ https://unpkg.com/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://api.github.com/repos/lengong-pro/machine-lookup https://api.github.com/repos/lengong-pro/machine-lookup/ https://api.github.com/user https://api.github.com/repos/lengong-pro/machine-lookup-requests https://api.github.com/repos/lengong-pro/machine-lookup-requests/ https://*.firebasedatabase.app https://*.firebaseio.com https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/gh/hpc203/ https://raw.githubusercontent.com/hpc203/ https://unpkg.com/ blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/ data:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:0;padding-bottom:0}body{margin:0;font-size:14px}img{max-width:100%}html,body{min-height:100%}</style>
@@ -51,8 +51,8 @@
   --shadow:0 14px 34px -18px rgba(0,0,0,.7); color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--bg)}
-body{min-height:100%;background:var(--bg) linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 50%,var(--bg-c) 100%) fixed;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+html{background:var(--bg);min-height:100%}
+body{min-height:100vh;background:var(--bg) linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 50%,var(--bg-c) 100%) fixed;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 button,.btn{font:inherit;font-weight:600;border-radius:10px;cursor:pointer;border:1px solid transparent;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -588,6 +588,41 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
 @media (max-width:520px){.hm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-pop{right:-6px;width:min(300px,calc(100vw - 24px))}}
 .rqteam{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--navy-2,#2e4479) 14%,var(--surface));color:var(--ink);margin-left:4px;white-space:nowrap}
 .urow select[data-team]{min-width:92px}
+
+/* ----- โหมดมืด: สีตัวอักษรที่อ่านยากบนพื้นมืด ----- */
+:root[data-theme="dark"] .cr-st.warn,:root[data-theme="dark"] .rqseg b.pending,:root[data-theme="dark"] .rqstat.pending,:root[data-theme="dark"] .rqsug .ft.unk,:root[data-theme="dark"] .rqtest,:root[data-theme="dark"] .tst{color:#fbbf24}
+:root[data-theme="dark"] .kufit,:root[data-theme="dark"] .pwhint.ok,:root[data-theme="dark"] .rqdl,:root[data-theme="dark"] .rqppl .sent b,:root[data-theme="dark"] .rqseg b.approved,:root[data-theme="dark"] .rqstat.approved,:root[data-theme="dark"] .rqsug .ft.ok,:root[data-theme="dark"] .rqwho-n .ok,:root[data-theme="dark"] .sk.ok,:root[data-theme="dark"] .splitbox .okc,:root[data-theme="dark"] .splitbox h3 .ok,:root[data-theme="dark"] .sppl .ok{color:#4ade80}
+:root[data-theme="dark"] .ktag.no,:root[data-theme="dark"] .pwhint.bad,:root[data-theme="dark"] .rqexp.warn,:root[data-theme="dark"] .rqppl .miss,:root[data-theme="dark"] .rqsug .ft.bad,:root[data-theme="dark"] .rqwho-n .bad,:root[data-theme="dark"] .sppl .no{color:#f87171}
+:root[data-theme="dark"] .kucat,:root[data-theme="dark"] .pl-var,:root[data-theme="dark"] .role.shift,:root[data-theme="dark"] .rqctag.special,:root[data-theme="dark"] .simnote,:root[data-theme="dark"] .umenu .usim-l button[aria-pressed=true]{color:#c4b5fd}
+:root[data-theme="dark"] .rqarea{color:#7dd3fc}
+:root[data-theme="dark"] .kpi.red b,:root[data-theme="dark"] .when.now,:root[data-theme="dark"] .small.bad{color:#ff8a80}
+:root[data-theme="dark"] .kpi.org b,:root[data-theme="dark"] .bkq{color:#ffb070}
+:root[data-theme="dark"] .kpi.yel b{color:#f2d35b}
+:root[data-theme="dark"] .hm-k b{color:color-mix(in srgb,var(--c) 55%,#ffffff)}
+:root[data-theme="dark"] .hm-k span{color:var(--fg);opacity:.85}
+:root[data-theme="dark"] .small,:root[data-theme="dark"] .muted{color:var(--muted)}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#7f8ca3;opacity:1}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .cr-st.warn,:root:not([data-theme="light"]) .rqseg b.pending,:root:not([data-theme="light"]) .rqstat.pending,:root:not([data-theme="light"]) .rqsug .ft.unk,:root:not([data-theme="light"]) .rqtest,:root:not([data-theme="light"]) .tst{color:#fbbf24}
+:root:not([data-theme="light"]) .kufit,:root:not([data-theme="light"]) .pwhint.ok,:root:not([data-theme="light"]) .rqdl,:root:not([data-theme="light"]) .rqppl .sent b,:root:not([data-theme="light"]) .rqseg b.approved,:root:not([data-theme="light"]) .rqstat.approved,:root:not([data-theme="light"]) .rqsug .ft.ok,:root:not([data-theme="light"]) .rqwho-n .ok,:root:not([data-theme="light"]) .sk.ok,:root:not([data-theme="light"]) .splitbox .okc,:root:not([data-theme="light"]) .splitbox h3 .ok,:root:not([data-theme="light"]) .sppl .ok{color:#4ade80}
+:root:not([data-theme="light"]) .ktag.no,:root:not([data-theme="light"]) .pwhint.bad,:root:not([data-theme="light"]) .rqexp.warn,:root:not([data-theme="light"]) .rqppl .miss,:root:not([data-theme="light"]) .rqsug .ft.bad,:root:not([data-theme="light"]) .rqwho-n .bad,:root:not([data-theme="light"]) .sppl .no{color:#f87171}
+:root:not([data-theme="light"]) .kucat,:root:not([data-theme="light"]) .pl-var,:root:not([data-theme="light"]) .role.shift,:root:not([data-theme="light"]) .rqctag.special,:root:not([data-theme="light"]) .simnote,:root:not([data-theme="light"]) .umenu .usim-l button[aria-pressed=true]{color:#c4b5fd}
+:root:not([data-theme="light"]) .rqarea{color:#7dd3fc}
+:root:not([data-theme="light"]) .kpi.red b,:root:not([data-theme="light"]) .when.now,:root:not([data-theme="light"]) .small.bad{color:#ff8a80}
+:root:not([data-theme="light"]) .kpi.org b,:root:not([data-theme="light"]) .bkq{color:#ffb070}
+:root:not([data-theme="light"]) .kpi.yel b{color:#f2d35b}
+:root:not([data-theme="light"]) .hm-k b{color:color-mix(in srgb,var(--c) 55%,#ffffff)}
+:root:not([data-theme="light"]) .hm-k span{color:var(--fg);opacity:.85}
+:root:not([data-theme="light"]) .small,:root:not([data-theme="light"]) .muted{color:var(--muted)}
+:root:not([data-theme="light"]) input::placeholder,:root:not([data-theme="light"]) textarea::placeholder{color:#7f8ca3;opacity:1}
+}
+/* ----- กำลังเปิดแอป ----- */
+.bootld{display:none}
+body.booting #app .view{display:none!important}
+body.booting .bootld{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50vh;color:var(--muted);font-weight:600;font-size:15px}
+.bootld .sp{width:22px;height:22px;border-radius:50%;border:3px solid color-mix(in srgb,var(--accent) 25%,transparent);border-top-color:var(--accent);animation:bootsp .8s linear infinite}
+@keyframes bootsp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bootld .sp{animation:none}}
 /* ----- จัดกำลังพล ----- */
 .cr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .cr-teams{display:flex;gap:3px;background:color-mix(in srgb,var(--muted) 12%,var(--surface));border-radius:11px;padding:3px}
@@ -836,6 +871,7 @@ details ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <span class="simt">กำลังดูในมุมมอง</span><select id="simSel" aria-label="ดูในมุมมองของ"></select>
   <span class="simro">ดูอย่างเดียว · บันทึกอะไรไม่ได้</span><button type="button" id="simOff">กลับเป็น Aether</button></div>
 <div class="wrap">
+  <div id="bootLd" class="bootld" role="status" aria-live="polite"><span class="sp" aria-hidden="true"></span><span>กำลังเปิดข้อมูล…</span></div>
   <!-- ===== หน้าบ้าน ===== -->
   <section class="view" id="v-search">
     <div class="s-left">
@@ -4546,6 +4582,7 @@ function gotoStock(q){location.hash='#stock';setTimeout(()=>{$('kQ').value=q;KF=
 
 /* ---------- tabs ---------- */
 function route(){
+  document.body.classList.remove('booting');
   let v=location.hash==='#home'||((location.hash===''||location.hash==='#')&&USERS&&canPlan())?'home':location.hash==='#admin'?'admin':location.hash==='#plan'?'plan':location.hash==='#parts'?'parts':location.hash==='#stock'?'stock':location.hash==='#req'?'req':location.hash==='#kb'?'kb':location.hash==='#crew'?'crew':location.hash==='#plog'?'plog':'search';
   if(v!=='search'&&!canAdmin()){v='search';history.replaceState(null,'','#search')}
   $('scrBtn').hidden=!canSnap();
@@ -4788,7 +4825,7 @@ function famOf(sym,part){ // จัดกลุ่มอะไหล่จาก
   return t.length>=3?t:'';
 }
 let PLAN=null;
-const APP_VER=73;
+const APP_VER=74;
 {const hd=document.querySelector('header.top'),set=()=>document.documentElement.style.setProperty('--hdr',(window.innerWidth>760?hd.offsetHeight:0)+'px');
   if(window.ResizeObserver)new ResizeObserver(set).observe(hd);addEventListener('resize',set);set()}; // เพิ่มทุกครั้งที่อัปโหลด index.html ใหม่ ระบบจะเตือนเครื่องที่ยังเปิดเวอร์ชันเก่าค้างไว้
 function checkUpdate(){
@@ -5650,10 +5687,13 @@ async function kbCardFill(fk,code){
 
 function useSysToken(){if(SYS&&!(GH&&GH.manual))GH={token:SYS.token,repo:SYS.repo,login:ME,sys:true}}
 async function startApp(){
+  document.body.classList.add('booting');setTimeout(()=>document.body.classList.remove('booting'),20000); // กันค้าง
   $('gate').hidden=true;$('app').hidden=false;
   await computeRoles();
   if(USERS&&USERS.sys2&&KS&&!SYS){sessKill('กุญแจ Supervisor ถูกเปลี่ยนใหม่ กรุณาเข้าสู่ระบบอีกครั้ง');location.reload();return}
   useSysToken();applyRoleUI();kbPurgeLocal().catch(()=>{});
+  {const pre=(location.hash&&location.hash!=='#'?location.hash.slice(1):USERS&&canPlan()?'home':'search'),pa=$('t-'+pre); // ไฮไลต์เมนูของหน้าที่จะเปิดไว้ก่อนเลย
+   document.querySelectorAll('#nav [aria-current]').forEach(a=>a.removeAttribute('aria-current'));if(pa)pa.setAttribute('aria-current','page')}
   await loadData();renderRecent();
   if(GH&&canAdmin())enterAdmin();
   route();reqStart();
